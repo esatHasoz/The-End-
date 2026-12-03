@@ -1,29 +1,29 @@
-# A4 sonuç grafikleri: 6 veri seti
+# A4 result figures: 6 datasets
 
-Renkler: **mavi = normal model**, **turuncu = + sahte ipucu**, **turkuaz = − parmak izi (TTL, port, TCP pencere)**. Bütün değerler test seti. Paneller: macro-F1 (yüksek iyi), MCC (yüksek iyi), normal trafiğe yanlış alarm, FPR (düşük iyi).
+Colors: **blue = baseline model**, **orange = + injected spurious feature**, **teal = − fingerprint features (TTL, port, TCP window)**. All values are on the test set. Panels: macro-F1 (higher is better), MCC (higher is better), false alarms on benign traffic, FPR (lower is better).
 
-## Ana bulgu: parmak izi çıkarılınca yanlış alarm patlıyor
+## Main finding: removing fingerprint features makes false alarms explode
 
-CIC2018 ve CICIDS2017 orijinalde, multi-class'ta parmak izi çıkarılınca macro-F1 neredeyse aynı kalıyor ama normal trafiğe yanlış alarm birkaç katına çıkıyor: modeller TTL/port/pencereyi normal trafiği tanımak için kullanıyor. **CICIDS2017 corrected'da (düzeltilmiş extractor) bu etki yok.**
+On CIC2018 and the original CICIDS2017, in the multi-class task, removing the fingerprint features leaves macro-F1 almost unchanged, but false alarms on benign traffic increase several-fold: the models use TTL/port/window to recognise benign traffic. **This effect is absent on CICIDS2017 corrected (fixed feature extractor).**
 
 ![](variants_nf3_cse_cic_ids2018_multiclass.png)
 ![](variants_cicids2017_orig_multiclass.jpg)
 ![](variants_cicids2017_corrected_multiclass.jpg)
 
-## Sahte ipucu testi (RQ2 hazırlığı)
+## Injected spurious feature test (preparation for RQ2)
 
-Doğrulama → test düşüşü büyükse model sahte ipucunu kullanıyor; sağda ipucunun modelin kendi önem sıralamasındaki yeri.
+A large validation → test drop means the model uses the spurious feature; the number on the right is the feature's position in the model's own importance ranking.
 
 ![](groupB_injection_val_vs_test.png)
 ![](groupA_injection_val_vs_test.jpg)
 ![](groupC_injection_val_vs_test.jpg)
 
-## Şüpheli etiketlerin etkisi
+## Effect of suspicious labels
 
 ![](label_policy_nf3_cse_cic_ids2018.png)
 ![](label_policy_cicids2017_corrected.jpg)
 
-## Diğer varyant grafikleri
+## Other variant figures
 
 ### Group B: NF3
 ![](variants_nf3_cse_cic_ids2018_binary.png)
@@ -40,4 +40,4 @@ Doğrulama → test düşüşü büyükse model sahte ipucunu kullanıyor; sağd
 ![](variants_tii_ssrc_23_binary.jpg)
 ![](variants_tii_ssrc_23_multiclass.jpg)
 
-Not: Group A ve C grafikleri ekip üyelerinin koşularından alınmış ekran görüntüleri (.jpg). Tam sonuç dosyaları (`metrics.json`, `per_class.csv`) ayrıca eklenecek.
+Note: The Group A and C figures are screenshots taken from team members' runs (.jpg). The full result files (`metrics.json`, `per_class.csv`) will be added separately.
