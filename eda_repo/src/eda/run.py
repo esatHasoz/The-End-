@@ -22,6 +22,7 @@ from .loader import (
 from .quality import column_table, numeric_columns, quality_summary, replace_inf, row_flags
 from .report import write_summary
 from .sampling import cap_positions, sampling_plan
+from .episode import episode_split, summary_markdown
 from .split import split_time_ranges, time_split
 from .stats import class_stats, correlation_groups, hist_grid, overall_skew, single_feature_auroc
 
@@ -66,6 +67,9 @@ def parse(argv=None):
     p.add_argument("--frac", type=float, help="random fraction of rows to load (large sets)")
     p.add_argument("--extra-drop", nargs="*", default=None)
     p.add_argument("--no-inject", action="store_true", help="skip step 9")
+    p.add_argument("--gap-minutes", type=float, help="episode gap (default config EPISODE_GAP_MIN)")
+    p.add_argument("--single-episode", choices=("within", "unseen"),
+                   help="single-segment classes (default config SINGLE_EPISODE)")
     p.add_argument("--inject", action="store_true", help=argparse.SUPPRESS)  # v1 compatibility
     a = p.parse_args(argv)
 
@@ -94,8 +98,16 @@ def parse(argv=None):
     return a
 
 
+def apply_overrides(gap_minutes=None, single_episode=None):
+    if gap_minutes is not None:
+        C.EPISODE_GAP_MIN = gap_minutes
+    if single_episode is not None:
+        C.SINGLE_EPISODE = single_episode
+
+
 def main(argv=None):
     a = parse(argv)
+    apply_overrides(a.gap_minutes, a.single_episode)
     fam = FAMILIES[a.family]
     label_col, time_col = a.label_col, a.time_col
     row_order = time_col == ROW_ORDER
@@ -249,20 +261,65 @@ def main(argv=None):
     _json(out / "drop_cols.json", drop)
     _done(t0, f"{len(drop['drop'])} sütun çıkarıldı, {len(feats)} özellik kaldı")
 
+    finish(out, clean, {
+        "args": vars(a), "name": a.name, "family": fam.name, "label_col": label_col, "benign": benign,
+        "feats": feats, "drop": drop, "q": q, "dist": dist, "binary": binary, "time_info": time_info,
+        "rows_loaded": rows_loaded, "warnings": warnings, "no_inject": a.no_inject, "started": started,
+    })
+
+
+def finish(out, clean, ctx):
+    out = pathlib.Path(out)
+    label_col, benign, feats, drop = ctx["label_col"], ctx["benign"], ctx["feats"], ctx["drop"]
+    warnings = ctx["warnings"]
+    started = ctx["started"]
+    valid = clean["_time"].notna().to_numpy()
+    for col in ("split", "view", "segment"):
+        if col in clean.columns:
+            clean = clean.drop(columns=col)
+    if "row_id" not in clean.columns:
+        clean.insert(0, "row_id", np.arange(len(clean), dtype=np.int64))
+
     # ------------------------------------------------------------------ 5
-    t0 = _step(5, "time-based split per class")
-    split, split_report = time_split(clean.loc[valid, [label_col, "_time"]], label_col, "_time")
-    clean["split"] = "no_time"
-    clean.loc[split.index, "split"] = split
-    clean.insert(0, "row_id", np.arange(len(clean), dtype=np.int64))
+    split_info = {"method": "class_time"}
+    if C.SPLIT_METHOD == "episode":
+        t0 = _step(5, "episode split")
+        sp, vw, sg, split_report, segments, split_info, episodes = episode_split(
+            clean[label_col].to_numpy(), clean["_time"], benign,
+            gap_min=C.EPISODE_GAP_MIN, buffer_min=C.BUFFER_MIN, test_share=C.TEST_BENIGN_SHARE,
+            single=C.SINGLE_EPISODE, min_per_split=C.MIN_PER_SPLIT, chunk_share=C.BENIGN_CHUNK_SHARE,
+        )
+        clean["split"] = sp.to_numpy()
+        clean["view"] = vw.to_numpy()
+        clean["segment"] = sg.to_numpy()
+        segments.to_csv(out / "segments.csv", index=False)
+        episodes.to_csv(out / "episodes.csv", index=False)
+        _json(out / "split_info.json", split_info)
+        (out / "split_summary.md").write_text(
+            summary_markdown(ctx["name"], split_report, segments, split_info), encoding="utf-8")
+        if split_info["degenerate"]:
+            warnings.append("Episode split found no held-out segment; every class is split within "
+                            "its episode (optimistic, within view only).")
+        bad = split_report.loc[~split_report["ok"], "class"].tolist()
+        detail = (f"{split_info['segments']} segment, {split_info['test_segments']} test segment, "
+                  f"held-out {split_info['heldout_rows']:,} satır")
+    else:
+        t0 = _step(5, "time-based split per class")
+        split, split_report = time_split(clean.loc[valid, [label_col, "_time"]], label_col, "_time")
+        clean["split"] = "no_time"
+        clean.loc[split.index, "split"] = split
+        clean["view"] = np.where(clean["split"] == "test", "within", "")
+        clean["segment"] = -1
+        bad = split_report.loc[~split_report["ok"], "class"].tolist()
+        detail = f"yetersiz sınıf: {', '.join(bad) if bad else 'yok'}"
     split_report.to_csv(out / "split_report.csv", index=False)
-    clean[["row_id", "split"]].to_parquet(out / "splits.parquet", index=False)
-    clean.to_parquet(out / "clean.parquet", index=False)
+    clean[["row_id", "split", "view", "segment"]].to_parquet(out / "splits.parquet", index=False)
+    if ctx.get("save_clean", True):
+        clean.drop(columns=["split", "view", "segment"]).to_parquet(out / "clean.parquet", index=False)
     ranges = split_time_ranges(clean, clean["split"], "_time")
-    bad = split_report.loc[~split_report["ok"], "class"].tolist()
     if bad:
         warnings.append(f"Classes with fewer than {C.MIN_PER_SPLIT} rows in a split: {', '.join(bad)}.")
-    _done(t0, f"yetersiz sınıf: {', '.join(bad) if bad else 'yok'}")
+    _done(t0, detail)
 
     labels = clean[label_col].astype(str).to_numpy()
     split_arr = clean["split"].to_numpy()
@@ -295,15 +352,19 @@ def main(argv=None):
     # ------------------------------------------------------------------ 9
     t0 = _step(9, "injected spurious feature")
     inject_check = None
-    if not a.no_inject:
+    if not ctx["no_inject"]:
         inj = injected_frame(clean["row_id"].to_numpy(), is_attack, split_arr)
         inj.to_parquet(out / "injected_feature.parquet", index=False)
         inject_check = agreement_by_split(inj[C.INJECT_NAME].to_numpy(), is_attack, split_arr)
+        te = split_arr == "test"
+        p = float(is_attack[te].mean()) if te.any() else 0.0
+        qr = float(is_attack[~te].mean()) if (~te).any() else 0.5
         _json(out / "injected_feature_check.json", {
             "name": C.INJECT_NAME, "strength": C.INJECT_STRENGTH,
             "agreement_with_label": inject_check,
             "expected": {"train": C.INJECT_STRENGTH, "val": C.INJECT_STRENGTH,
-                         "test": "about 1 - 2p(1-p), p = attack share; label-independent"},
+                         "test": round(p * qr + (1 - p) * (1 - qr), 4),
+                         "test_formula": "p*q + (1-p)*(1-q); p = attack share in test, q = outside test"},
         })
         _done(t0, f"etiketle uyum {inject_check}")
     else:
@@ -322,21 +383,24 @@ def main(argv=None):
             ["feature", "score", "auroc", "auroc_tree", "direction", "is_port", "suspicious"]
         ]
     write_summary(out / "summary.md", {
-        "name": a.name, "version": C.VERSION, "seed": C.SEED, "family": fam.name,
-        "label_col": label_col, "benign": benign, "rows_loaded": rows_loaded, "rows_raw": q["rows"],
+        "name": ctx["name"], "version": C.VERSION, "seed": C.SEED, "family": ctx["family"],
+        "label_col": label_col, "benign": benign, "rows_loaded": ctx["rows_loaded"], "rows_raw": ctx["q"]["rows"],
         "rows_clean": len(clean), "rows_no_time": int((~valid).sum()),
         "dropped_duplicates": C.DROP_EXACT_DUPLICATES, "dropped_conflicting": C.DROP_CONFLICTING,
-        "quality": q, "features": feats, "dist": dist, "binary": binary,
-        "split_report": split_report, "time_ranges": ranges, "time_info": time_info, "drop": drop,
+        "quality": ctx["q"], "features": feats, "dist": ctx["dist"], "binary": ctx["binary"],
+        "split_report": split_report, "time_ranges": ranges, "time_info": ctx["time_info"], "drop": drop,
+        "split_info": split_info,
         "top_auroc": top, "corr_groups": groups, "plan": plan, "inject": inject_check,
         "warnings": warnings,
     })
     _json(out / "manifest.json", {
         "eda_version": C.VERSION,
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "args": vars(a),
+        "args": ctx["args"],
+        "resplit_of": ctx.get("resplit_of"),
+        "split_info": split_info,
         "params": _params(),
-        "time_parsing": time_info,
+        "time_parsing": ctx["time_info"],
         "warnings": warnings,
         "python": platform.python_version(),
         "pandas": pd.__version__,

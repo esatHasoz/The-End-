@@ -21,6 +21,9 @@ CIC_SPECS = [  # label, rows, start minute, end minute (from Monday 08:00)
     ("DoS Hulk", 2000, 60, 120),                 # 09:00-10:00 Monday
     ("PortScan", 1500, 6 * 60, 7 * 60),          # 14:00-15:00 Monday (afternoon!)
     ("Web Attack � XSS", 30, 3500, 3510),   # too small for a split
+    ("Bot", 400, 1500, 1530),
+    ("Bot", 400, 3000, 3030),
+    ("Bot", 400, 5000, 5030),
 ]
 
 
@@ -148,7 +151,8 @@ def load(out):
         "drop": json.loads((out / "drop_cols.json").read_text()),
         "rep": pd.read_csv(out / "split_report.csv"),
         "auroc": pd.read_csv(out / "shortcut_candidates.csv"),
-        "clean": pd.read_parquet(out / "clean.parquet"),
+        "clean": pd.read_parquet(out / "clean.parquet").merge(
+            pd.read_parquet(out / "splits.parquet"), on="row_id", how="left"),
         "manifest": json.loads((out / "manifest.json").read_text()),
         "inject": (json.loads((out / "injected_feature_check.json").read_text())
                    if (out / "injected_feature_check.json").exists() else None),
@@ -158,11 +162,19 @@ def load(out):
 
 def check_common(r, label_col, benign):
     clean, rep = r["clean"], r["rep"]
-    # no time overlap between train/val/test inside a class split by time order
-    for cls in rep.loc[rep.method == "time_order", "class"]:
+    for cls in rep.loc[rep.method == "within_episode", "class"]:
         g = clean[clean[label_col].astype(str) == cls]
         tr, va, te = (g.loc[g.split == k, "_time"] for k in ("train", "val", "test"))
         assert tr.max() <= va.min() and va.max() <= te.min(), cls
+    held = clean[clean.view == "heldout"]
+    if len(held):
+        trv = clean[clean.split.isin(["train", "val"]) & (clean.view != "within")]
+        heldout_classes = set(rep.loc[rep.method.isin(["segments", "heldout_segments+within_val"]), "class"])
+        for cls in heldout_classes:
+            a = set(trv.loc[trv[label_col].astype(str) == cls, "segment"])
+            b = set(held.loc[held[label_col].astype(str) == cls, "segment"])
+            assert not a & b, (cls, a & b)
+    assert set(clean.loc[clean.split == "test", "view"]) <= {"heldout", "within"}
     # test is never sampled
     assert r["plan"]["test"]["rows_after"] == int((clean.split == "test").sum())
     # identifiers never reach the model
@@ -172,8 +184,10 @@ def check_common(r, label_col, benign):
     if r["inject"]:
         agr = r["inject"]["agreement_with_label"]
         assert agr["train"] > 0.97 and agr["val"] > 0.97, agr
-        p = float((clean.loc[clean.split == "test", label_col].astype(str) != benign).mean())
-        expected = 1 - 2 * p * (1 - p)
+        att = clean[label_col].astype(str) != benign
+        te = clean.split == "test"
+        p, qr = float(att[te].mean()), float(att[~te].mean())
+        expected = p * qr + (1 - p) * (1 - qr)
         assert abs(agr["test"] - expected) < 0.06, (agr, expected)
 
 
@@ -200,6 +214,11 @@ def run(tmp):
     ps = clean.loc[clean.Label.astype(str) == "PortScan", "_time"]
     assert ps.dt.hour.between(14, 15).all(), ps.dt.hour.value_counts()
     assert not r["rep"].set_index("class").loc["Web Attack - XSS", "ok"]
+    rep = r["rep"].set_index("class")
+    assert rep.loc["Bot", "method"] == "heldout_segments+within_val", rep
+    assert rep.loc["Bot", "test_heldout"] > 0 and rep.loc["PortScan", "method"].startswith("within"), rep
+    assert rep.loc["BENIGN", "test_heldout"] > 0, rep
+    assert (pathlib.Path(tmp) / "cicids2017_orig" / "split_summary.md").exists()
     top = r["auroc"][r["auroc"].scope == "binary"].iloc[0]
     assert top.feature in ("Init_Win_bytes_forward", "Destination Port"), top.feature
     check_common(r, "Label", "BENIGN")

@@ -1,6 +1,28 @@
-# Ortak EDA kodu (eda-v2)
+# Ortak EDA kodu (eda-v3)
 
 6 veri setinin hepsi bu kodla ve aynı ayarlarla çalıştırılır. Kod kişisel olarak değiştirilmez. Değişiklik gerekirse PR açılır, `config.py` içindeki `VERSION` artırılır ve herkes kendi setlerini yeni sürümle yeniden çalıştırır. Tüm sayısal ayarlar `config.py` dosyasındadır.
+
+## eda-v3: episode split
+
+eda-v2 her sınıfı kendi içinde zamana göre %70/%15/%15 bölüyordu. Saldırıların çoğu tek bir oturumda kaydedildiği için test, train'in birkaç dakika sonrasındaki aynı oturumdu ve skorlar şişiyordu. eda-v3 şöyle böler:
+
+1. Bir saldırı sınıfı 30 dakikadan (`EPISODE_GAP_MIN`) uzun ara verirse yeni bir episode başlar.
+2. Birbirine 30 dakikadan yakın episode'lar (sınıf fark etmeksizin) bir saldırı segmentinde birleşir. Saldırı olmayan uzun aralıklar, benign'in %5'ini (`BENIGN_CHUNK_SHARE`) geçmeyecek benign segmentlere bölünür.
+3. Her segment bütün olarak train ya da test'e gider. Birden fazla segmentte görülen sınıflar için en son segmenti test'e, en eskisini train'e ayrılır. Sonra benign'in yaklaşık %15'i (`TEST_BENIGN_SHARE`) test'e düşene kadar en son segmentlerden başlanarak test'e segment eklenir.
+4. Farklı bölmelere düşen segmentlerin sınırındaki 5 dakikalık (`BUFFER_MIN`) satırlar gap olur.
+5. Val, her sınıfın train segmentlerindeki satırlarının son %15'inden alınır (model seçimi için, test'i etkilemez).
+6. Tek segmentte görülen sınıflar dışarıda tutulamaz. Bunlar eski yöntemle episode içinde bölünür ve test satırları `within` olarak işaretlenir (`SINGLE_EPISODE = "within"`). `--single-episode unseen` verilirse test segmentindeki bu sınıflar tamamen test'e gider (binary'de görülmemiş saldırı).
+
+`splits.parquet` artık `row_id, split, view, segment` içerir. `view`: test satırı için `heldout` (train'de hiç görülmemiş segment) ya da `within` (episode içi, iyimser). Ayrıca `split_summary.md`, `segments.csv`, `episodes.csv`, `split_info.json` yazılır.
+
+### Mevcut EDA'yı yeniden bölmek (CSV'leri tekrar okumadan)
+
+```
+cd eda_repo/src
+python -m eda.resplit --eda-out ../results/eda/<set1> ../results/eda/<set2>
+```
+
+`clean.parquet`'ten 5–10. adımları (split, A3 istatistikleri, injection, sampling) yeniden çalıştırır. Sonuç, EDA'yı baştan çalıştırmakla birebir aynıdır. Eski dosyalar `*_v2` adıyla yedeklenir. `--gap-minutes 120` ve `--single-episode unseen` seçenekleri var.
 
 ## Kurulum
 

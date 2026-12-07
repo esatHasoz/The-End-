@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
-VERSION = "eda-v2"
+VERSION = "eda-v3"
 SEED = 42
 
 # --- split -------------------------------------------------------------------
@@ -16,6 +16,13 @@ RATIOS = (0.70, 0.15, 0.15)
 MIN_PER_SPLIT = 50          # a class needs at least this many rows in train, val and test
 GAP_FRACTION = 0.005        # rows left out between consecutive splits (per class)
 FALLBACK_BLOCKS = 20        # time blocks used when the plain time order fails
+
+SPLIT_METHOD = "episode"
+EPISODE_GAP_MIN = 30
+BUFFER_MIN = 5
+TEST_BENIGN_SHARE = 0.15
+BENIGN_CHUNK_SHARE = 0.05
+SINGLE_EPISODE = "within"
 
 # --- cleaning ----------------------------------------------------------------
 DROP_EXACT_DUPLICATES = True    # same features + same label

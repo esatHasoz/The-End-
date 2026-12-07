@@ -1,76 +1,78 @@
-# A4 – Baseline models (LR, DT, RF, LightGBM)
+# A4 – Baseline models (LR, DT, RF, LightGBM), a4-v3
 
-## 0. Export (EDA → data/processed)
+a4-v3, eda-v3 episode split'i ile çalışır. Ana metrik **held-out** test: modelin train'de hiç görmediği zaman segmentleri. Episode içi test (`within`) eski split'e denk gelir ve iyimserdir, ayrıca raporlanır.
 
-```bash
-python -m a4.export --config a4/config.json --eda-root eda_repo/results/eda --datasets nf3_unsw_nb15 --inspect
-python -m a4.export --config a4/config.json --eda-root eda_repo/results/eda --out data/processed
-```
-
-`--eda-root`, EDA'nın `--out` klasörü (`results/eda`). Her set için `clean.parquet`, `splits.parquet`, `sample_index.parquet`, `injected_feature.parquet` (git'te yok, `*.parquet` ignore'da; EDA'yı çalıştıran kişinin makinesinde) ve `drop_cols.json`, `sampling_config.json`, `manifest.json` okunur. Anahtar `row_id`.
-
-Export şunları yapar:
-- EDA split'ini ve train/val örneklemesini birebir uygular (test örneklenmez).
-- `_conflicting` satırlarını train/val'den çıkarır, test'te bırakır.
-- `inject_mode: multiclass` olan setlerde (TII) `inj_spurious`'u multi-class etikete bağlı yeniden üretir.
-- Feature listesini `drop_cols.json`'dan (model_features − review_manually − extra_drop), label sütununu ve benign etiketini `manifest.json`'dan alır ve `features.json`'a yazar. Pipeline bunu okur; config'teki liste sadece karşılaştırma içindir, fark varsa uyarır.
-- Export edilen sınıf sayılarını `sampling_config.json` ile karşılaştırır (EDA örneklemesinin birebir uygulandığının kontrolü).
-- Benign etiketi veride yoksa ya da hiçbir fingerprint sütunu bulunamazsa uyarır.
-- Her set için `export_report.json` yazar.
-
-## Girdi sözleşmesi
-
-Pipeline temizleme ve split yapmaz. Her dataset için EDA (`eda-v2`) ile birebir aynı temizlik ve sınıf bazında zaman split'inden çıkan üç dosya bekler:
-
-```
-data/processed/<dataset>/train.parquet
-data/processed/<dataset>/val.parquet
-data/processed/<dataset>/test.parquet
-```
-
-Her dosyada şunlar olmalı:
-- `config.json` → `datasets.<dataset>.features` içindeki bütün feature sütunları
-- label sütunu (`label_col`, ör. `Attack`, `Label`, `Class`)
-- `inj_spurious` (EDA'nın enjekte ettiği sahte feature)
-
-Train ve val EDA'daki cap'lerle örneklenmiş (200k / 50k sınıf başına), test örneklenmemiş olmalı.
-
-## Çalıştırma
+## Akış (her set için, repo kökünden)
 
 ```bash
 pip install -r requirements.txt
-python -m a4.run --config a4/config.json --data-root data/processed --out results/baseline --datasets nf3_unsw_nb15 --quick
-python -m a4.run --config a4/config.json --data-root data/processed --out results/baseline --datasets nf3_unsw_nb15
-python -m a4.aggregate --root results/baseline
+cd eda_repo && python tests/test_eda_smoke.py /tmp/smoke && cd ..
+cd eda_repo/src && python -m eda.resplit --eda-out ../results/eda/<SET1> ../results/eda/<SET2> && cd ../..
+python -m a4.export --config a4/config.json --eda-root eda_repo/results/eda --out data/processed --datasets <SET1> <SET2>
+python -m a4.diagnose --config a4/config.json --data-root data/processed --datasets <SET1> <SET2>
+python -m a4.run --config a4/config.json --data-root data/processed --out results/baseline_v3 --datasets <SET1> --quick
+python -m a4.run --config a4/config.json --data-root data/processed --out results/baseline_v3 --datasets <SET1> <SET2> --policies main with_flagged
+python -m a4.aggregate --root results/baseline_v3
+python -m a4.plots --root results/baseline_v3
+python -m a4.plots --root results/baseline_v3 --view within --no-per-run
 ```
 
-- `--quick`: her modelde sadece ilk grid kombinasyonu (duman testi).
-- `--max-train-rows N`: train'i N satıra örnekler (bellek yetmezse).
-- Modeller varsayılan olarak kaydedilir (`model.joblib`, XAI aşaması için). `--no-save-models` ile kapatılır.
-- `--policies main with_flagged`: `with_flagged`, flagged sınıfları (corrected `- Attempted`, CIC2018 SlowHTTPTest) dahil eden ek koşu. Flagged sınıfı olmayan setlerde atlanır.
-- `--overwrite`: var olan sonuçların üzerine yazar; yoksa bitmiş run'lar atlanır.
+## Export
 
-## Ne yapar
+EDA klasöründen `clean.parquet`, `splits.parquet` (`split`, `view`, `segment`), `sample_index.parquet`, `injected_feature.parquet`, `drop_cols.json`, `sampling_config.json`, `manifest.json` okunur.
 
-Her dataset × task (`binary`, `multiclass`) × varyant (`no_inject`, `with_inj_spurious`, `no_fingerprint`) × model için (set başına 24 koşu):
-1. inf → NaN, NaN → train medyanı; LR için önce sign(x)·log(1+|x|), sonra standardize. Hepsi sadece train'de fit edilir.
-   `no_fingerprint`: config'teki `fingerprint_features` (TTL/hops, port, TCP pencere) çıkarılır.
-   `main` politikada flagged sınıflar tüm split'lerden çıkarılır.
-2. Grid'deki her kombinasyon train'de eğitilir, val'de macro-F1 ile seçilir (zaman split'i olduğu için CV yok). LightGBM val'de early stopping kullanır.
-3. Seçilen model test'e bir kez uygulanır.
-4. Sabit FPR'de recall: eşik val'de benign skorlarından FPR = %1 ve %0.1 olacak şekilde seçilir, test'e uygulanır.
-5. Multi-class'ta "saldırı" = benign dışı tahmin; FPR ve detection recall buna göre.
+- EDA split'ini ve train/val örneklemesini birebir uygular, test örneklenmez.
+- Test satırlarına `_view` (`heldout` / `within`) ve `_segment` yazar.
+- `_conflicting` satırlarını train/val'den çıkarır, test'te bırakır.
+- `inject_mode: multiclass` (TII) için `inj_spurious`'u yeni split'le yeniden üretir.
+- Feature listesini `drop_cols.json`'dan alır, fingerprint ve shortcut listelerini bu sete göre süzer, `features.json`'a yazar.
+- `manifest.json` eda-v3 değilse ya da `splits.parquet` eski formattaysa uyarır.
 
-`multiclass_excluded` sınıfları multi-class'tan çıkarılır, binary'de saldırı olarak kalır.
+## Teşhis (`a4.diagnose`)
+
+`results/diagnostics/diagnostics.md` ve set bazında json/csv yazar:
+
+| Kontrol | Beklenen | Uyarı eşiği |
+|---|---|---|
+| Label shuffle AUC (etiketler karıştırılıp eğitilir) | 0.5 civarı | > 0.6 ise koddan sızıntı olabilir |
+| Tek feature'lı derinliği 3 ağaç, binary macro-F1 | | > 0.9 ise skor büyük ölçüde o feature'dan geliyor |
+| Test satırlarının train'de birebir kopyası | within'de yüksek, held-out'ta düşük | within > %20: episode içi bölmenin şişirdiğinin kanıtı; held-out > %20: `--gap-minutes 120` ile resplit |
+
+## Varyantlar
+
+| Varyant | Ne çıkarılır / eklenir |
+|---|---|
+| `no_inject` | hiçbir şey (normal model) |
+| `with_inj_spurious` | sahte ipucu eklenir (RQ2) |
+| `no_fingerprint` | TTL/hops, port, TCP pencere |
+| `no_shortcut` | fingerprint + A3 Tier 1 adayları (`shortcut_features`). Fingerprint dışında ek aday yoksa atlanır |
+
+## Test görünümleri
+
+| Görünüm | İçerik | Kullanım |
+|---|---|---|
+| `heldout` | train'de görülmemiş segmentlerin satırları | ana sonuç |
+| `within` | tek segmentli sınıfların episode içi test satırları + held-out benign | eski split'e denk, iyimser |
+| `all` | bütün test satırları | |
+
+- Macro metrikler sadece o görünümde bulunan sınıflar üzerinden hesaplanır (`classes_eval`).
+- `heldout_evaluable: false`: held-out test'te benign ya da saldırıdan biri yok. Bu durumda macro-F1, MCC, AUC boş bırakılır; `fpr` (sadece benign varsa) ve `detection_recall` (sadece saldırı varsa) yine anlamlıdır.
+- Multiclass'ta train'de 50 satırdan (`min_train_per_class`) az olan sınıflar otomatik çıkarılır (`multiclass_dropped_small`). Train'de olmayan test sınıfları `unseen_test_classes` alanında listelenir; binary'de saldırı olarak kalırlar.
 
 ## Çıktılar
 
-`results/baseline/<dataset>/<task>_<variant>/<model>/`:
-`metrics.json` (`inj_spurious_rank`, `top5_features` dahil), `feature_importance.csv` (LightGBM gain, RF/DT impurity, LR ortalama |coef|), `best_params.json`, `grid.csv`, `per_class.csv`, `confusion.csv`, `runtime.json`, `env.json`, `model.joblib`.
-`with_flagged` koşuları `<task>_<variant>__with_flagged/` klasörüne yazılır.
+`results/baseline_v3/<set>/<task>_<variant>[__with_flagged]/<model>/`:
 
-`python -m a4.aggregate` → `results/baseline/baseline_summary.csv` ve `.md`.
+- `metrics.json`: held-out metrikleri, yanında `within_*` ve `all_*` özetleri, `heldout_evaluable`, `inj_spurious_rank`, `top5_features`
+- `metrics_<view>.json`, `per_class_<view>.csv`, `confusion_<view>.csv`
+- `feature_importance.csv`, `best_params.json`, `grid.csv`, `runtime.json`, `env.json`, `model.joblib`
 
-## Injection varyantını okumak
+`a4.aggregate` → `baseline_summary.csv/.md`. `a4.plots` → `figures/`: `variants_<set>_<task>_<view>.png`, `injection_<view>.png` (normal model ile sahte ipuçlu modelin aynı test görünümündeki farkı), `views_<set>_<task>.png` (held-out / within / all), `label_policy_<set>_<view>.png`.
 
-`with_inj_spurious`'ta val skoru çok yüksek, test skoru düşükse model sahte feature'ı kullanıyor demektir. Bu, A6/B1'deki "explainer bu feature'ı üst sıraya koyuyor mu?" testinin ön koşulu.
+## Seçenekler
+
+- `--quick`: her modelde sadece ilk grid kombinasyonu.
+- `--max-train-rows N`: bellek yetmezse train'i N satıra örnekler.
+- `--no-save-models`: `model.joblib` kaydetme (varsayılan kaydeder, XAI için gerekli).
+- `--policies main with_flagged`: flagged sınıfları dahil eden ek koşu.
+- `--overwrite`: var olan sonuçların üzerine yazar.

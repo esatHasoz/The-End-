@@ -1,7 +1,7 @@
 {
-  "version": "a4-v2",
+  "version": "a4-v3",
   "seed": 42,
-  "split": "eda-v2 ile aynı: sınıf bazında zaman split'i 70/15/15, gap 0.005, train cap 200k/sınıf, val cap 50k/sınıf, test örneklenmez",
+  "split": "eda-v3 episode split: saldırı oturumları ve segmentler bütün olarak train ya da test'e gider; val train segmentlerinin sonundan; test üç görünüm (heldout, within, all)",
   "models": {
     "logreg": {
       "scale": true,
@@ -77,7 +77,8 @@
   "variants": [
     "no_inject",
     "with_inj_spurious",
-    "no_fingerprint"
+    "no_fingerprint",
+    "no_shortcut"
   ],
   "metrics": [
     "balanced_accuracy",
@@ -93,8 +94,8 @@
   ],
   "provisional_rules": {
     "DNS_QUERY_ID": "drop (rastgele ID, AUROC ~0.53) – toplantıda onaylanacak",
-    "insufficient_classes": "split_report ok=False sınıflar: binary'de saldırı olarak kalır, multiclass'tan çıkarılır – toplantıda onaylanacak",
-    "attempted": "keep (EDA ile aynı)",
+    "insufficient_classes": "multiclass: train'de min_train_per_class (50) satırdan az olan sınıflar otomatik çıkarılır; binary'de saldırı olarak kalır",
+    "attempted": "flagged: main politikada çıkarılır, with_flagged'de dahil",
     "labels": "değiştirilmez (CIC2018 SlowHTTPTest/FTP kararı bekleniyor)",
     "inf_nan": "inf→NaN; NaN→train medyanı (sadece train'den); LR dışındaki modellerde ek is_nan feature'ı yok",
     "tii_ssrc_23": "binary metrikler raporlanır ama ana karşılaştırma multiclass + benign recall + MCC (benign %0.015)",
@@ -102,7 +103,9 @@
     "flagged": "main: flagged sınıflar (corrected '- Attempted', CIC2018 SlowHTTPTest) tüm split'lerden çıkarılır; with_flagged: dahil",
     "conflicting": "export'ta _conflicting satırlar train/val'den çıkarılır, test'te kalır",
     "tii_injection": "TII'de inj_spurious multiclass etikete bağlı yeniden üretilir (train/val strength 0.99, test etiketten bağımsız)",
-    "features": "Feature listesi export'ta EDA drop_cols.json'dan alınır (model_features − review_manually − extra_drop) ve data/processed/<set>/features.json'a yazılır; config'teki liste sadece karşılaştırma içindir."
+    "features": "Feature listesi export'ta EDA drop_cols.json'dan alınır (model_features − review_manually − extra_drop) ve data/processed/<set>/features.json'a yazılır; config'teki liste sadece karşılaştırma içindir.",
+    "split": "eda-v3 episode split; ana metrik heldout, within ve all ayrıca raporlanır",
+    "no_shortcut": "fingerprint + A3 Tier 1 adayları çıkarılır; liste fingerprint ile aynıysa varyant atlanır"
   },
   "datasets": {
     "nf3_unsw_nb15": {
@@ -184,9 +187,7 @@
       "nan_cols": [
         "SRC_TO_DST_SECOND_BYTES"
       ],
-      "multiclass_excluded": [
-        "Worms"
-      ],
+      "multiclass_excluded": [],
       "eda_sample": "tam veri",
       "fingerprint_features": [
         "L4_SRC_PORT",
@@ -199,7 +200,17 @@
       "flagged_classes": [],
       "flagged_suffixes": [],
       "inject_mode": "eda",
-      "extra_drop": []
+      "extra_drop": [],
+      "shortcut_features": [
+        "L4_SRC_PORT",
+        "L4_DST_PORT",
+        "MIN_TTL",
+        "MAX_TTL",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "MIN_IP_PKT_LEN",
+        "SHORTEST_FLOW_PKT"
+      ]
     },
     "nf3_cse_cic_ids2018": {
       "group": "B",
@@ -275,12 +286,7 @@
       ],
       "inf_cols": [],
       "nan_cols": [],
-      "multiclass_excluded": [
-        "Brute_Force_-Web",
-        "Brute_Force_-XSS",
-        "DDOS_attack-LOIC-UDP",
-        "SQL_Injection"
-      ],
+      "multiclass_excluded": [],
       "eda_sample": "%10 örneklem",
       "fingerprint_features": [
         "L4_SRC_PORT",
@@ -295,7 +301,16 @@
       ],
       "flagged_suffixes": [],
       "inject_mode": "eda",
-      "extra_drop": []
+      "extra_drop": [],
+      "shortcut_features": [
+        "L4_SRC_PORT",
+        "L4_DST_PORT",
+        "MIN_TTL",
+        "MAX_TTL",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "LONGEST_FLOW_PKT"
+      ]
     },
     "cicids2017_orig": {
       "group": "A",
@@ -413,11 +428,7 @@
       "nan_cols": [
         "Flow Bytes/s"
       ],
-      "multiclass_excluded": [
-        "Heartbleed",
-        "Infiltration",
-        "Web Attack - Sql Injection"
-      ],
+      "multiclass_excluded": [],
       "eda_sample": "tam veri",
       "fingerprint_features": [
         "Source Port",
@@ -428,7 +439,13 @@
       "flagged_classes": [],
       "flagged_suffixes": [],
       "inject_mode": "eda",
-      "extra_drop": []
+      "extra_drop": [],
+      "shortcut_features": [
+        "Source Port",
+        "Destination Port",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward"
+      ]
     },
     "cicids2017_corrected": {
       "group": "A",
@@ -546,17 +563,7 @@
         "Flow IAT Max",
         "Flow IAT Min"
       ],
-      "multiclass_excluded": [
-        "DoS GoldenEye - Attempted",
-        "FTP-Patator - Attempted",
-        "Heartbleed",
-        "Infiltration",
-        "Infiltration - Attempted",
-        "SSH-Patator - Attempted",
-        "Web Attack - Brute Force",
-        "Web Attack - Sql Injection",
-        "Web Attack - XSS"
-      ],
+      "multiclass_excluded": [],
       "eda_sample": "tam veri",
       "fingerprint_features": [
         "Src Port",
@@ -569,7 +576,13 @@
         " - Attempted"
       ],
       "inject_mode": "eda",
-      "extra_drop": []
+      "extra_drop": [],
+      "shortcut_features": [
+        "Src Port",
+        "Dst Port",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes"
+      ]
     },
     "5g_nidd": {
       "group": "C",
@@ -654,9 +667,7 @@
         "SrcTCPBase",
         "DstTCPBase"
       ],
-      "multiclass_excluded": [
-        "UDPScan"
-      ],
+      "multiclass_excluded": [],
       "eda_sample": "tam veri",
       "fingerprint_features": [
         "sTtl",
@@ -664,16 +675,23 @@
         "sHops",
         "dHops",
         "SrcWin",
-        "DstWin",
-        "Src Port",
-        "Dst Port",
-        "FWD Init Win Bytes",
-        "Bwd Init Win Bytes"
+        "DstWin"
       ],
       "flagged_classes": [],
       "flagged_suffixes": [],
       "inject_mode": "eda",
-      "extra_drop": []
+      "extra_drop": [],
+      "shortcut_features": [
+        "sTtl",
+        "dTtl",
+        "sHops",
+        "dHops",
+        "SrcWin",
+        "DstWin",
+        "AckDat",
+        "SynAck",
+        "TcpRtt"
+      ]
     },
     "tii_ssrc_23": {
       "group": "C",
@@ -789,7 +807,13 @@
       "flagged_classes": [],
       "flagged_suffixes": [],
       "inject_mode": "multiclass",
-      "extra_drop": []
+      "extra_drop": [],
+      "shortcut_features": [
+        "Src Port",
+        "Dst Port",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes"
+      ]
     }
   },
   "label_policies": [
@@ -809,5 +833,6 @@
       "sample_index": "sample_index.parquet",
       "injected": "injected_feature.parquet"
     }
-  }
+  },
+  "min_train_per_class": 50
 }

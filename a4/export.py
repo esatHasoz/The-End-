@@ -91,7 +91,11 @@ def eda_features(ds, ds_cfg, eda_root, warn):
     if not fp:
         warn(f"{ds}: fingerprint sütunlarından hiçbiri feature'larda yok; no_fingerprint varyantı atlanacak. "
              f"config'teki listeyi bu setin sütun adlarına göre güncelleyin.")
-    return feats, fp, label_col, benign
+    sc = [f for f in ds_cfg.get("shortcut_features", []) if f in a]
+    missing_sc = [f for f in ds_cfg.get("shortcut_features", []) if f not in a]
+    if missing_sc:
+        warn(f"{ds}: shortcut listesindeki şu sütunlar feature'larda yok: {missing_sc}")
+    return feats, fp, sc, label_col, benign
 
 
 def check_counts(ds, label_col, frames, eda_results, warn):
@@ -113,7 +117,13 @@ def check_counts(ds, label_col, frames, eda_results, warn):
 
 def export_one(ds, ds_cfg, ecfg, eda_root, out_root, seed, warn):
     base = Path(eda_root) / ds
-    feats, fp, label_col, benign = eda_features(ds, ds_cfg, eda_root, warn)
+    feats, fp, sc, label_col, benign = eda_features(ds, ds_cfg, eda_root, warn)
+    mp = base / "manifest.json"
+    manifest = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+    eda_version = manifest.get("eda_version")
+    split_info = manifest.get("split_info")
+    if eda_version != "eda-v3":
+        warn(f"{ds}: EDA sürümü {eda_version}; episode split için önce `python -m eda.resplit` çalıştırın.")
     ds_cfg = {**ds_cfg, "label_col": label_col, "benign_label": benign}
     f = ecfg["files"]
     key = ecfg["key"]
@@ -126,6 +136,13 @@ def export_one(ds, ds_cfg, ecfg, eda_root, out_root, seed, warn):
     split = sp[split_col].astype(str).reindex(clean.index)
     if split.isna().any():
         raise ValueError(f"{ds}: {int(split.isna().sum())} satırın split'i yok")
+    if "view" in sp.columns:
+        view = sp["view"].astype(str).reindex(clean.index)
+        segment = sp["segment"].reindex(clean.index) if "segment" in sp.columns else pd.Series(-1, index=clean.index)
+    else:
+        warn(f"{ds}: splits.parquet eski (eda-v2) formatta; test satırları 'within' sayılacak, held-out görünüm olmayacak.")
+        view = pd.Series(np.where(split == "test", "within", ""), index=clean.index)
+        segment = pd.Series(-1, index=clean.index)
     si = pd.read_parquet(base / f["sample_index"])
     keys = sampled_keys(si, key, split)
     in_sample = pd.Series(clean.index.isin(list(keys)), index=clean.index)
@@ -151,11 +168,17 @@ def export_one(ds, ds_cfg, ecfg, eda_root, out_root, seed, warn):
             m &= in_sample
         df = clean.loc[m, keep_cols + [label_col]].copy()
         df[INJ] = inj[m].astype(np.float32).to_numpy()
+        df["_view"] = view[m].to_numpy()
+        df["_segment"] = segment[m].astype("int64").to_numpy()
         if conflicting is not None:
             df[conf_col] = conflicting[m].to_numpy()
         df[key] = df.index
         frames[s] = df.reset_index(drop=True)
     present = set(frames["train"][label_col].astype(str).unique())
+    ci = [c for c in present if c.lower() == str(benign).lower()]
+    if benign not in present and len(ci) == 1:
+        benign = ci[0]
+        ds_cfg = {**ds_cfg, "benign_label": benign}
     if ds_cfg["benign_label"] not in present:
         warn(f"{ds}: benign etiketi '{ds_cfg['benign_label']}' train'de yok (mevcut: {sorted(present)[:8]}). "
              f"Binary görevde her şey saldırı sayılır; manifest/config'i düzeltin.")
@@ -163,8 +186,10 @@ def export_one(ds, ds_cfg, ecfg, eda_root, out_root, seed, warn):
     out = Path(out_root) / ds
     out.mkdir(parents=True, exist_ok=True)
     (out / "features.json").write_text(json.dumps({"features": feats, "fingerprint_features": fp,
-                                                    "label_col": label_col, "benign_label": benign},
-                                                   indent=2, ensure_ascii=False), encoding="utf-8")
+                                                    "shortcut_features": sc, "label_col": label_col,
+                                                    "benign_label": benign, "eda_version": eda_version,
+                                                    "split_info": split_info},
+                                                   indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     report["n_features"] = len(feats)
     report["fingerprint_features"] = fp
     for s in SPLITS:
@@ -174,6 +199,9 @@ def export_one(ds, ds_cfg, ecfg, eda_root, out_root, seed, warn):
             df = df[~df[conf_col]]
         report[s] = {"rows": int(len(df)), "conflicting_dropped": int(before - len(df)),
                      "per_class": df[label_col].astype(str).value_counts().to_dict()}
+        if s == "test":
+            report[s]["per_view"] = df["_view"].value_counts().to_dict()
+            report[s]["per_class_heldout"] = df.loc[df["_view"] == "heldout", label_col].astype(str).value_counts().to_dict()
         if s in ("train", "val"):
             att = (df[label_col].astype(str) != ds_cfg["benign_label"]).astype(float)
             report[s]["inj_agreement_binary"] = float(((df[INJ] > 0.5).astype(float) == att).mean()) if ds_cfg.get("inject_mode") != "multiclass" else None
@@ -207,8 +235,10 @@ def main(argv=None):
             inspect(paths)
             continue
         r = export_one(ds, ds_cfg, ecfg, args.eda_root, args.out, cfg["seed"], warn)
+        pv = r["test"].get("per_view", {})
         print(f"  {r['n_features']} feature | train {r['train']['rows']} (conflicting -{r['train']['conflicting_dropped']}) | "
-              f"val {r['val']['rows']} (-{r['val']['conflicting_dropped']}) | test {r['test']['rows']}")
+              f"val {r['val']['rows']} (-{r['val']['conflicting_dropped']}) | test {r['test']['rows']} "
+              f"(heldout {pv.get('heldout', 0)}, within {pv.get('within', 0)})")
     if warnings:
         print(f"\n{len(warnings)} uyarı. Ayrıntı: her dataset'in export_report.json dosyası.")
 

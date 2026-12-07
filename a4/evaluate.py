@@ -42,17 +42,23 @@ def detection_at_threshold(score, is_attack, thr):
 
 
 def evaluate(y_true, y_pred, proba, classes, benign_index, val_score=None, val_is_attack=None, fprs=(0.01, 0.001)):
-    labels = list(range(len(classes)))
+    all_labels = list(range(len(classes)))
+    labels = sorted(set(np.asarray(y_true).tolist()))
     m = {
         "n": int(len(y_true)),
+        "classes_eval": [classes[i] for i in labels],
+        "n_classes_eval": len(labels),
         "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
         "precision_macro": float(precision_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)),
         "recall_macro": float(recall_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)),
         "f1_macro": float(f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)),
         "mcc": float(matthews_corrcoef(y_true, y_pred)),
     }
+    m["evaluable"] = bool(len(labels) >= 2)
     if benign_index is not None:
         is_attack = y_true != benign_index
+        m["n_benign"] = int((~is_attack).sum())
+        m["n_attack"] = int(is_attack.sum())
         pred_attack = y_pred != benign_index
         m["fpr"] = float(pred_attack[~is_attack].mean()) if (~is_attack).any() else None
         m["detection_recall"] = float(pred_attack[is_attack].mean()) if is_attack.any() else None
@@ -68,7 +74,7 @@ def evaluate(y_true, y_pred, proba, classes, benign_index, val_score=None, val_i
                     m[f"recall_at_fpr_{f}"] = rec
                     m[f"test_fpr_at_val_thr_{f}"] = achieved
                     m[f"thr_{f}"] = thr[f]
-    p, r, f1, sup = precision_recall_fscore_support(y_true, y_pred, labels=labels, zero_division=0)
+    p, r, f1, sup = precision_recall_fscore_support(y_true, y_pred, labels=all_labels, zero_division=0)
     per_class = pd.DataFrame({"class": classes, "precision": p, "recall": r, "f1": f1, "support": sup})
-    cm = pd.DataFrame(confusion_matrix(y_true, y_pred, labels=labels), index=classes, columns=classes)
+    cm = pd.DataFrame(confusion_matrix(y_true, y_pred, labels=all_labels), index=classes, columns=classes)
     return m, per_class, cm

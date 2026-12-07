@@ -1,4 +1,5 @@
 import argparse
+import warnings
 import json
 import platform
 import sys
@@ -13,6 +14,8 @@ import pandas as pd
 from . import data, evaluate, importance, models
 from .preprocess import LabelMap, Preprocessor
 from .tune import tune
+
+warnings.filterwarnings("ignore", category=UserWarning)
 
 
 def env_info():
@@ -43,27 +46,50 @@ def jdump(obj, path):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 
 
+KEY = ["f1_macro", "balanced_accuracy", "mcc", "fpr", "detection_recall", "recall_at_fpr_0.01",
+       "pr_auc_attack", "roc_auc_attack", "n", "n_benign", "n_attack", "n_classes_eval", "evaluable"]
+
+
+def view_xy(df, ds_cfg, task, variant, policy, view, keep_classes, lm):
+    sub = data.view_frame(df, view, ds_cfg)
+    X, y = data.make_task(sub, ds_cfg, task, variant, policy, keep_classes)
+    if task == "binary":
+        return X, y.astype(np.int32)
+    return X, lm.transform(y)
+
+
 def run_one(dataset, ds_cfg, splits, task, variant, policy, model_names, cfg, out_root, args, log):
     seed = cfg["seed"]
     if data.feature_list(ds_cfg, variant) is None:
-        log(f"  ATLANDI {dataset} | {variant}: fingerprint sütunu yok")
+        log(f"  ATLANDI {dataset} | {variant}: {data.skip_reason(ds_cfg, variant)}")
         return
-    Xtr, ytr = data.make_task(splits["train"], ds_cfg, task, variant, policy)
-    Xva, yva = data.make_task(splits["val"], ds_cfg, task, variant, policy)
-    Xte, yte = data.make_task(splits["test"], ds_cfg, task, variant, policy)
+    keep_classes, dropped = None, []
+    if task == "multiclass":
+        keep_classes, dropped = data.multiclass_classes(splits["train"], ds_cfg, policy, cfg.get("min_train_per_class", 50))
+        if dropped:
+            log(f"  {dataset} | multiclass | {policy}: train'de {cfg.get('min_train_per_class', 50)} satırdan az, "
+                f"multiclass'tan çıkarıldı: {dropped}")
+    Xtr, ytr = data.make_task(splits["train"], ds_cfg, task, variant, policy, keep_classes)
+    Xva, yva = data.make_task(splits["val"], ds_cfg, task, variant, policy, keep_classes)
     Xtr, ytr = cap_rows(Xtr, ytr, args.max_train_rows, seed)
+    lm = None
     if task == "binary":
         classes, benign_index = ["benign", "attack"], 0
-        ytr_i, yva_i, yte_i = ytr.astype(np.int32), yva.astype(np.int32), yte.astype(np.int32)
+        ytr_i, yva_i = ytr.astype(np.int32), yva.astype(np.int32)
     else:
         lm = LabelMap().fit(ytr, ds_cfg["benign_label"])
         classes, benign_index = lm.classes_, lm.benign_index_
-        ytr_i, yva_i, yte_i = lm.transform(ytr), lm.transform(yva), lm.transform(yte)
+        ytr_i, yva_i = lm.transform(ytr), lm.transform(yva)
     n_classes = len(classes)
     if len(np.unique(ytr_i)) < 2:
         log(f"  ATLANDI {dataset} | {task} | {variant} | {policy}: train'de tek sınıf var "
             f"(benign etiketi '{ds_cfg['benign_label']}' doğru mu?)")
         return
+    tests = {v: view_xy(splits["test"], ds_cfg, task, variant, policy, v, keep_classes, lm) for v in data.VIEWS}
+    unseen = []
+    if task == "multiclass":
+        lab = splits["test"][ds_cfg["label_col"]].astype(str)
+        unseen = sorted(set(lab) - set(keep_classes) - set(ds_cfg.get("multiclass_excluded", [])))
     prepared = {}
     for name in model_names:
         mcfg = cfg["models"][name]
@@ -71,7 +97,8 @@ def run_one(dataset, ds_cfg, splits, task, variant, policy, model_names, cfg, ou
         key = (scale, mcfg.get("transform"))
         if key not in prepared:
             pp = Preprocessor(scale=scale, transform=mcfg.get("transform")).fit(Xtr)
-            prepared[key] = (pp, pp.transform(Xtr), pp.transform(Xva), pp.transform(Xte))
+            prepared[key] = (pp, pp.transform(Xtr), pp.transform(Xva),
+                             {v: (pp.transform(X) if len(X) else None, y) for v, (X, y) in tests.items()})
         pp, A_tr, A_va, A_te = prepared[key]
         run_name = f"{task}_{variant}" if policy == "main" else f"{task}_{variant}__{policy}"
         out = out_root / dataset / run_name / name
@@ -79,21 +106,46 @@ def run_one(dataset, ds_cfg, splits, task, variant, policy, model_names, cfg, ou
             log(f"  atlandı (var): {out}")
             continue
         out.mkdir(parents=True, exist_ok=True)
-        log(f"  {dataset} | {task} | {variant} | {policy} | {name} | train {A_tr.shape} val {A_va.shape} test {A_te.shape}")
+        sizes = " ".join(f"{v} {len(y)}" for v, (_, y) in A_te.items())
+        log(f"  {dataset} | {task} | {variant} | {policy} | {name} | train {A_tr.shape} val {A_va.shape} test: {sizes}")
         t0 = time.perf_counter()
         (val_score, best_params, model, best_fit_s), grid_rows = tune(
             name, mcfg, A_tr, ytr_i, A_va, yva_i, n_classes, seed, quick=args.quick, log=log
         )
         tune_s = time.perf_counter() - t0
-        t1 = time.perf_counter()
-        pred = model.predict(A_te)
-        proba = model.predict_proba(A_te) if hasattr(model, "predict_proba") else None
-        pred_s = time.perf_counter() - t1
         vproba = model.predict_proba(A_va)
         vscore = evaluate.attack_score(vproba, benign_index)
-        m, per_class, cm = evaluate.evaluate(
-            yte_i, pred, proba, classes, benign_index, val_score=vscore, val_is_attack=(yva_i != benign_index)
-        )
+        views = {}
+        t1 = time.perf_counter()
+        for v, (A, y) in A_te.items():
+            if A is None:
+                views[v] = None
+                continue
+            pred = model.predict(A)
+            proba = model.predict_proba(A)
+            mv, per_class, cm = evaluate.evaluate(
+                y, pred, proba, classes, benign_index, val_score=vscore, val_is_attack=(yva_i != benign_index)
+            )
+            views[v] = mv
+            jdump(mv, out / f"metrics_{v}.json")
+            per_class.to_csv(out / f"per_class_{v}.csv", index=False)
+            cm.to_csv(out / f"confusion_{v}.csv")
+        pred_s = time.perf_counter() - t1
+        main_view = "heldout" if views.get("heldout") and views["heldout"]["evaluable"] else "within"
+        m = dict(views.get("heldout") or {})
+        m["heldout_evaluable"] = bool(views.get("heldout") and views["heldout"]["evaluable"])
+        if not m["heldout_evaluable"]:
+            for k in ("f1_macro", "balanced_accuracy", "mcc", "precision_macro", "recall_macro", "roc_auc_attack",
+                      "pr_auc_attack", "recall_at_fpr_0.01", "recall_at_fpr_0.001"):
+                m[k] = None
+        for v in ("within", "all"):
+            for k in KEY:
+                if views.get(v) is not None and k in views[v]:
+                    m[f"{v}_{k}"] = views[v][k]
+        for f in ("per_class", "confusion"):
+            src = out / f"{f}_{main_view}.csv"
+            if src.exists():
+                (out / f"{f}.csv").write_bytes(src.read_bytes())
         imp = importance.table(name, model, list(Xtr.columns))
         if imp is not None:
             imp.to_csv(out / "feature_importance.csv", index=False)
@@ -103,13 +155,13 @@ def run_one(dataset, ds_cfg, splits, task, variant, policy, model_names, cfg, ou
         m.update({
             "dataset": dataset, "task": task, "variant": variant, "policy": policy, "model": name,
             "val_f1_macro": float(val_score), "n_train": int(len(ytr_i)), "n_val": int(len(yva_i)),
-            "n_features": int(A_tr.shape[1]), "n_classes": n_classes,
+            "n_features": int(A_tr.shape[1]), "n_classes": n_classes, "classes_train": classes,
+            "multiclass_dropped_small": dropped, "unseen_test_classes": unseen,
+            "eda_version": ds_cfg.get("eda_version"),
         })
         jdump(m, out / "metrics.json")
         jdump({k: v for k, v in best_params.items() if k != "_"}, out / "best_params.json")
         pd.DataFrame(grid_rows).to_csv(out / "grid.csv", index=False)
-        per_class.to_csv(out / "per_class.csv", index=False)
-        cm.to_csv(out / "confusion.csv")
         jdump({"tune_seconds": round(tune_s, 2), "best_fit_seconds": round(best_fit_s, 2),
                "predict_test_seconds": round(pred_s, 2), "grid_size": len(grid_rows)}, out / "runtime.json")
         jdump({**env_info(), "seed": seed, "config_version": cfg.get("version"), "quick": args.quick,
@@ -117,8 +169,13 @@ def run_one(dataset, ds_cfg, splits, task, variant, policy, model_names, cfg, ou
         if not args.no_save_models:
             joblib.dump({"model": model, "preprocessor": pp, "classes": classes, "features": list(Xtr.columns)},
                         out / "model.joblib", compress=3)
-        log(f"    TEST f1_macro={m['f1_macro']:.4f} bal_acc={m['balanced_accuracy']:.4f} mcc={m['mcc']:.4f} "
-            f"fpr={m.get('fpr')} recall@1%={m.get('recall_at_fpr_0.01')}")
+
+        def fmt(v):
+            mv = views.get(v)
+            if not mv:
+                return f"{v}: yok"
+            return f"{v}: f1={mv['f1_macro']:.4f} mcc={mv['mcc']:.4f} fpr={mv.get('fpr')}" + ("" if mv["evaluable"] else " (tek sınıf)")
+        log(f"    TEST {fmt('heldout')} | {fmt('within')} | {fmt('all')}")
 
 
 def main(argv=None):

@@ -4,15 +4,19 @@ from pathlib import Path
 
 import pandas as pd
 
-COLS = ["dataset", "task", "variant", "policy", "model", "f1_macro", "balanced_accuracy", "mcc", "precision_macro",
-        "recall_macro", "fpr", "detection_recall", "recall_at_fpr_0.01", "recall_at_fpr_0.001",
-        "pr_auc_attack", "roc_auc_attack", "inj_spurious_rank", "val_f1_macro", "n_train", "n_features", "n_classes"]
+COLS = ["dataset", "task", "variant", "policy", "model", "heldout_evaluable", "f1_macro", "balanced_accuracy", "mcc",
+        "precision_macro", "recall_macro", "fpr", "detection_recall", "recall_at_fpr_0.01", "recall_at_fpr_0.001",
+        "pr_auc_attack", "roc_auc_attack", "n", "n_benign", "n_attack", "n_classes_eval",
+        "within_f1_macro", "within_mcc", "within_fpr", "within_n", "within_n_classes_eval",
+        "all_f1_macro", "all_mcc", "all_fpr", "all_n",
+        "inj_spurious_rank", "val_f1_macro", "n_train", "n_features", "n_classes"]
 
 
 def collect(root):
     rows = []
     for p in Path(root).glob("*/*/*/metrics.json"):
         m = json.loads(p.read_text(encoding="utf-8"))
+        m = {k: v for k, v in m.items() if not isinstance(v, (list, dict))}
         rt = p.with_name("runtime.json")
         if rt.exists():
             m.update(json.loads(rt.read_text(encoding="utf-8")))
@@ -36,7 +40,8 @@ def main(argv=None):
     df.to_csv(root / "baseline_summary.csv", index=False)
     show = df.copy()
     for c in show.select_dtypes("number").columns:
-        if c not in ("n_train", "n_features", "n_classes", "inj_spurious_rank"):
+        if c not in ("n_train", "n_features", "n_classes", "inj_spurious_rank", "n", "n_benign", "n_attack",
+                     "within_n", "all_n", "n_classes_eval", "within_n_classes_eval"):
             show[c] = show[c].round(4)
     (root / "baseline_summary.md").write_text(show.to_markdown(index=False), encoding="utf-8")
     print(show.to_string(index=False))
