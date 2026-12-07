@@ -1,0 +1,613 @@
+15:52:15 == cicids2017_orig: yükleniyor
+15:52:18   cicids2017_orig | binary | no_inject | main | logreg | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+15:52:19     logreg {'C': 0.01, 'val_f1_macro': 0.985676245677239, 'fit_seconds': 1.29}
+15:52:21     logreg {'C': 0.1, 'val_f1_macro': 0.9830570112813561, 'fit_seconds': 2.04}
+15:52:26     logreg {'C': 1, 'val_f1_macro': 0.9788810235422445, 'fit_seconds': 4.63}
+15:52:31     logreg {'C': 10, 'val_f1_macro': 0.9794958790370427, 'fit_seconds': 5.08}
+15:52:32     TEST heldout: f1=0.4431 mcc=0.0746 fpr=0.016529798836574527 | within: f1=0.9578 mcc=0.9161 fpr=0.016529798836574527 | all: f1=0.6152 mcc=0.3933 fpr=0.016529798836574527
+15:52:33   cicids2017_orig | binary | no_inject | main | dtree | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+15:52:37     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.9859111991047462, 'fit_seconds': 4.78}
+15:52:42     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9858742957103266, 'fit_seconds': 4.93}
+15:52:47     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.9857450231465346, 'fit_seconds': 4.76}
+15:52:54     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9505130414425941, 'fit_seconds': 7.28}
+15:53:01     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9504392763023679, 'fit_seconds': 7.12}
+15:53:08     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.9524658060771041, 'fit_seconds': 6.72}
+15:53:16     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.948421218008795, 'fit_seconds': 8.13}
+15:53:25     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.9473335339609594, 'fit_seconds': 8.32}
+15:53:33     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9536460276573568, 'fit_seconds': 7.91}
+15:53:41     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9538376271496531, 'fit_seconds': 8.21}
+15:53:49     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9504011237082071, 'fit_seconds': 8.57}
+15:53:59     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.9536737053177449, 'fit_seconds': 9.74}
+15:54:00     TEST heldout: f1=0.4125 mcc=0.0190 fpr=0.004505191976942809 | within: f1=0.9838 mcc=0.9676 fpr=0.004505191976942809 | all: f1=0.6066 mcc=0.4048 fpr=0.004505191976942809
+15:54:00   cicids2017_orig | binary | no_inject | main | rf | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+15:54:28     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9926628245234237, 'fit_seconds': 27.25}
+15:54:55     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9931817972466499, 'fit_seconds': 26.84}
+15:55:24     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9930985649968127, 'fit_seconds': 29.12}
+15:55:29     TEST heldout: f1=0.9722 mcc=0.9454 fpr=0.03194724082672474 | within: f1=0.9417 mcc=0.8879 fpr=0.03194724082672474 | all: f1=0.9751 mcc=0.9508 fpr=0.03194724082672474
+15:55:29   cicids2017_orig | binary | no_inject | main | lightgbm | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+15:55:32     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9561826379615534, 'fit_seconds': 2.91, 'best_iteration': 127}
+15:55:35     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9526236270714207, 'fit_seconds': 3.02, 'best_iteration': 78}
+15:55:38     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.8989725134293787, 'fit_seconds': 2.84, 'best_iteration': 34}
+15:55:40     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9558691746004142, 'fit_seconds': 1.84, 'best_iteration': 62}
+15:55:42     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9526605242374597, 'fit_seconds': 2.03, 'best_iteration': 38}
+15:55:48     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9492671305018431, 'fit_seconds': 6.15, 'best_iteration': 171}
+15:55:52     TEST heldout: f1=0.9874 mcc=0.9751 fpr=0.0003756772462857847 | within: f1=0.9967 mcc=0.9934 fpr=0.0003756772462857847 | all: f1=0.9887 mcc=0.9777 fpr=0.0003756772462857847
+15:55:54   cicids2017_orig | binary | with_inj_spurious | main | logreg | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+15:55:55     logreg {'C': 0.01, 'val_f1_macro': 0.9953346706269715, 'fit_seconds': 0.53}
+15:55:56     logreg {'C': 0.1, 'val_f1_macro': 0.9954268544994396, 'fit_seconds': 0.91}
+15:55:57     logreg {'C': 1, 'val_f1_macro': 0.9951210314067473, 'fit_seconds': 1.2}
+15:55:58     logreg {'C': 10, 'val_f1_macro': 0.9948152749248136, 'fit_seconds': 1.2}
+15:55:59     TEST heldout: f1=0.5288 mcc=0.1952 fpr=0.03951361536519937 | within: f1=0.7788 mcc=0.5631 fpr=0.03951361536519937 | all: f1=0.5873 mcc=0.3171 fpr=0.03951361536519937
+15:56:00   cicids2017_orig | binary | with_inj_spurious | main | dtree | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+15:56:05     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.9962242943807802, 'fit_seconds': 5.02}
+15:56:10     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9962150677636183, 'fit_seconds': 5.18}
+15:56:15     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.9970377271464131, 'fit_seconds': 5.52}
+15:56:24     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9972697251573636, 'fit_seconds': 8.76}
+15:56:33     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9971679391011172, 'fit_seconds': 8.72}
+15:56:41     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.9977132590151587, 'fit_seconds': 8.69}
+15:56:54     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9974918049526309, 'fit_seconds': 12.11}
+15:57:06     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.997140001178602, 'fit_seconds': 12.07}
+15:57:17     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9978151075502193, 'fit_seconds': 11.65}
+15:57:32     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9961859710428107, 'fit_seconds': 14.37}
+15:57:46     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9972140464555315, 'fit_seconds': 14.24}
+15:58:00     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.9978151075502193, 'fit_seconds': 13.56}
+15:58:01     TEST heldout: f1=0.5411 mcc=0.2723 fpr=0.014105506606636573 | within: f1=0.9283 mcc=0.8572 fpr=0.014105506606636573 | all: f1=0.6532 mcc=0.4480 fpr=0.014105506606636573
+15:58:01   cicids2017_orig | binary | with_inj_spurious | main | rf | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+15:58:25     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9972238669919831, 'fit_seconds': 24.34}
+15:58:50     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.99647494607047, 'fit_seconds': 25.34}
+15:59:16     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.997075670459288, 'fit_seconds': 25.36}
+15:59:20     TEST heldout: f1=0.5440 mcc=0.2966 fpr=0.007410820678684425 | within: f1=0.9081 mcc=0.8230 fpr=0.007410820678684425 | all: f1=0.6407 mcc=0.4428 fpr=0.007410820678684425
+15:59:20   cicids2017_orig | binary | with_inj_spurious | main | lightgbm | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+15:59:23     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9990372296428578, 'fit_seconds': 2.61, 'best_iteration': 132}
+15:59:26     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9984356591850223, 'fit_seconds': 2.87, 'best_iteration': 94}
+15:59:31     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9977232183974939, 'fit_seconds': 5.04, 'best_iteration': 110}
+15:59:33     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9989539208081144, 'fit_seconds': 1.61, 'best_iteration': 54}
+15:59:37     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9992131215595386, 'fit_seconds': 3.9, 'best_iteration': 148}
+15:59:41     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9977139732673519, 'fit_seconds': 3.3, 'best_iteration': 53}
+15:59:46     TEST heldout: f1=0.5661 mcc=0.3242 fpr=0.00912191313637671 | within: f1=0.9474 mcc=0.8954 fpr=0.00912191313637671 | all: f1=0.6751 mcc=0.4846 fpr=0.00912191313637671
+15:59:48   cicids2017_orig | binary | no_fingerprint | main | logreg | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+15:59:49     logreg {'C': 0.01, 'val_f1_macro': 0.9571898397221485, 'fit_seconds': 1.78}
+15:59:54     logreg {'C': 0.1, 'val_f1_macro': 0.9565794623778753, 'fit_seconds': 4.08}
+16:00:01     logreg {'C': 1, 'val_f1_macro': 0.9586490186207226, 'fit_seconds': 7.51}
+16:00:15     logreg {'C': 10, 'val_f1_macro': 0.9201695789622912, 'fit_seconds': 13.65}
+16:00:16     TEST heldout: f1=0.7539 mcc=0.5487 fpr=0.043226363150758104 | within: f1=0.8649 mcc=0.7303 fpr=0.043226363150758104 | all: f1=0.7823 mcc=0.6026 fpr=0.043226363150758104
+16:00:16   cicids2017_orig | binary | no_fingerprint | main | dtree | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+16:00:21     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.966991826450815, 'fit_seconds': 4.46}
+16:00:25     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9669454136673119, 'fit_seconds': 4.33}
+16:00:29     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.966966121837291, 'fit_seconds': 4.42}
+16:00:36     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9328318951694532, 'fit_seconds': 6.26}
+16:00:42     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9331126026973107, 'fit_seconds': 6.24}
+16:00:48     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.9325696246108628, 'fit_seconds': 5.61}
+16:00:55     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9356429313678811, 'fit_seconds': 7.15}
+16:01:02     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.9340686968456174, 'fit_seconds': 6.8}
+16:01:08     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9323455941269968, 'fit_seconds': 6.33}
+16:01:15     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9370031518760017, 'fit_seconds': 7.08}
+16:01:22     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9343444696298568, 'fit_seconds': 6.75}
+16:01:28     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.9326097221825975, 'fit_seconds': 6.3}
+16:01:29     TEST heldout: f1=0.4004 mcc=-0.0871 fpr=0.026200552949946877 | within: f1=0.9398 mcc=0.8813 fpr=0.026200552949946877 | all: f1=0.5876 mcc=0.3385 fpr=0.026200552949946877
+16:01:29   cicids2017_orig | binary | no_fingerprint | main | rf | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+16:01:51     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9772733835254424, 'fit_seconds': 22.04}
+16:02:15     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9786096651131113, 'fit_seconds': 23.76}
+16:02:39     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9785261398824021, 'fit_seconds': 23.55}
+16:02:44     TEST heldout: f1=0.9566 mcc=0.9143 fpr=0.0430708092909679 | within: f1=0.9106 mcc=0.8264 fpr=0.0430708092909679 | all: f1=0.9570 mcc=0.9144 fpr=0.0430708092909679
+16:02:44   cicids2017_orig | binary | no_fingerprint | main | lightgbm | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+16:02:47     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9776218223773345, 'fit_seconds': 2.44, 'best_iteration': 95}
+16:02:50     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9777146970004029, 'fit_seconds': 3.52, 'best_iteration': 99}
+16:02:55     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9778843071866503, 'fit_seconds': 4.71, 'best_iteration': 90}
+16:02:57     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9779904633461785, 'fit_seconds': 2.08, 'best_iteration': 73}
+16:03:00     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9779741505802483, 'fit_seconds': 2.91, 'best_iteration': 74}
+16:03:04     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9779026220923275, 'fit_seconds': 3.27, 'best_iteration': 48}
+16:03:07     TEST heldout: f1=0.9887 mcc=0.9776 fpr=0.013318932372225712 | within: f1=0.9436 mcc=0.8874 fpr=0.013318932372225712 | all: f1=0.9792 mcc=0.9584 fpr=0.013318932372225712
+16:03:07   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+16:03:07   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+16:03:10   cicids2017_orig | multiclass | no_inject | main | logreg | train (474020, 65) val (108714, 65) test: heldout 499283 within 395484 all 554049
+16:03:25     logreg {'C': 0.01, 'val_f1_macro': 0.685997380208737, 'fit_seconds': 15.53}
+16:03:42     logreg {'C': 0.1, 'val_f1_macro': 0.7031581237415861, 'fit_seconds': 17.01}
+16:04:17     logreg {'C': 1, 'val_f1_macro': 0.7203694957323675, 'fit_seconds': 34.71}
+16:04:52     logreg {'C': 10, 'val_f1_macro': 0.731288210821737, 'fit_seconds': 35.27}
+16:04:54     TEST heldout: f1=0.8159 mcc=0.6673 fpr=0.015082854442676935 | within: f1=0.6234 mcc=0.8938 fpr=0.015082854442676935 | all: f1=0.6139 mcc=0.7301 fpr=0.015082854442676935
+16:04:54   cicids2017_orig | multiclass | no_inject | main | dtree | train (474020, 65) val (108714, 65) test: heldout 499283 within 395484 all 554049
+16:04:59     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.45044153652860236, 'fit_seconds': 5.26}
+16:05:05     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.449413756432344, 'fit_seconds': 5.24}
+16:05:10     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.44539164843046236, 'fit_seconds': 5.16}
+16:05:17     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.6726545380560558, 'fit_seconds': 7.41}
+16:05:25     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.6702848366606915, 'fit_seconds': 7.36}
+16:05:32     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.6603560953206242, 'fit_seconds': 7.34}
+16:05:40     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.6656802195265943, 'fit_seconds': 8.22}
+16:05:48     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.6422688730038985, 'fit_seconds': 8.07}
+16:05:57     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.6785173843569577, 'fit_seconds': 8.82}
+16:06:06     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.6654246939415098, 'fit_seconds': 8.34}
+16:06:14     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.6422436825000775, 'fit_seconds': 8.18}
+16:06:23     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.6778075400171737, 'fit_seconds': 8.79}
+16:06:23     TEST heldout: f1=0.6724 mcc=0.4659 fpr=0.01235332445013178 | within: f1=0.5332 mcc=0.8711 fpr=0.01235332445013178 | all: f1=0.4738 mcc=0.6022 fpr=0.01235332445013178
+16:06:23   cicids2017_orig | multiclass | no_inject | main | rf | train (474020, 65) val (108714, 65) test: heldout 499283 within 395484 all 554049
+16:06:48     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7602607138585729, 'fit_seconds': 24.52}
+16:07:14     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.753930232383075, 'fit_seconds': 25.3}
+16:07:39     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7475017751737915, 'fit_seconds': 24.94}
+16:07:47     TEST heldout: f1=0.9911 mcc=0.9520 fpr=0.030969892990684377 | within: f1=0.6555 mcc=0.8671 fpr=0.030969892990684377 | all: f1=0.6832 mcc=0.9510 fpr=0.030969892990684377
+16:07:47   cicids2017_orig | multiclass | no_inject | main | lightgbm | train (474020, 65) val (108714, 65) test: heldout 499283 within 395484 all 554049
+16:08:09     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.6958844398055772, 'fit_seconds': 21.25, 'best_iteration': 104}
+16:08:44     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.6850145808848088, 'fit_seconds': 33.42, 'best_iteration': 108}
+16:09:22     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.7175575802168214, 'fit_seconds': 37.33, 'best_iteration': 58}
+16:09:37     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.754795962294601, 'fit_seconds': 14.48, 'best_iteration': 48}
+16:10:01     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.7099960417675342, 'fit_seconds': 23.49, 'best_iteration': 55}
+16:10:36     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.6841303190945037, 'fit_seconds': 34.59, 'best_iteration': 71}
+16:10:46     TEST heldout: f1=0.9916 mcc=0.9546 fpr=0.029167816199907253 | within: f1=0.6890 mcc=0.8893 fpr=0.029167816199907253 | all: f1=0.7138 mcc=0.9587 fpr=0.029167816199907253
+16:10:46   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+16:10:50   cicids2017_orig | multiclass | with_inj_spurious | main | logreg | train (474020, 66) val (108714, 66) test: heldout 499283 within 395484 all 554049
+16:11:06     logreg {'C': 0.01, 'val_f1_macro': 0.7460013087092223, 'fit_seconds': 16.81}
+16:11:25     logreg {'C': 0.1, 'val_f1_macro': 0.7607658393704703, 'fit_seconds': 18.24}
+16:11:47     logreg {'C': 1, 'val_f1_macro': 0.7619668783559185, 'fit_seconds': 21.95}
+16:12:11     logreg {'C': 10, 'val_f1_macro': 0.7671309006823308, 'fit_seconds': 23.9}
+16:12:12     TEST heldout: f1=0.7360 mcc=0.5482 fpr=0.021651336295704954 | within: f1=0.5916 mcc=0.8148 fpr=0.021651336295704954 | all: f1=0.5772 mcc=0.6323 fpr=0.021651336295704954
+16:12:12   cicids2017_orig | multiclass | with_inj_spurious | main | dtree | train (474020, 66) val (108714, 66) test: heldout 499283 within 395484 all 554049
+16:12:18     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.5638086498153184, 'fit_seconds': 5.26}
+16:12:23     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.5566779839765365, 'fit_seconds': 5.22}
+16:12:28     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.5617758284569813, 'fit_seconds': 5.22}
+16:12:36     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.7194821496497417, 'fit_seconds': 7.46}
+16:12:43     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.7115884081825183, 'fit_seconds': 7.37}
+16:12:50     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.6812347916225724, 'fit_seconds': 7.24}
+16:12:58     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.6646082234801249, 'fit_seconds': 8.09}
+16:13:06     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.6910262983338268, 'fit_seconds': 8.18}
+16:13:14     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.684816992860315, 'fit_seconds': 7.54}
+16:13:22     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.7110138444016828, 'fit_seconds': 8.04}
+16:13:30     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.6918202501561436, 'fit_seconds': 7.81}
+16:13:38     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.688195334076951, 'fit_seconds': 7.58}
+16:13:38     TEST heldout: f1=0.4720 mcc=0.1035 fpr=0.05481952817285849 | within: f1=0.5033 mcc=0.6114 fpr=0.05481952817285849 | all: f1=0.4434 mcc=0.3361 fpr=0.05481952817285849
+16:13:38   cicids2017_orig | multiclass | with_inj_spurious | main | rf | train (474020, 66) val (108714, 66) test: heldout 499283 within 395484 all 554049
+16:14:03     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8127378740897573, 'fit_seconds': 24.32}
+16:14:28     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8315722553172499, 'fit_seconds': 24.49}
+16:14:53     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8128492397583399, 'fit_seconds': 24.74}
+16:15:01     TEST heldout: f1=0.7913 mcc=0.6431 fpr=0.005071642824858094 | within: f1=0.6597 mcc=0.8536 fpr=0.005071642824858094 | all: f1=0.6534 mcc=0.7039 fpr=0.005071642824858094
+16:15:01   cicids2017_orig | multiclass | with_inj_spurious | main | lightgbm | train (474020, 66) val (108714, 66) test: heldout 499283 within 395484 all 554049
+16:15:23     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.7777012275943044, 'fit_seconds': 21.48, 'best_iteration': 106}
+16:15:56     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.7923441904185237, 'fit_seconds': 31.12, 'best_iteration': 101}
+16:16:49     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.7965183854579663, 'fit_seconds': 51.14, 'best_iteration': 110}
+16:17:06     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.7852161284810376, 'fit_seconds': 17.07, 'best_iteration': 68}
+16:17:26     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.8023683766062534, 'fit_seconds': 19.4, 'best_iteration': 43}
+16:17:58     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.8608210125157992, 'fit_seconds': 31.03, 'best_iteration': 55}
+16:18:23     TEST heldout: f1=0.6528 mcc=0.4505 fpr=0.007017533561478995 | within: f1=0.6604 mcc=0.8759 fpr=0.007017533561478995 | all: f1=0.6271 mcc=0.5919 fpr=0.007017533561478995
+16:18:23   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+16:18:26   cicids2017_orig | multiclass | no_fingerprint | main | logreg | train (474020, 61) val (108714, 61) test: heldout 499283 within 395484 all 554049
+16:18:47     logreg {'C': 0.01, 'val_f1_macro': 0.5964338899731109, 'fit_seconds': 20.74}
+16:19:20     logreg {'C': 0.1, 'val_f1_macro': 0.6360818229852659, 'fit_seconds': 32.52}
+16:20:14     logreg {'C': 1, 'val_f1_macro': 0.6519716419139211, 'fit_seconds': 54.34}
+16:21:42     logreg {'C': 10, 'val_f1_macro': 0.6584296521438728, 'fit_seconds': 87.92}
+16:21:43     TEST heldout: f1=0.9737 mcc=0.8686 fpr=0.09691592460627263 | within: f1=0.5322 mcc=0.6702 fpr=0.09691592460627263 | all: f1=0.5649 mcc=0.8653 fpr=0.09691592460627263
+16:21:44   cicids2017_orig | multiclass | no_fingerprint | main | dtree | train (474020, 61) val (108714, 61) test: heldout 499283 within 395484 all 554049
+16:21:48     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.5928018836965925, 'fit_seconds': 4.63}
+16:21:53     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.5927714478090499, 'fit_seconds': 4.54}
+16:21:57     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.5925193596827667, 'fit_seconds': 4.55}
+16:22:03     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.6561445255312596, 'fit_seconds': 5.92}
+16:22:09     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.6503253204201335, 'fit_seconds': 5.89}
+16:22:15     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.6497856809037695, 'fit_seconds': 5.73}
+16:22:21     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.679224633532805, 'fit_seconds': 6.16}
+16:22:28     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.6789208315575849, 'fit_seconds': 6.45}
+16:22:34     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.6644383886152576, 'fit_seconds': 6.08}
+16:22:40     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.6883424751416202, 'fit_seconds': 6.18}
+16:22:46     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.6850063388804698, 'fit_seconds': 6.65}
+16:22:52     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.6651498605162907, 'fit_seconds': 6.01}
+16:22:53     TEST heldout: f1=0.9653 mcc=0.8527 fpr=0.09413943495794176 | within: f1=0.6095 mcc=0.7280 fpr=0.09413943495794176 | all: f1=0.6316 mcc=0.8732 fpr=0.09413943495794176
+16:22:53   cicids2017_orig | multiclass | no_fingerprint | main | rf | train (474020, 61) val (108714, 61) test: heldout 499283 within 395484 all 554049
+16:23:16     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.6718968718903314, 'fit_seconds': 22.11}
+16:23:39     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.6981104861201818, 'fit_seconds': 22.72}
+16:24:01     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.6957441062756454, 'fit_seconds': 22.33}
+16:24:10     TEST heldout: f1=0.9683 mcc=0.8662 fpr=0.082631384311953 | within: f1=0.6151 mcc=0.7435 fpr=0.082631384311953 | all: f1=0.6451 mcc=0.8827 fpr=0.082631384311953
+16:24:10   cicids2017_orig | multiclass | no_fingerprint | main | lightgbm | train (474020, 61) val (108714, 61) test: heldout 499283 within 395484 all 554049
+16:24:41     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.7225870459149738, 'fit_seconds': 29.55, 'best_iteration': 157}
+16:25:27     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.695533595646209, 'fit_seconds': 44.72, 'best_iteration': 172}
+16:26:32     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.6896312996955704, 'fit_seconds': 61.82, 'best_iteration': 146}
+16:26:48     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.6883456663446555, 'fit_seconds': 15.7, 'best_iteration': 60}
+16:27:15     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.7202340321600674, 'fit_seconds': 26.71, 'best_iteration': 80}
+16:27:47     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.6914913632759624, 'fit_seconds': 30.86, 'best_iteration': 62}
+16:28:22     TEST heldout: f1=0.9576 mcc=0.8340 fpr=0.09997417218931785 | within: f1=0.5969 mcc=0.7086 fpr=0.09997417218931785 | all: f1=0.6273 mcc=0.8560 fpr=0.09997417218931785
+16:28:22   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+16:28:22   cicids2017_orig: veride flagged satır yok, with_flagged atlandı
+16:28:22 == cicids2017_corrected: yükleniyor
+16:28:25   cicids2017_corrected | binary | no_inject | main | logreg | train (392605, 76) val (91279, 76) test: heldout 447784 within 327478 all 486277
+16:28:26     logreg {'C': 0.01, 'val_f1_macro': 0.991318029442525, 'fit_seconds': 0.87}
+16:28:28     logreg {'C': 0.1, 'val_f1_macro': 0.9725258719025427, 'fit_seconds': 1.52}
+16:28:31     logreg {'C': 1, 'val_f1_macro': 0.9421109773542582, 'fit_seconds': 2.95}
+16:28:34     logreg {'C': 10, 'val_f1_macro': 0.9265265140644809, 'fit_seconds': 3.53}
+16:28:35     TEST heldout: f1=0.4549 mcc=0.1728 fpr=0.005526238386075402 | within: f1=0.9869 mcc=0.9739 fpr=0.005526238386075402 | all: f1=0.5914 mcc=0.3870 fpr=0.005526238386075402
+16:28:36   cicids2017_corrected | binary | no_inject | main | dtree | train (392605, 76) val (91279, 76) test: heldout 447784 within 327478 all 486277
+16:28:40     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.9115333276822473, 'fit_seconds': 4.79}
+16:28:45     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9114457642642543, 'fit_seconds': 4.76}
+16:28:50     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.9112925508497423, 'fit_seconds': 4.78}
+16:28:58     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9789965342848215, 'fit_seconds': 7.83}
+16:29:04     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9409186811719517, 'fit_seconds': 6.65}
+16:29:11     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.9675869053946948, 'fit_seconds': 6.26}
+16:29:22     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9781674384248672, 'fit_seconds': 10.99}
+16:29:30     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.9404292593375291, 'fit_seconds': 8.74}
+16:29:38     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9669310083885803, 'fit_seconds': 8.01}
+16:29:49     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9791847425061599, 'fit_seconds': 10.62}
+16:29:58     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9404402787207998, 'fit_seconds': 8.77}
+16:30:06     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.9669310083885803, 'fit_seconds': 8.08}
+16:30:07     TEST heldout: f1=0.8812 mcc=0.7829 fpr=0.006983061404571171 | within: f1=0.9821 mcc=0.9644 fpr=0.006983061404571171 | all: f1=0.8980 mcc=0.8116 fpr=0.006983061404571171
+16:30:07   cicids2017_corrected | binary | no_inject | main | rf | train (392605, 76) val (91279, 76) test: heldout 447784 within 327478 all 486277
+16:30:27     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9761013715276976, 'fit_seconds': 20.51}
+16:30:49     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9760355980268638, 'fit_seconds': 21.24}
+16:31:10     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9760355980268638, 'fit_seconds': 20.92}
+16:31:13     TEST heldout: f1=0.9956 mcc=0.9913 fpr=0.0055296987732927315 | within: f1=0.9853 mcc=0.9706 fpr=0.0055296987732927315 | all: f1=0.9953 mcc=0.9905 fpr=0.0055296987732927315
+16:31:13   cicids2017_corrected | binary | no_inject | main | lightgbm | train (392605, 76) val (91279, 76) test: heldout 447784 within 327478 all 486277
+16:31:16     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9596892258532541, 'fit_seconds': 2.05, 'best_iteration': 86}
+16:31:19     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9593808094674399, 'fit_seconds': 3.07, 'best_iteration': 110}
+16:31:23     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.958953863468571, 'fit_seconds': 4.54, 'best_iteration': 100}
+16:31:25     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9597190542001756, 'fit_seconds': 1.38, 'best_iteration': 32}
+16:31:27     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9596434728280987, 'fit_seconds': 2.15, 'best_iteration': 43}
+16:31:31     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.957365084880196, 'fit_seconds': 3.89, 'best_iteration': 77}
+16:31:33     TEST heldout: f1=0.8785 mcc=0.7792 fpr=0.005733861619115179 | within: f1=0.9856 mcc=0.9714 fpr=0.005733861619115179 | all: f1=0.8962 mcc=0.8090 fpr=0.005733861619115179
+16:31:35   cicids2017_corrected | binary | with_inj_spurious | main | logreg | train (392605, 77) val (91279, 77) test: heldout 447784 within 327478 all 486277
+16:31:36     logreg {'C': 0.01, 'val_f1_macro': 0.9970702098866642, 'fit_seconds': 0.51}
+16:31:36     logreg {'C': 0.1, 'val_f1_macro': 0.9975900306313855, 'fit_seconds': 0.65}
+16:31:37     logreg {'C': 1, 'val_f1_macro': 0.9902633658728166, 'fit_seconds': 0.88}
+16:31:39     logreg {'C': 10, 'val_f1_macro': 0.9893267644302537, 'fit_seconds': 1.29}
+16:31:40     TEST heldout: f1=0.5037 mcc=0.2026 fpr=0.024139661228091424 | within: f1=0.9262 mcc=0.8535 fpr=0.024139661228091424 | all: f1=0.6068 mcc=0.3740 fpr=0.024139661228091424
+16:31:40   cicids2017_corrected | binary | with_inj_spurious | main | dtree | train (392605, 77) val (91279, 77) test: heldout 447784 within 327478 all 486277
+16:31:45     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.9970271270083413, 'fit_seconds': 4.91}
+16:31:50     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9981982275592028, 'fit_seconds': 4.81}
+16:31:55     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.997866568474308, 'fit_seconds': 4.88}
+16:32:03     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9977342591275726, 'fit_seconds': 7.86}
+16:32:10     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9984303610247461, 'fit_seconds': 7.91}
+16:32:18     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.997910767216079, 'fit_seconds': 7.93}
+16:32:29     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9959120966786432, 'fit_seconds': 10.95}
+16:32:40     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.9964860402945066, 'fit_seconds': 10.13}
+16:32:50     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9978997174621583, 'fit_seconds': 10.07}
+16:33:01     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.995934209933542, 'fit_seconds': 11.29}
+16:33:11     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9964749973207081, 'fit_seconds': 10.49}
+16:33:22     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.998463313309216, 'fit_seconds': 10.57}
+16:33:23     TEST heldout: f1=0.5312 mcc=0.2898 fpr=0.007515961036039933 | within: f1=0.9727 mcc=0.9454 fpr=0.007515961036039933 | all: f1=0.6353 mcc=0.4385 fpr=0.007515961036039933
+16:33:23   cicids2017_corrected | binary | with_inj_spurious | main | rf | train (392605, 77) val (91279, 77) test: heldout 447784 within 327478 all 486277
+16:33:44     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9992592730929385, 'fit_seconds': 20.73}
+16:34:04     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.999281387368977, 'fit_seconds': 20.48}
+16:34:24     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9992924444369202, 'fit_seconds': 19.97}
+16:34:28     TEST heldout: f1=0.5524 mcc=0.3368 fpr=0.0015848573455369656 | within: f1=0.9928 mcc=0.9856 fpr=0.0015848573455369656 | all: f1=0.6542 mcc=0.4722 fpr=0.0015848573455369656
+16:34:28   cicids2017_corrected | binary | with_inj_spurious | main | lightgbm | train (392605, 77) val (91279, 77) test: heldout 447784 within 327478 all 486277
+16:34:31     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9985740811760344, 'fit_seconds': 2.74, 'best_iteration': 143}
+16:34:36     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9991819267047711, 'fit_seconds': 5.44, 'best_iteration': 224}
+16:34:45     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9989498257949592, 'fit_seconds': 8.01, 'best_iteration': 216}
+16:34:47     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9985409293929755, 'fit_seconds': 1.82, 'best_iteration': 70}
+16:34:50     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.998960878085561, 'fit_seconds': 3.24, 'best_iteration': 112}
+16:34:55     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9990382373483462, 'fit_seconds': 5.04, 'best_iteration': 114}
+16:35:02     TEST heldout: f1=0.5378 mcc=0.3125 fpr=0.0031039673339446684 | within: f1=0.9896 mcc=0.9791 fpr=0.0031039673339446684 | all: f1=0.6442 mcc=0.4572 fpr=0.0031039673339446684
+16:35:05   cicids2017_corrected | binary | no_fingerprint | main | logreg | train (392605, 72) val (91279, 72) test: heldout 447784 within 327478 all 486277
+16:35:06     logreg {'C': 0.01, 'val_f1_macro': 0.9166474324916356, 'fit_seconds': 1.13}
+16:35:08     logreg {'C': 0.1, 'val_f1_macro': 0.9230260245916388, 'fit_seconds': 1.91}
+16:35:11     logreg {'C': 1, 'val_f1_macro': 0.9251710657103139, 'fit_seconds': 3.17}
+16:35:15     logreg {'C': 10, 'val_f1_macro': 0.9253007861888576, 'fit_seconds': 3.59}
+16:35:16     TEST heldout: f1=0.9909 mcc=0.9820 fpr=0.012142498745609633 | within: f1=0.9732 mcc=0.9474 fpr=0.012142498745609633 | all: f1=0.9915 mcc=0.9831 fpr=0.012142498745609633
+16:35:16   cicids2017_corrected | binary | no_fingerprint | main | dtree | train (392605, 72) val (91279, 72) test: heldout 447784 within 327478 all 486277
+16:35:21     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.9199735434563894, 'fit_seconds': 4.67}
+16:35:25     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9202263949479359, 'fit_seconds': 4.69}
+16:35:30     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.9568824260351986, 'fit_seconds': 4.68}
+16:35:38     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9760254706054876, 'fit_seconds': 7.58}
+16:35:45     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9219865960496332, 'fit_seconds': 7.17}
+16:35:52     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.9584326078556167, 'fit_seconds': 6.7}
+16:36:01     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9736262910732167, 'fit_seconds': 9.59}
+16:36:09     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.919596339860808, 'fit_seconds': 8.12}
+16:36:17     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9557585355512701, 'fit_seconds': 7.8}
+16:36:27     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9737933259623637, 'fit_seconds': 9.79}
+16:36:35     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9198932083845359, 'fit_seconds': 8.33}
+16:36:43     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.9557144722741959, 'fit_seconds': 7.9}
+16:36:44     TEST heldout: f1=0.9956 mcc=0.9913 fpr=0.000681696281813935 | within: f1=0.9941 mcc=0.9883 fpr=0.000681696281813935 | all: f1=0.9949 mcc=0.9898 fpr=0.000681696281813935
+16:36:44   cicids2017_corrected | binary | no_fingerprint | main | rf | train (392605, 72) val (91279, 72) test: heldout 447784 within 327478 all 486277
+16:37:05     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9760133425046948, 'fit_seconds': 21.35}
+16:37:28     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9760463437736033, 'fit_seconds': 22.32}
+16:37:50     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9760352923706312, 'fit_seconds': 22.37}
+16:37:54     TEST heldout: f1=0.9942 mcc=0.9884 fpr=0.0075920895548211844 | within: f1=0.9807 mcc=0.9617 fpr=0.0075920895548211844 | all: f1=0.9939 mcc=0.9878 fpr=0.0075920895548211844
+16:37:54   cicids2017_corrected | binary | no_fingerprint | main | lightgbm | train (392605, 72) val (91279, 72) test: heldout 447784 within 327478 all 486277
+16:37:56     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9412101611472601, 'fit_seconds': 1.62, 'best_iteration': 47}
+16:37:58     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9478677243415723, 'fit_seconds': 2.1, 'best_iteration': 44}
+16:38:02     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9461856042275107, 'fit_seconds': 3.96, 'best_iteration': 80}
+16:38:03     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9412430275416472, 'fit_seconds': 1.23, 'best_iteration': 23}
+16:38:05     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9478132989264396, 'fit_seconds': 1.62, 'best_iteration': 22}
+16:38:07     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9460326564250369, 'fit_seconds': 2.59, 'best_iteration': 30}
+16:38:09     TEST heldout: f1=0.9988 mcc=0.9975 fpr=0.000927383774244338 | within: f1=0.9941 mcc=0.9882 fpr=0.000927383774244338 | all: f1=0.9978 mcc=0.9956 fpr=0.000927383774244338
+16:38:09   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+16:38:10   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+16:38:13   cicids2017_corrected | multiclass | no_inject | main | logreg | train (392581, 76) val (91261, 76) test: heldout 447784 within 327458 all 486257
+16:38:18     logreg {'C': 0.01, 'val_f1_macro': 0.6960903126588875, 'fit_seconds': 5.59}
+16:38:23     logreg {'C': 0.1, 'val_f1_macro': 0.7265634926248778, 'fit_seconds': 4.26}
+16:38:27     logreg {'C': 1, 'val_f1_macro': 0.7570993355924933, 'fit_seconds': 3.85}
+16:38:30     logreg {'C': 10, 'val_f1_macro': 0.780652938740828, 'fit_seconds': 3.14}
+16:38:31     TEST heldout: f1=0.7232 mcc=0.5370 fpr=0.0119867813208298 | within: f1=0.7148 mcc=0.9499 fpr=0.0119867813208298 | all: f1=0.6767 mcc=0.6449 fpr=0.0119867813208298
+16:38:31   cicids2017_corrected | multiclass | no_inject | main | dtree | train (392581, 76) val (91261, 76) test: heldout 447784 within 327458 all 486257
+16:38:36     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.5317729873110726, 'fit_seconds': 5.21}
+16:38:42     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.5316370235318953, 'fit_seconds': 5.12}
+16:38:47     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.5310261410207542, 'fit_seconds': 5.12}
+16:38:53     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.7593942541631776, 'fit_seconds': 6.68}
+16:39:00     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.7585654879484994, 'fit_seconds': 6.74}
+16:39:07     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.7496004382819901, 'fit_seconds': 6.87}
+16:39:14     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.797229882117144, 'fit_seconds': 6.87}
+16:39:21     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.7680822723018281, 'fit_seconds': 7.02}
+16:39:28     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.7496004382819901, 'fit_seconds': 6.75}
+16:39:35     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.797209931232753, 'fit_seconds': 6.86}
+16:39:42     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.7680822723018281, 'fit_seconds': 7.0}
+16:39:48     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.7496004382819901, 'fit_seconds': 6.72}
+16:39:49     TEST heldout: f1=0.8796 mcc=0.7757 fpr=0.009201169610879457 | within: f1=0.7257 mcc=0.9542 fpr=0.009201169610879457 | all: f1=0.7230 mcc=0.8232 fpr=0.009201169610879457
+16:39:49   cicids2017_corrected | multiclass | no_inject | main | rf | train (392581, 76) val (91261, 76) test: heldout 447784 within 327458 all 486257
+16:40:10     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8932139063920208, 'fit_seconds': 21.14}
+16:40:32     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8932019986321424, 'fit_seconds': 21.18}
+16:40:53     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8930984541503598, 'fit_seconds': 21.08}
+16:41:00     TEST heldout: f1=0.9935 mcc=0.9871 fpr=0.008505631780196204 | within: f1=0.8863 mcc=0.9589 fpr=0.008505631780196204 | all: f1=0.8896 mcc=0.9878 fpr=0.008505631780196204
+16:41:00   cicids2017_corrected | multiclass | no_inject | main | lightgbm | train (392581, 76) val (91261, 76) test: heldout 447784 within 327458 all 486257
+16:41:11     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.8653218890191817, 'fit_seconds': 10.58, 'best_iteration': 37}
+16:41:27     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.8661126800423662, 'fit_seconds': 16.06, 'best_iteration': 36}
+16:41:54     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.8661509777542161, 'fit_seconds': 26.47, 'best_iteration': 36}
+16:42:03     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.861975990129529, 'fit_seconds': 8.53, 'best_iteration': 17}
+16:42:16     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.8661167119282017, 'fit_seconds': 13.17, 'best_iteration': 17}
+16:42:39     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.8661180175349532, 'fit_seconds': 22.08, 'best_iteration': 18}
+16:42:57     TEST heldout: f1=0.9913 mcc=0.9813 fpr=0.01317715452359119 | within: f1=0.7447 mcc=0.9404 fpr=0.01317715452359119 | all: f1=0.7624 mcc=0.9828 fpr=0.01317715452359119
+16:42:57   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+16:43:00   cicids2017_corrected | multiclass | with_inj_spurious | main | logreg | train (392581, 77) val (91261, 77) test: heldout 447784 within 327458 all 486257
+16:43:05     logreg {'C': 0.01, 'val_f1_macro': 0.7541642099272715, 'fit_seconds': 4.59}
+16:43:08     logreg {'C': 0.1, 'val_f1_macro': 0.7959884594479056, 'fit_seconds': 3.2}
+16:43:10     logreg {'C': 1, 'val_f1_macro': 0.8186326136860643, 'fit_seconds': 2.22}
+16:43:13     logreg {'C': 10, 'val_f1_macro': 0.8234994582097582, 'fit_seconds': 2.33}
+16:43:14     TEST heldout: f1=0.5156 mcc=0.2961 fpr=0.019679222104953546 | within: f1=0.6282 mcc=0.9192 fpr=0.019679222104953546 | all: f1=0.5678 mcc=0.4756 fpr=0.019679222104953546
+16:43:14   cicids2017_corrected | multiclass | with_inj_spurious | main | dtree | train (392581, 77) val (91261, 77) test: heldout 447784 within 327458 all 486257
+16:43:19     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.6882786167574185, 'fit_seconds': 5.14}
+16:43:24     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.6881437314326443, 'fit_seconds': 5.14}
+16:43:30     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.6868561977079739, 'fit_seconds': 5.1}
+16:43:37     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.8616737252552834, 'fit_seconds': 7.47}
+16:43:44     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.8576160336142515, 'fit_seconds': 7.18}
+16:43:52     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.8097104413029504, 'fit_seconds': 7.4}
+16:43:59     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.8641259600574749, 'fit_seconds': 7.52}
+16:44:07     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.856552682020595, 'fit_seconds': 7.41}
+16:44:14     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.8088922539926234, 'fit_seconds': 7.66}
+16:44:22     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.8641259600574749, 'fit_seconds': 7.61}
+16:44:30     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.856552682020595, 'fit_seconds': 7.66}
+16:44:37     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.8088922539926234, 'fit_seconds': 7.69}
+16:44:38     TEST heldout: f1=0.5016 mcc=0.2499 fpr=0.007996954859248749 | within: f1=0.6810 mcc=0.9595 fpr=0.007996954859248749 | all: f1=0.6191 mcc=0.4822 fpr=0.007996954859248749
+16:44:38   cicids2017_corrected | multiclass | with_inj_spurious | main | rf | train (392581, 77) val (91261, 77) test: heldout 447784 within 327458 all 486257
+16:44:59     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8947237460698143, 'fit_seconds': 20.88}
+16:45:20     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8971799872047659, 'fit_seconds': 20.87}
+16:45:42     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8971369306635283, 'fit_seconds': 20.94}
+16:45:49     TEST heldout: f1=0.9926 mcc=0.9851 fpr=0.00345346644289496 | within: f1=0.8126 mcc=0.9777 fpr=0.00345346644289496 | all: f1=0.8275 mcc=0.9861 fpr=0.00345346644289496
+16:45:49   cicids2017_corrected | multiclass | with_inj_spurious | main | lightgbm | train (392581, 77) val (91261, 77) test: heldout 447784 within 327458 all 486257
+16:47:21     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9192473243857904, 'fit_seconds': 88.79, 'best_iteration': 1994}
+16:48:01     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9122279097683681, 'fit_seconds': 37.4, 'best_iteration': 201}
+16:49:51     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9143221551058308, 'fit_seconds': 102.61, 'best_iteration': 1517}
+16:50:42     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.919421371012038, 'fit_seconds': 49.15, 'best_iteration': 1077}
+16:51:42     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9262229829408706, 'fit_seconds': 57.63, 'best_iteration': 1154}
+16:52:40     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9176008264793136, 'fit_seconds': 55.77, 'best_iteration': 856}
+16:53:45     TEST heldout: f1=0.5493 mcc=0.3190 fpr=0.00636365209266917 | within: f1=0.7344 mcc=0.9652 fpr=0.00636365209266917 | all: f1=0.6764 mcc=0.5160 fpr=0.00636365209266917
+16:53:46   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+16:53:49   cicids2017_corrected | multiclass | no_fingerprint | main | logreg | train (392581, 72) val (91261, 72) test: heldout 447784 within 327458 all 486257
+16:53:57     logreg {'C': 0.01, 'val_f1_macro': 0.6884376018679792, 'fit_seconds': 8.18}
+16:54:04     logreg {'C': 0.1, 'val_f1_macro': 0.7326987042245591, 'fit_seconds': 6.77}
+16:54:11     logreg {'C': 1, 'val_f1_macro': 0.7653963363924668, 'fit_seconds': 6.81}
+16:54:17     logreg {'C': 10, 'val_f1_macro': 0.7820800288362849, 'fit_seconds': 6.63}
+16:54:18     TEST heldout: f1=0.9894 mcc=0.9699 fpr=0.021208713255013237 | within: f1=0.6957 mcc=0.9170 fpr=0.021208713255013237 | all: f1=0.7178 mcc=0.9748 fpr=0.021208713255013237
+16:54:19   cicids2017_corrected | multiclass | no_fingerprint | main | dtree | train (392581, 72) val (91261, 72) test: heldout 447784 within 327458 all 486257
+16:54:23     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.5360722145624953, 'fit_seconds': 4.47}
+16:54:28     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.5316735607607095, 'fit_seconds': 4.5}
+16:54:32     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.45200477458531607, 'fit_seconds': 4.39}
+16:54:37     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.8187107849110263, 'fit_seconds': 5.41}
+16:54:43     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.762228377404128, 'fit_seconds': 5.55}
+16:54:49     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.7376281499405, 'fit_seconds': 6.0}
+16:54:55     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.8696454755830267, 'fit_seconds': 5.59}
+16:55:00     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.7921417727530674, 'fit_seconds': 5.71}
+16:55:06     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.7431569174397196, 'fit_seconds': 5.94}
+16:55:12     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.8727962455800626, 'fit_seconds': 5.78}
+16:55:18     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.7921417727530674, 'fit_seconds': 5.7}
+16:55:24     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.7431569174397196, 'fit_seconds': 5.96}
+16:55:24     TEST heldout: f1=0.9937 mcc=0.9864 fpr=0.008955482118449055 | within: f1=0.8143 mcc=0.9576 fpr=0.008955482118449055 | all: f1=0.8282 mcc=0.9873 fpr=0.008955482118449055
+16:55:24   cicids2017_corrected | multiclass | no_fingerprint | main | rf | train (392581, 72) val (91261, 72) test: heldout 447784 within 327458 all 486257
+16:55:46     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8887709765913887, 'fit_seconds': 21.06}
+16:56:07     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8918624337919869, 'fit_seconds': 21.12}
+16:56:29     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.8918634434121522, 'fit_seconds': 21.38}
+16:56:35     TEST heldout: f1=0.9928 mcc=0.9857 fpr=0.009488381749917816 | within: f1=0.9009 mcc=0.9555 fpr=0.009488381749917816 | all: f1=0.9090 mcc=0.9868 fpr=0.009488381749917816
+16:56:35   cicids2017_corrected | multiclass | no_fingerprint | main | lightgbm | train (392581, 72) val (91261, 72) test: heldout 447784 within 327458 all 486257
+16:56:47     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.8642148205338569, 'fit_seconds': 11.36, 'best_iteration': 44}
+16:57:07     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.8754057507095631, 'fit_seconds': 19.11, 'best_iteration': 53}
+16:57:34     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.8729518410605082, 'fit_seconds': 26.85, 'best_iteration': 39}
+16:57:43     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.8768406869013383, 'fit_seconds': 8.93, 'best_iteration': 21}
+16:57:58     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.8752690675809975, 'fit_seconds': 14.64, 'best_iteration': 25}
+16:58:20     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.872910921804933, 'fit_seconds': 22.06, 'best_iteration': 20}
+16:58:25     TEST heldout: f1=0.9915 mcc=0.9825 fpr=0.012294755783172137 | within: f1=0.8259 mcc=0.9462 fpr=0.012294755783172137 | all: f1=0.8384 mcc=0.9844 fpr=0.012294755783172137
+16:58:25   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+16:58:27   cicids2017_corrected | binary | no_inject | with_flagged | logreg | train (398990, 76) val (92645, 76) test: heldout 447784 within 328768 all 487567
+16:58:28     logreg {'C': 0.01, 'val_f1_macro': 0.8808758892531526, 'fit_seconds': 0.95}
+16:58:30     logreg {'C': 0.1, 'val_f1_macro': 0.8705565968587257, 'fit_seconds': 1.91}
+16:58:34     logreg {'C': 1, 'val_f1_macro': 0.8757233767533878, 'fit_seconds': 3.55}
+16:58:39     logreg {'C': 10, 'val_f1_macro': 0.8691487576391357, 'fit_seconds': 5.56}
+16:58:40     TEST heldout: f1=0.9727 mcc=0.9453 fpr=0.01753378203020918 | within: f1=0.9630 mcc=0.9278 fpr=0.01753378203020918 | all: f1=0.9754 mcc=0.9508 fpr=0.01753378203020918
+16:58:41   cicids2017_corrected | binary | no_inject | with_flagged | dtree | train (398990, 76) val (92645, 76) test: heldout 447784 within 328768 all 487567
+16:58:46     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.9541506733518768, 'fit_seconds': 4.91}
+16:58:51     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9190348359662482, 'fit_seconds': 4.8}
+16:58:55     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.9187866043123893, 'fit_seconds': 4.85}
+16:59:03     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9562225835729284, 'fit_seconds': 7.81}
+16:59:10     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9566669916548718, 'fit_seconds': 6.69}
+16:59:16     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.9563432856858306, 'fit_seconds': 6.32}
+16:59:26     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9563416628943584, 'fit_seconds': 9.36}
+16:59:33     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.956785715535093, 'fit_seconds': 7.56}
+16:59:40     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9562571659486554, 'fit_seconds': 7.18}
+16:59:50     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9542584849453393, 'fit_seconds': 9.44}
+16:59:57     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9712650213844215, 'fit_seconds': 7.32}
+17:00:04     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.9562571659486554, 'fit_seconds': 7.08}
+17:00:05     TEST heldout: f1=0.9947 mcc=0.9895 fpr=0.005944945239372286 | within: f1=0.9840 mcc=0.9680 fpr=0.005944945239372286 | all: f1=0.9942 mcc=0.9885 fpr=0.005944945239372286
+17:00:05   cicids2017_corrected | binary | no_inject | with_flagged | rf | train (398990, 76) val (92645, 76) test: heldout 447784 within 328768 all 487567
+17:00:27     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9732194320848526, 'fit_seconds': 21.35}
+17:00:49     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9725289789263427, 'fit_seconds': 22.02}
+17:01:11     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9725289789263427, 'fit_seconds': 21.86}
+17:01:14     TEST heldout: f1=0.9958 mcc=0.9916 fpr=0.0057996089762444416 | within: f1=0.9848 mcc=0.9698 fpr=0.0057996089762444416 | all: f1=0.9953 mcc=0.9907 fpr=0.0057996089762444416
+17:01:14   cicids2017_corrected | binary | no_inject | with_flagged | lightgbm | train (398990, 76) val (92645, 76) test: heldout 447784 within 328768 all 487567
+17:01:16     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9702937294772195, 'fit_seconds': 1.82, 'best_iteration': 65}
+17:01:19     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9708224862818179, 'fit_seconds': 2.26, 'best_iteration': 58}
+17:01:22     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9704233319317745, 'fit_seconds': 3.42, 'best_iteration': 57}
+17:01:24     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9702828747622041, 'fit_seconds': 1.33, 'best_iteration': 31}
+17:01:25     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9708116312640374, 'fit_seconds': 1.79, 'best_iteration': 29}
+17:01:28     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9704341866241384, 'fit_seconds': 2.52, 'best_iteration': 28}
+17:01:30     TEST heldout: f1=0.9940 mcc=0.9880 fpr=0.005747703167984498 | within: f1=0.9843 mcc=0.9687 fpr=0.005747703167984498 | all: f1=0.9936 mcc=0.9871 fpr=0.005747703167984498
+17:01:33   cicids2017_corrected | binary | with_inj_spurious | with_flagged | logreg | train (398990, 77) val (92645, 77) test: heldout 447784 within 328768 all 487567
+17:01:33     logreg {'C': 0.01, 'val_f1_macro': 0.9941486115713125, 'fit_seconds': 0.63}
+17:01:34     logreg {'C': 0.1, 'val_f1_macro': 0.9800533126050276, 'fit_seconds': 0.77}
+17:01:35     logreg {'C': 1, 'val_f1_macro': 0.9259394481215948, 'fit_seconds': 1.08}
+17:01:37     logreg {'C': 10, 'val_f1_macro': 0.8854018174708418, 'fit_seconds': 1.36}
+17:01:38     TEST heldout: f1=0.5461 mcc=0.2516 fpr=0.03406059138017544 | within: f1=0.9016 mcc=0.8052 fpr=0.03406059138017544 | all: f1=0.6321 mcc=0.3949 fpr=0.03406059138017544
+17:01:38   cicids2017_corrected | binary | with_inj_spurious | with_flagged | dtree | train (398990, 77) val (92645, 77) test: heldout 447784 within 328768 all 487567
+17:01:43     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.9972960534361239, 'fit_seconds': 5.01}
+17:01:48     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.9973286625909662, 'fit_seconds': 4.88}
+17:01:53     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.9971115292648266, 'fit_seconds': 4.94}
+17:02:01     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9949850081116488, 'fit_seconds': 8.02}
+17:02:09     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9951477771865532, 'fit_seconds': 8.18}
+17:02:17     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.9971875085506006, 'fit_seconds': 8.0}
+17:02:29     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9951261305380057, 'fit_seconds': 11.38}
+17:02:40     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.9951913227948024, 'fit_seconds': 11.01}
+17:02:50     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.9971875085506006, 'fit_seconds': 10.63}
+17:03:03     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9951587347648092, 'fit_seconds': 12.58}
+17:03:15     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.9951913227948024, 'fit_seconds': 12.18}
+17:03:26     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.9977302689938171, 'fit_seconds': 11.32}
+17:03:27     TEST heldout: f1=0.5537 mcc=0.3188 fpr=0.008567918750108138 | within: f1=0.9667 mcc=0.9334 fpr=0.008567918750108138 | all: f1=0.6504 mcc=0.4562 fpr=0.008567918750108138
+17:03:27   cicids2017_corrected | binary | with_inj_spurious | with_flagged | rf | train (398990, 77) val (92645, 77) test: heldout 447784 within 328768 all 487567
+17:03:48     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.976340698446339, 'fit_seconds': 20.27}
+17:04:09     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9763729812896111, 'fit_seconds': 21.1}
+17:04:30     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9763729812896111, 'fit_seconds': 21.0}
+17:04:34     TEST heldout: f1=0.9953 mcc=0.9905 fpr=0.00599685104763223 | within: f1=0.9818 mcc=0.9636 fpr=0.00599685104763223 | all: f1=0.9941 mcc=0.9882 fpr=0.00599685104763223
+17:04:34   cicids2017_corrected | binary | with_inj_spurious | with_flagged | lightgbm | train (398990, 77) val (92645, 77) test: heldout 447784 within 328768 all 487567
+17:04:36     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9968730408514117, 'fit_seconds': 2.57, 'best_iteration': 118}
+17:04:40     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9950503149161933, 'fit_seconds': 3.08, 'best_iteration': 107}
+17:04:44     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9949634456254539, 'fit_seconds': 4.6, 'best_iteration': 97}
+17:04:46     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9969056184852105, 'fit_seconds': 1.67, 'best_iteration': 59}
+17:04:48     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9950068966259845, 'fit_seconds': 2.22, 'best_iteration': 56}
+17:04:52     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9949634292630525, 'fit_seconds': 3.32, 'best_iteration': 52}
+17:04:54     TEST heldout: f1=0.5355 mcc=0.2961 fpr=0.007446753291693341 | within: f1=0.9770 mcc=0.9541 fpr=0.007446753291693341 | all: f1=0.6423 mcc=0.4477 fpr=0.007446753291693341
+17:04:56   cicids2017_corrected | binary | no_fingerprint | with_flagged | logreg | train (398990, 72) val (92645, 72) test: heldout 447784 within 328768 all 487567
+17:04:57     logreg {'C': 0.01, 'val_f1_macro': 0.8603617724548354, 'fit_seconds': 1.32}
+17:05:00     logreg {'C': 0.1, 'val_f1_macro': 0.8661436469866677, 'fit_seconds': 2.38}
+17:05:03     logreg {'C': 1, 'val_f1_macro': 0.8679006500450666, 'fit_seconds': 3.36}
+17:05:09     logreg {'C': 10, 'val_f1_macro': 0.8682333775348383, 'fit_seconds': 5.56}
+17:05:10     TEST heldout: f1=0.9862 mcc=0.9727 fpr=0.019409311902001833 | within: f1=0.9589 mcc=0.9200 fpr=0.019409311902001833 | all: f1=0.9869 mcc=0.9741 fpr=0.019409311902001833
+17:05:10   cicids2017_corrected | binary | no_fingerprint | with_flagged | dtree | train (398990, 72) val (92645, 72) test: heldout 447784 within 328768 all 487567
+17:05:15     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.8786082245884237, 'fit_seconds': 4.67}
+17:05:19     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.8781833866958069, 'fit_seconds': 4.54}
+17:05:24     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.8779639243364756, 'fit_seconds': 4.64}
+17:05:31     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.9226931443118884, 'fit_seconds': 7.36}
+17:05:39     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.9225852160441164, 'fit_seconds': 7.36}
+17:05:45     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.8799533772810519, 'fit_seconds': 6.6}
+17:05:54     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.9228876419424746, 'fit_seconds': 8.48}
+17:06:01     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.9227362342361847, 'fit_seconds': 7.77}
+17:06:08     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.8799436397438285, 'fit_seconds': 6.84}
+17:06:17     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.9229847717919626, 'fit_seconds': 8.21}
+17:06:24     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.92264991930349, 'fit_seconds': 7.54}
+17:06:31     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.8799436397438285, 'fit_seconds': 6.84}
+17:06:32     TEST heldout: f1=0.9955 mcc=0.9910 fpr=0.006156028859629393 | within: f1=0.9843 mcc=0.9688 fpr=0.006156028859629393 | all: f1=0.9951 mcc=0.9903 fpr=0.006156028859629393
+17:06:32   cicids2017_corrected | binary | no_fingerprint | with_flagged | rf | train (398990, 72) val (92645, 72) test: heldout 447784 within 328768 all 487567
+17:06:54     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9377317375990047, 'fit_seconds': 21.95}
+17:07:17     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9470061812664787, 'fit_seconds': 23.43}
+17:07:40     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.9434733917089062, 'fit_seconds': 22.87}
+17:07:45     TEST heldout: f1=0.9942 mcc=0.9885 fpr=0.007958890599858125 | within: f1=0.9804 mcc=0.9611 fpr=0.007958890599858125 | all: f1=0.9939 mcc=0.9879 fpr=0.007958890599858125
+17:07:45   cicids2017_corrected | binary | no_fingerprint | with_flagged | lightgbm | train (398990, 72) val (92645, 72) test: heldout 447784 within 328768 all 487567
+17:07:46     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.8807725404228499, 'fit_seconds': 1.4, 'best_iteration': 33}
+17:07:48     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9227686226394369, 'fit_seconds': 1.9, 'best_iteration': 36}
+17:07:51     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.922811836042996, 'fit_seconds': 2.67, 'best_iteration': 37}
+17:07:52     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.9217535839200586, 'fit_seconds': 1.14, 'best_iteration': 14}
+17:07:53     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.9227578223238527, 'fit_seconds': 1.52, 'best_iteration': 18}
+17:07:56     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9228334241184979, 'fit_seconds': 2.19, 'best_iteration': 18}
+17:07:57     TEST heldout: f1=0.9954 mcc=0.9907 fpr=0.0062909839611052475 | within: f1=0.9831 mcc=0.9663 fpr=0.0062909839611052475 | all: f1=0.9947 mcc=0.9894 fpr=0.0062909839611052475
+17:07:57   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+17:07:57   cicids2017_corrected | multiclass | with_flagged: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['FTP-Patator - Attempted', 'Heartbleed', 'Infiltration', 'Infiltration - Attempted', 'SSH-Patator - Attempted', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+17:08:00   cicids2017_corrected | multiclass | no_inject | with_flagged | logreg | train (398956, 76) val (92620, 76) test: heldout 447784 within 328742 all 487541
+17:08:22     logreg {'C': 0.01, 'val_f1_macro': 0.6095871820434572, 'fit_seconds': 22.5}
+17:08:47     logreg {'C': 0.1, 'val_f1_macro': 0.661462757502822, 'fit_seconds': 24.95}
+17:09:17     logreg {'C': 1, 'val_f1_macro': 0.6919843215633306, 'fit_seconds': 29.77}
+17:09:46     logreg {'C': 10, 'val_f1_macro': 0.6990949615563405, 'fit_seconds': 28.58}
+17:09:47     TEST heldout: f1=0.7556 mcc=0.6205 fpr=0.019018288146443588 | within: f1=0.5643 mcc=0.9230 fpr=0.019018288146443588 | all: f1=0.5552 mcc=0.6885 fpr=0.019018288146443588
+17:09:47   cicids2017_corrected | multiclass | no_inject | with_flagged | dtree | train (398956, 76) val (92620, 76) test: heldout 447784 within 328742 all 487541
+17:09:53     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.4083668792731123, 'fit_seconds': 5.68}
+17:09:59     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.4081308260446417, 'fit_seconds': 5.63}
+17:10:04     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.40712878936158, 'fit_seconds': 5.58}
+17:10:13     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.5799035663265832, 'fit_seconds': 8.29}
+17:10:21     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.5822384967728739, 'fit_seconds': 8.28}
+17:10:29     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.5605027167688948, 'fit_seconds': 8.22}
+17:10:38     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.6707607264478357, 'fit_seconds': 8.9}
+17:10:47     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.6583095678066402, 'fit_seconds': 9.38}
+17:10:56     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.6129359229507476, 'fit_seconds': 8.98}
+17:11:06     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.6727700798371641, 'fit_seconds': 9.18}
+17:11:15     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.6583069574375419, 'fit_seconds': 9.15}
+17:11:24     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.6129359229507476, 'fit_seconds': 8.89}
+17:11:25     TEST heldout: f1=0.9159 mcc=0.8051 fpr=0.012391646625257366 | within: f1=0.5588 mcc=0.9348 fpr=0.012391646625257366 | all: f1=0.5640 mcc=0.8385 fpr=0.012391646625257366
+17:11:25   cicids2017_corrected | multiclass | no_inject | with_flagged | rf | train (398956, 76) val (92620, 76) test: heldout 447784 within 328742 all 487541
+17:11:48     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.766761716299169, 'fit_seconds': 23.24}
+17:12:12     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7433034028727286, 'fit_seconds': 23.54}
+17:12:36     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7425170933722152, 'fit_seconds': 23.34}
+17:12:45     TEST heldout: f1=0.9950 mcc=0.9835 fpr=0.011066318321020122 | within: f1=0.6559 mcc=0.9445 fpr=0.011066318321020122 | all: f1=0.6708 mcc=0.9833 fpr=0.011066318321020122
+17:12:45   cicids2017_corrected | multiclass | no_inject | with_flagged | lightgbm | train (398956, 76) val (92620, 76) test: heldout 447784 within 328742 all 487541
+17:13:24     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.6769236920119037, 'fit_seconds': 37.15, 'best_iteration': 139}
+17:14:11     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.6469618728160236, 'fit_seconds': 45.14, 'best_iteration': 113}
+17:15:33     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.713137103627092, 'fit_seconds': 78.17, 'best_iteration': 127}
+17:15:51     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.648595598217025, 'fit_seconds': 17.66, 'best_iteration': 37}
+17:16:20     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.6749292628364543, 'fit_seconds': 27.96, 'best_iteration': 62}
+17:17:04     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.6929817845000149, 'fit_seconds': 42.32, 'best_iteration': 63}
+17:18:57     TEST heldout: f1=0.6193 mcc=0.4293 fpr=0.009412253231136564 | within: f1=0.6113 mcc=0.9478 fpr=0.009412253231136564 | all: f1=0.5539 mcc=0.5617 fpr=0.009412253231136564
+17:18:57   cicids2017_corrected | multiclass | with_flagged: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['FTP-Patator - Attempted', 'Heartbleed', 'Infiltration', 'Infiltration - Attempted', 'SSH-Patator - Attempted', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+17:19:00   cicids2017_corrected | multiclass | with_inj_spurious | with_flagged | logreg | train (398956, 77) val (92620, 77) test: heldout 447784 within 328742 all 487541
+17:19:21     logreg {'C': 0.01, 'val_f1_macro': 0.6866644138245993, 'fit_seconds': 21.28}
+17:19:42     logreg {'C': 0.1, 'val_f1_macro': 0.7037352507202996, 'fit_seconds': 21.12}
+17:20:10     logreg {'C': 1, 'val_f1_macro': 0.7194819567526113, 'fit_seconds': 27.31}
+17:20:38     logreg {'C': 10, 'val_f1_macro': 0.7355438225801344, 'fit_seconds': 28.02}
+17:20:39     TEST heldout: f1=0.5973 mcc=0.5056 fpr=0.019772652559821444 | within: f1=0.4907 mcc=0.9128 fpr=0.019772652559821444 | all: f1=0.4680 mcc=0.5949 fpr=0.019772652559821444
+17:20:39   cicids2017_corrected | multiclass | with_inj_spurious | with_flagged | dtree | train (398956, 77) val (92620, 77) test: heldout 447784 within 328742 all 487541
+17:20:45     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.46520372677992505, 'fit_seconds': 5.58}
+17:20:50     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.46506398237164376, 'fit_seconds': 5.6}
+17:20:56     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.46399901857700204, 'fit_seconds': 5.48}
+17:21:04     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.6556303021873057, 'fit_seconds': 8.39}
+17:21:13     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.6560133960889382, 'fit_seconds': 8.34}
+17:21:21     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.6225850456325253, 'fit_seconds': 8.35}
+17:21:30     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.6715292624847177, 'fit_seconds': 9.09}
+17:21:39     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.6701272984735487, 'fit_seconds': 9.01}
+17:21:48     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.6268667188945427, 'fit_seconds': 9.02}
+17:21:58     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.6714743413954707, 'fit_seconds': 9.31}
+17:22:07     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.6701272984735487, 'fit_seconds': 9.12}
+17:22:16     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.6268667188945427, 'fit_seconds': 9.01}
+17:22:17     TEST heldout: f1=0.9157 mcc=0.8041 fpr=0.013280966140111079 | within: f1=0.5285 mcc=0.9325 fpr=0.013280966140111079 | all: f1=0.5361 mcc=0.8379 fpr=0.013280966140111079
+17:22:17   cicids2017_corrected | multiclass | with_inj_spurious | with_flagged | rf | train (398956, 77) val (92620, 77) test: heldout 447784 within 328742 all 487541
+17:22:40     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7673179071861937, 'fit_seconds': 23.02}
+17:23:04     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7617398396145956, 'fit_seconds': 23.21}
+17:23:27     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7680663667984883, 'fit_seconds': 23.55}
+17:23:37     TEST heldout: f1=0.9953 mcc=0.9840 fpr=0.010706438050417842 | within: f1=0.6125 mcc=0.9436 fpr=0.010706438050417842 | all: f1=0.6326 mcc=0.9831 fpr=0.010706438050417842
+17:23:37   cicids2017_corrected | multiclass | with_inj_spurious | with_flagged | lightgbm | train (398956, 77) val (92620, 77) test: heldout 447784 within 328742 all 487541
+17:24:04     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.7068231478585643, 'fit_seconds': 26.1, 'best_iteration': 81}
+17:24:33     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.7162603759711632, 'fit_seconds': 28.69, 'best_iteration': 54}
+17:25:24     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.7113806686393955, 'fit_seconds': 49.75, 'best_iteration': 57}
+17:25:46     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.7014508747050121, 'fit_seconds': 20.76, 'best_iteration': 53}
+17:26:11     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.7049912665478566, 'fit_seconds': 24.36, 'best_iteration': 37}
+17:26:48     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.724993993223797, 'fit_seconds': 36.6, 'best_iteration': 29}
+17:27:10     TEST heldout: f1=0.4789 mcc=0.2792 fpr=0.008848210114711836 | within: f1=0.5736 mcc=0.9498 fpr=0.008848210114711836 | all: f1=0.5309 mcc=0.4674 fpr=0.008848210114711836
+17:27:10   cicids2017_corrected | multiclass | with_flagged: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['FTP-Patator - Attempted', 'Heartbleed', 'Infiltration', 'Infiltration - Attempted', 'SSH-Patator - Attempted', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+17:27:13   cicids2017_corrected | multiclass | no_fingerprint | with_flagged | logreg | train (398956, 72) val (92620, 72) test: heldout 447784 within 328742 all 487541
+17:27:41     logreg {'C': 0.01, 'val_f1_macro': 0.625451135076294, 'fit_seconds': 27.27}
+17:28:19     logreg {'C': 0.1, 'val_f1_macro': 0.6577489692145033, 'fit_seconds': 38.78}
+17:29:08     logreg {'C': 1, 'val_f1_macro': 0.687439146853983, 'fit_seconds': 48.61}
+17:30:09     logreg {'C': 10, 'val_f1_macro': 0.6998675442449805, 'fit_seconds': 61.02}
+17:30:10     TEST heldout: f1=0.9912 mcc=0.9683 fpr=0.02227451251795076 | within: f1=0.5644 mcc=0.9108 fpr=0.02227451251795076 | all: f1=0.5850 mcc=0.9722 fpr=0.02227451251795076
+17:30:11   cicids2017_corrected | multiclass | no_fingerprint | with_flagged | dtree | train (398956, 72) val (92620, 72) test: heldout 447784 within 328742 all 487541
+17:30:15     dtree {'max_depth': 6, 'min_samples_leaf': 1, 'val_f1_macro': 0.4999677520868575, 'fit_seconds': 4.8}
+17:30:20     dtree {'max_depth': 6, 'min_samples_leaf': 10, 'val_f1_macro': 0.4905625173396021, 'fit_seconds': 4.74}
+17:30:25     dtree {'max_depth': 6, 'min_samples_leaf': 50, 'val_f1_macro': 0.5174363729806561, 'fit_seconds': 4.77}
+17:30:31     dtree {'max_depth': 10, 'min_samples_leaf': 1, 'val_f1_macro': 0.6980700416200611, 'fit_seconds': 6.3}
+17:30:37     dtree {'max_depth': 10, 'min_samples_leaf': 10, 'val_f1_macro': 0.6931456700256241, 'fit_seconds': 6.13}
+17:30:43     dtree {'max_depth': 10, 'min_samples_leaf': 50, 'val_f1_macro': 0.7255929015080385, 'fit_seconds': 6.18}
+17:30:50     dtree {'max_depth': 16, 'min_samples_leaf': 1, 'val_f1_macro': 0.7784836285295275, 'fit_seconds': 6.54}
+17:30:57     dtree {'max_depth': 16, 'min_samples_leaf': 10, 'val_f1_macro': 0.7222837996871719, 'fit_seconds': 6.57}
+17:31:03     dtree {'max_depth': 16, 'min_samples_leaf': 50, 'val_f1_macro': 0.7332610803199844, 'fit_seconds': 6.3}
+17:31:10     dtree {'max_depth': None, 'min_samples_leaf': 1, 'val_f1_macro': 0.7341750523300552, 'fit_seconds': 6.55}
+17:31:16     dtree {'max_depth': None, 'min_samples_leaf': 10, 'val_f1_macro': 0.7225028733199207, 'fit_seconds': 6.29}
+17:31:22     dtree {'max_depth': None, 'min_samples_leaf': 50, 'val_f1_macro': 0.7332610803199844, 'fit_seconds': 6.28}
+17:31:23     TEST heldout: f1=0.9931 mcc=0.9805 fpr=0.009924390539301348 | within: f1=0.6479 mcc=0.9513 fpr=0.009924390539301348 | all: f1=0.6657 mcc=0.9816 fpr=0.009924390539301348
+17:31:23   cicids2017_corrected | multiclass | no_fingerprint | with_flagged | rf | train (398956, 72) val (92620, 72) test: heldout 447784 within 328742 all 487541
+17:31:46     rf {'max_depth': 12, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7851333366890949, 'fit_seconds': 23.16}
+17:32:10     rf {'max_depth': 24, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.7900920592046927, 'fit_seconds': 23.09}
+17:32:33     rf {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200, 'val_f1_macro': 0.789560577550664, 'fit_seconds': 23.02}
+17:32:43     TEST heldout: f1=0.9939 mcc=0.9832 fpr=0.011180511099191999 | within: f1=0.7055 mcc=0.9467 fpr=0.011180511099191999 | all: f1=0.7208 mcc=0.9837 fpr=0.011180511099191999
+17:32:43   cicids2017_corrected | multiclass | no_fingerprint | with_flagged | lightgbm | train (398956, 72) val (92620, 72) test: heldout 447784 within 328742 all 487541
+17:32:59     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.7633899556988454, 'fit_seconds': 15.76, 'best_iteration': 29}
+17:33:23     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.7811542732533969, 'fit_seconds': 24.33, 'best_iteration': 36}
+17:34:00     lightgbm {'learning_rate': 0.05, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.7734308157533308, 'fit_seconds': 36.3, 'best_iteration': 32}
+17:34:13     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 31, 'val_f1_macro': 0.7598801515123186, 'fit_seconds': 12.52, 'best_iteration': 14}
+17:34:32     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 63, 'val_f1_macro': 0.7679391182040307, 'fit_seconds': 19.26, 'best_iteration': 17}
+17:35:02     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.764948252510638, 'fit_seconds': 29.25, 'best_iteration': 16}
+17:35:16     TEST heldout: f1=0.9935 mcc=0.9817 fpr=0.012595809471079814 | within: f1=0.6682 mcc=0.9422 fpr=0.012595809471079814 | all: f1=0.6820 mcc=0.9827 fpr=0.012595809471079814
+17:35:16   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+17:35:16 bitti

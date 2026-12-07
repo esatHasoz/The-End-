@@ -1,0 +1,78 @@
+feature,importance,kind,share,rank
+Src Port,6.023367,mean_abs_coef_scaled,0.06634791,1
+Dst Port,3.378235,mean_abs_coef_scaled,0.037211552,2
+FIN Flag Count,2.7109048,mean_abs_coef_scaled,0.029860852,3
+Down/Up Ratio,2.5418513,mean_abs_coef_scaled,0.027998712,4
+Fwd IAT Min,2.4283948,mean_abs_coef_scaled,0.02674898,5
+inj_spurious,2.0677881,mean_abs_coef_scaled,0.022776866,6
+Fwd Seg Size Min,1.8696685,mean_abs_coef_scaled,0.020594561,7
+Packet Length Mean,1.7033391,mean_abs_coef_scaled,0.018762428,8
+Packet Length Max,1.6426598,mean_abs_coef_scaled,0.01809404,9
+Flow Bytes/s,1.6285396,mean_abs_coef_scaled,0.017938504,10
+Flow IAT Min,1.608144,mean_abs_coef_scaled,0.017713847,11
+Active Min,1.598633,mean_abs_coef_scaled,0.017609082,12
+Bwd IAT Std,1.5381949,mean_abs_coef_scaled,0.01694335,13
+Packet Length Std,1.5028546,mean_abs_coef_scaled,0.016554074,14
+Packet Length Variance,1.4985201,mean_abs_coef_scaled,0.01650633,15
+Bwd IAT Min,1.4808395,mean_abs_coef_scaled,0.016311577,16
+Total Bwd packets,1.4557025,mean_abs_coef_scaled,0.01603469,17
+SYN Flag Count,1.4525166,mean_abs_coef_scaled,0.015999597,18
+Subflow Fwd Bytes,1.4335816,mean_abs_coef_scaled,0.015791025,19
+Fwd PSH Flags,1.4332894,mean_abs_coef_scaled,0.015787808,20
+Fwd Packet Length Mean,1.4140847,mean_abs_coef_scaled,0.015576266,21
+Active Mean,1.401041,mean_abs_coef_scaled,0.015432589,22
+RST Flag Count,1.3977088,mean_abs_coef_scaled,0.0153958835,23
+Active Max,1.3671058,mean_abs_coef_scaled,0.015058789,24
+Bwd Init Win Bytes,1.337105,mean_abs_coef_scaled,0.014728328,25
+Bwd PSH Flags,1.3298849,mean_abs_coef_scaled,0.014648798,26
+Total Fwd Packet,1.3200442,mean_abs_coef_scaled,0.014540401,27
+Idle Mean,1.282322,mean_abs_coef_scaled,0.014124889,28
+Idle Max,1.2821603,mean_abs_coef_scaled,0.014123107,29
+Idle Min,1.2812449,mean_abs_coef_scaled,0.014113024,30
+Flow IAT Mean,1.2718247,mean_abs_coef_scaled,0.01400926,31
+Idle Std,1.2694898,mean_abs_coef_scaled,0.01398354,32
+Fwd Header Length,1.2665943,mean_abs_coef_scaled,0.013951646,33
+Fwd Act Data Pkts,1.2646526,mean_abs_coef_scaled,0.013930258,34
+Subflow Fwd Packets,1.264034,mean_abs_coef_scaled,0.013923445,35
+Fwd Packet Length Max,1.2517486,mean_abs_coef_scaled,0.013788119,36
+Subflow Bwd Bytes,1.1449848,mean_abs_coef_scaled,0.012612107,37
+Bwd IAT Mean,1.0959698,mean_abs_coef_scaled,0.012072203,38
+Flow IAT Max,1.092293,mean_abs_coef_scaled,0.012031702,39
+Flow Duration,1.0605294,mean_abs_coef_scaled,0.011681823,40
+Bwd Packet Length Mean,1.0513674,mean_abs_coef_scaled,0.011580903,41
+Total Length of Fwd Packet,1.0080928,mean_abs_coef_scaled,0.01110423,42
+Bwd IAT Max,0.997104,mean_abs_coef_scaled,0.010983187,43
+Fwd IAT Std,0.9851036,mean_abs_coef_scaled,0.010851002,44
+Bwd Packet/Bulk Avg,0.9777205,mean_abs_coef_scaled,0.010769676,45
+PSH Flag Count,0.9627178,mean_abs_coef_scaled,0.01060442,46
+Total Length of Bwd Packet,0.9578195,mean_abs_coef_scaled,0.010550465,47
+Bwd Bulk Rate Avg,0.92800385,mean_abs_coef_scaled,0.010222043,48
+Active Std,0.9168432,mean_abs_coef_scaled,0.010099107,49
+Bwd Packets/s,0.9072698,mean_abs_coef_scaled,0.009993656,50
+Bwd Header Length,0.89371467,mean_abs_coef_scaled,0.009844345,51
+Bwd Packet Length Max,0.8886383,mean_abs_coef_scaled,0.009788428,52
+Bwd IAT Total,0.8399436,mean_abs_coef_scaled,0.009252052,53
+Fwd Packet Length Std,0.83844894,mean_abs_coef_scaled,0.009235588,54
+Protocol,0.8034942,mean_abs_coef_scaled,0.008850559,55
+Flow IAT Std,0.7725485,mean_abs_coef_scaled,0.008509689,56
+Fwd Packets/s,0.7204052,mean_abs_coef_scaled,0.007935327,57
+Bwd Packet Length Min,0.7189911,mean_abs_coef_scaled,0.007919749,58
+Packet Length Min,0.6797186,mean_abs_coef_scaled,0.0074871597,59
+Bwd Packet Length Std,0.675892,mean_abs_coef_scaled,0.007445009,60
+Fwd IAT Mean,0.6741871,mean_abs_coef_scaled,0.00742623,61
+Bwd Bytes/Bulk Avg,0.6731815,mean_abs_coef_scaled,0.0074151526,62
+FWD Init Win Bytes,0.6589196,mean_abs_coef_scaled,0.007258056,63
+ACK Flag Count,0.6551859,mean_abs_coef_scaled,0.0072169295,64
+Flow Packets/s,0.62622285,mean_abs_coef_scaled,0.0068978993,65
+Fwd Packet/Bulk Avg,0.62482285,mean_abs_coef_scaled,0.006882478,66
+Fwd IAT Max,0.5985529,mean_abs_coef_scaled,0.006593112,67
+Fwd Bytes/Bulk Avg,0.56986994,mean_abs_coef_scaled,0.006277167,68
+Fwd Bulk Rate Avg,0.5075606,mean_abs_coef_scaled,0.0055908244,69
+Fwd Packet Length Min,0.50135714,mean_abs_coef_scaled,0.0055224923,70
+Fwd IAT Total,0.49828762,mean_abs_coef_scaled,0.0054886816,71
+Subflow Bwd Packets,0.20665474,mean_abs_coef_scaled,0.00227632,72
+CWR Flag Count,0.039179347,mean_abs_coef_scaled,0.0004315639,73
+ECE Flag Count,0.034907296,mean_abs_coef_scaled,0.00038450691,74
+Bwd URG Flags,0.0,mean_abs_coef_scaled,0.0,75
+URG Flag Count,0.0,mean_abs_coef_scaled,0.0,76
+Fwd URG Flags,0.0,mean_abs_coef_scaled,0.0,77

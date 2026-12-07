@@ -1,0 +1,66 @@
+feature,importance,kind,share,rank
+Bwd Packet Length Std,0.508528980933583,impurity,0.508528980933583,1
+Bwd Packets/s,0.21292126711531797,impurity,0.21292126711531797,2
+Destination Port,0.20509621743423603,impurity,0.20509621743423603,3
+Fwd Header Length,0.03953224323439382,impurity,0.03953224323439382,4
+FIN Flag Count,0.010307203882216663,impurity,0.010307203882216663,5
+Source Port,0.006186805172673594,impurity,0.006186805172673594,6
+min_seg_size_forward,0.004930272862127725,impurity,0.004930272862127725,7
+Bwd Packet Length Max,0.0043092293903503704,impurity,0.0043092293903503704,8
+Init_Win_bytes_forward,0.002150506149355117,impurity,0.002150506149355117,9
+Bwd Packet Length Mean,0.002074271334076979,impurity,0.002074271334076979,10
+Fwd Packet Length Max,0.0013763178518558055,impurity,0.0013763178518558055,11
+Total Fwd Packets,0.0012238776724027092,impurity,0.0012238776724027092,12
+Init_Win_bytes_backward,0.0007382389579207897,impurity,0.0007382389579207897,13
+Total Length of Bwd Packets,0.0003508077024056628,impurity,0.0003508077024056628,14
+act_data_pkt_fwd,8.417749590672e-05,impurity,8.417749590672e-05,15
+Fwd IAT Std,7.689971738451334e-05,impurity,7.689971738451334e-05,16
+Bwd Header Length,5.2004373501243435e-05,impurity,5.2004373501243435e-05,17
+Flow IAT Min,3.0285357603174698e-05,impurity,3.0285357603174698e-05,18
+Max Packet Length,2.276993589671347e-05,impurity,2.276993589671347e-05,19
+Flow Packets/s,7.623426789236921e-06,impurity,7.623426789236921e-06,20
+Bwd IAT Total,1.9304866378903948e-15,impurity,1.9304866378903948e-15,21
+Flow IAT Mean,1.494222501480834e-16,impurity,1.494222501480834e-16,22
+Active Max,3.389904748541142e-17,impurity,3.389904748541142e-17,23
+Fwd IAT Mean,8.22986678673819e-19,impurity,8.22986678673819e-19,24
+RST Flag Count,0.0,impurity,0.0,25
+Idle Std,0.0,impurity,0.0,26
+ACK Flag Count,0.0,impurity,0.0,27
+Idle Max,0.0,impurity,0.0,28
+PSH Flag Count,0.0,impurity,0.0,29
+Idle Mean,0.0,impurity,0.0,30
+Subflow Fwd Bytes,0.0,impurity,0.0,31
+URG Flag Count,0.0,impurity,0.0,32
+ECE Flag Count,0.0,impurity,0.0,33
+Down/Up Ratio,0.0,impurity,0.0,34
+Average Packet Size,0.0,impurity,0.0,35
+Active Std,0.0,impurity,0.0,36
+Subflow Bwd Bytes,0.0,impurity,0.0,37
+Packet Length Std,0.0,impurity,0.0,38
+Active Min,0.0,impurity,0.0,39
+Active Mean,0.0,impurity,0.0,40
+Packet Length Variance,0.0,impurity,0.0,41
+Fwd PSH Flags,0.0,impurity,0.0,42
+Packet Length Mean,0.0,impurity,0.0,43
+Flow IAT Std,0.0,impurity,0.0,44
+Protocol,0.0,impurity,0.0,45
+Flow Duration,0.0,impurity,0.0,46
+Total Backward Packets,0.0,impurity,0.0,47
+Total Length of Fwd Packets,0.0,impurity,0.0,48
+Fwd Packet Length Min,0.0,impurity,0.0,49
+Fwd Packet Length Mean,0.0,impurity,0.0,50
+Fwd Packet Length Std,0.0,impurity,0.0,51
+Bwd Packet Length Min,0.0,impurity,0.0,52
+Flow Bytes/s,0.0,impurity,0.0,53
+Flow IAT Max,0.0,impurity,0.0,54
+Min Packet Length,0.0,impurity,0.0,55
+Fwd IAT Total,0.0,impurity,0.0,56
+Fwd IAT Max,0.0,impurity,0.0,57
+Fwd IAT Min,0.0,impurity,0.0,58
+Bwd IAT Mean,0.0,impurity,0.0,59
+Bwd IAT Std,0.0,impurity,0.0,60
+Bwd IAT Max,0.0,impurity,0.0,61
+Bwd IAT Min,0.0,impurity,0.0,62
+Fwd URG Flags,0.0,impurity,0.0,63
+Fwd Packets/s,0.0,impurity,0.0,64
+Idle Min,0.0,impurity,0.0,65

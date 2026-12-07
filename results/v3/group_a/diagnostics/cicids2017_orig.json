@@ -1,0 +1,108 @@
+{
+  "dataset": "cicids2017_orig",
+  "eda_version": "eda-v3",
+  "test_sizes": {
+    "heldout": {
+      "rows": 499283,
+      "benign": 340718,
+      "attack": 158565
+    },
+    "within": {
+      "rows": 395501,
+      "benign": 340718,
+      "attack": 54783
+    },
+    "all": {
+      "rows": 554066,
+      "benign": 340718,
+      "attack": 213348
+    }
+  },
+  "label_shuffle_auc": {
+    "heldout": {
+      "mean": 0.4165,
+      "min": 0.3585,
+      "max": 0.4659
+    },
+    "within": {
+      "mean": 0.4677,
+      "min": 0.3989,
+      "max": 0.558
+    },
+    "all": {
+      "mean": 0.4296,
+      "min": 0.3688,
+      "max": 0.4696
+    }
+  },
+  "duplicate_rate": {
+    "heldout": 0.0051,
+    "within": 0.2115,
+    "all": 0.0581
+  },
+  "warnings": [
+    "Within saldırı satırlarının %21.1'inin train'de neredeyse aynısı var: episode içi bölmenin şişirdiğinin kanıtı."
+  ],
+  "top_single_feature": [
+    {
+      "feature": "Fwd Packet Length Max",
+      "heldout_f1": 0.7974,
+      "within_f1": 0.6719,
+      "all_f1": 0.8189
+    },
+    {
+      "feature": "Max Packet Length",
+      "heldout_f1": 0.7916,
+      "within_f1": 0.6629,
+      "all_f1": 0.8126
+    },
+    {
+      "feature": "Packet Length Mean",
+      "heldout_f1": 0.7796,
+      "within_f1": 0.6527,
+      "all_f1": 0.803
+    },
+    {
+      "feature": "Source Port",
+      "heldout_f1": 0.6574,
+      "within_f1": 0.5294,
+      "all_f1": 0.6805
+    },
+    {
+      "feature": "Protocol",
+      "heldout_f1": 0.6236,
+      "within_f1": 0.4939,
+      "all_f1": 0.6568
+    },
+    {
+      "feature": "Flow IAT Min",
+      "heldout_f1": 0.5954,
+      "within_f1": 0.4409,
+      "all_f1": 0.6165
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "heldout_f1": 0.4619,
+      "within_f1": 0.5007,
+      "all_f1": 0.5253
+    },
+    {
+      "feature": "Min Packet Length",
+      "heldout_f1": 0.4565,
+      "within_f1": 0.4951,
+      "all_f1": 0.5202
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "heldout_f1": 0.4057,
+      "within_f1": 0.7598,
+      "all_f1": 0.4829
+    },
+    {
+      "feature": "Fwd URG Flags",
+      "heldout_f1": 0.4056,
+      "within_f1": 0.4628,
+      "all_f1": 0.3808
+    }
+  ]
+}

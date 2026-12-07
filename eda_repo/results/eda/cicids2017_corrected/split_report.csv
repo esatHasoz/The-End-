@@ -1,26 +1,26 @@
-class,n,train,val,test,gap,method,ok
-BENIGN,1641843,1149290,246276,229859,16418,time_order,True
-Bot,738,516,110,106,6,time_order,True
-Bot - Attempted,1469,1028,220,207,14,time_order,True
-DDoS,95123,66586,14268,13319,950,time_order,True
-DoS GoldenEye,7567,5296,1135,1062,74,time_order,True
-DoS GoldenEye - Attempted,80,58,8,8,6,time_blocks,False
-DoS Hulk,158469,110928,23770,22187,1584,time_order,True
-DoS Hulk - Attempted,593,415,88,86,4,time_order,True
-DoS Slowhttptest,1742,1219,261,246,16,time_order,True
-DoS Slowhttptest - Attempted,3369,2358,505,474,32,time_order,True
-DoS slowloris,3974,2781,596,559,38,time_order,True
-DoS slowloris - Attempted,1731,1211,259,245,16,time_order,True
-FTP-Patator,3973,2781,595,559,38,time_order,True
-FTP-Patator - Attempted,11,2,3,2,4,time_blocks,False
-Heartbleed,11,2,2,3,4,time_blocks,False
-Infiltration,32,9,10,9,4,time_blocks,False
-Infiltration - Attempted,16,5,4,3,4,time_blocks,False
-PortScan,159144,111400,23871,22283,1590,time_order,True
-SSH-Patator,2980,2086,447,419,28,time_order,True
-SSH-Patator - Attempted,8,1,1,2,4,time_blocks,False
-Web Attack - Brute Force,151,103,18,16,14,time_blocks,False
-Web Attack - Brute Force - Attempted,1214,849,182,171,12,time_order,True
-Web Attack - Sql Injection,12,3,2,3,4,time_blocks,False
-Web Attack - XSS,27,8,7,8,4,time_blocks,False
-Web Attack - XSS - Attempted,652,456,97,93,6,time_order,True
+class,n,train,val,test_heldout,test_within,gap,segments,major_segments,test_segments,method,ok,heldout_ok
+BENIGN,1641843,1088658,221023,288985,0,43177,23,23,5,segments,True,True
+Bot,738,516,110,0,106,6,1,1,1,within_episode,True,False
+Bot - Attempted,1469,1028,220,0,207,14,1,1,1,within_episode,True,False
+DDoS,95123,66586,14268,0,13319,950,1,1,1,within_episode,True,False
+DoS GoldenEye,7567,5296,1135,0,1062,74,1,1,0,within_episode,True,False
+DoS GoldenEye - Attempted,80,58,8,0,8,6,1,1,0,within_episode_blocks,False,False
+DoS Hulk,158469,110928,23770,0,22187,1584,1,1,0,within_episode,True,False
+DoS Hulk - Attempted,593,415,88,0,86,4,1,1,0,within_episode,True,False
+DoS Slowhttptest,1742,1219,261,0,246,16,1,1,0,within_episode,True,False
+DoS Slowhttptest - Attempted,3369,2358,505,0,474,32,1,1,0,within_episode,True,False
+DoS slowloris,3974,2781,596,0,559,38,1,1,0,within_episode,True,False
+DoS slowloris - Attempted,1731,1211,259,0,245,16,2,1,0,within_episode,True,False
+FTP-Patator,3973,2781,595,0,559,38,1,1,0,within_episode,True,False
+FTP-Patator - Attempted,11,3,2,0,2,4,1,0,0,within_episode_blocks,False,False
+Heartbleed,11,3,2,0,2,4,2,0,0,within_episode_blocks,False,False
+Infiltration,32,10,5,0,9,8,3,0,1,within_episode_blocks,False,False
+Infiltration - Attempted,16,5,4,0,3,4,1,0,0,within_episode_blocks,False,False
+PortScan,159144,283,61,158799,0,1,3,2,2,heldout_segments+within_val,True,True
+SSH-Patator,2980,2086,447,0,419,28,2,1,0,within_episode,True,False
+SSH-Patator - Attempted,8,2,1,0,1,4,1,0,0,within_episode_blocks,False,False
+Web Attack - Brute Force,151,105,18,0,16,12,1,1,0,within_episode_blocks,False,False
+Web Attack - Brute Force - Attempted,1214,849,182,0,171,12,1,1,0,within_episode,True,False
+Web Attack - Sql Injection,12,3,3,0,2,4,1,0,0,within_episode_blocks,False,False
+Web Attack - XSS,27,8,8,0,7,4,1,0,0,within_episode_blocks,False,False
+Web Attack - XSS - Attempted,652,456,97,0,93,6,1,1,0,within_episode,True,False

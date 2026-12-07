@@ -16,12 +16,12 @@
       "Flow Duration",
       "Flow IAT Max",
       "Flow IAT Mean",
+      "Flow IAT Std",
       "Flow Packets/s",
       "Fwd Packets/s"
     ],
     [
       "Fwd Packet Length Max",
-      "Fwd Packet Length Mean",
       "Subflow Fwd Bytes",
       "Total Length of Fwd Packets"
     ],

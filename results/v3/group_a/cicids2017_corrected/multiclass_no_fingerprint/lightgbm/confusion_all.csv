@@ -1,0 +1,12 @@
+,BENIGN,Bot,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS slowloris,FTP-Patator,PortScan,SSH-Patator,Web Attack - Brute Force
+BENIGN,285432,7,0,22,5,40,37,15,3378,1,48
+Bot,1,105,0,0,0,0,0,0,0,0,0
+DDoS,7,0,13297,0,1,0,14,0,0,0,0
+DoS GoldenEye,0,0,0,1057,5,0,0,0,0,0,0
+DoS Hulk,6,0,0,0,22175,6,0,0,0,0,0
+DoS Slowhttptest,114,0,0,0,0,118,14,0,0,0,0
+DoS slowloris,43,0,0,0,0,243,273,0,0,0,0
+FTP-Patator,0,0,0,0,0,0,0,559,0,0,0
+PortScan,66,0,1,0,0,0,2,1,158724,0,5
+SSH-Patator,23,1,0,0,0,1,2,0,0,392,0
+Web Attack - Brute Force,0,0,0,0,0,0,0,0,0,0,16

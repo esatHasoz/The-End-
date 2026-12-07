@@ -1,0 +1,109 @@
+{
+  "dataset": "cicids2017_corrected",
+  "eda_version": "eda-v3",
+  "test_sizes": {
+    "heldout": {
+      "rows": 447784,
+      "benign": 288985,
+      "attack": 158799
+    },
+    "within": {
+      "rows": 328768,
+      "benign": 288985,
+      "attack": 39783
+    },
+    "all": {
+      "rows": 487567,
+      "benign": 288985,
+      "attack": 198582
+    }
+  },
+  "label_shuffle_auc": {
+    "heldout": {
+      "mean": 0.5314,
+      "min": 0.4635,
+      "max": 0.5728
+    },
+    "within": {
+      "mean": 0.4996,
+      "min": 0.4432,
+      "max": 0.5255
+    },
+    "all": {
+      "mean": 0.5251,
+      "min": 0.4594,
+      "max": 0.5626
+    }
+  },
+  "duplicate_rate": {
+    "heldout": 0.0434,
+    "within": 0.0591,
+    "all": 0.0465
+  },
+  "warnings": [
+    "Tek feature ile heldout macro-F1 > 0.9: RST Flag Count",
+    "Tek feature ile within macro-F1 > 0.9: Total Length of Bwd Packet, Packet Length Variance, Packet Length Std, Bwd Packet Length Std, Bwd Packet Length Mean, Bwd Packet Length Max, Bwd Init Win Bytes, Packet Length Max"
+  ],
+  "top_single_feature": [
+    {
+      "feature": "RST Flag Count",
+      "heldout_f1": 0.9358,
+      "within_f1": 0.8305,
+      "all_f1": 0.9377
+    },
+    {
+      "feature": "Protocol",
+      "heldout_f1": 0.7702,
+      "within_f1": 0.6107,
+      "all_f1": 0.7896
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "heldout_f1": 0.7701,
+      "within_f1": 0.6106,
+      "all_f1": 0.7895
+    },
+    {
+      "feature": "Packet Length Min",
+      "heldout_f1": 0.7698,
+      "within_f1": 0.6102,
+      "all_f1": 0.7892
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "heldout_f1": 0.7687,
+      "within_f1": 0.609,
+      "all_f1": 0.7882
+    },
+    {
+      "feature": "FWD Init Win Bytes",
+      "heldout_f1": 0.6046,
+      "within_f1": 0.6514,
+      "all_f1": 0.6527
+    },
+    {
+      "feature": "Src Port",
+      "heldout_f1": 0.6038,
+      "within_f1": 0.4318,
+      "all_f1": 0.6166
+    },
+    {
+      "feature": "Fwd Seg Size Min",
+      "heldout_f1": 0.5748,
+      "within_f1": 0.6126,
+      "all_f1": 0.6246
+    },
+    {
+      "feature": "Idle Mean",
+      "heldout_f1": 0.4232,
+      "within_f1": 0.2597,
+      "all_f1": 0.4485
+    },
+    {
+      "feature": "Idle Max",
+      "heldout_f1": 0.416,
+      "within_f1": 0.254,
+      "all_f1": 0.4419
+    }
+  ]
+}

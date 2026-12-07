@@ -1,0 +1,26 @@
+{
+  "n": 447784,
+  "classes_eval": [
+    "BENIGN",
+    "PortScan"
+  ],
+  "n_classes_eval": 2,
+  "balanced_accuracy": 0.581667574768532,
+  "precision_macro": 0.8127946382208262,
+  "recall_macro": 0.581667574768532,
+  "f1_macro": 0.5493401501807467,
+  "mcc": 0.3189767752924143,
+  "evaluable": true,
+  "n_benign": 288985,
+  "n_attack": 158799,
+  "fpr": 0.00636365209266917,
+  "detection_recall": 0.16972399070523114,
+  "roc_auc_attack": 0.9935723523059936,
+  "pr_auc_attack": 0.975982095160014,
+  "recall_at_fpr_0.01": 0.38391299693323006,
+  "test_fpr_at_val_thr_0.01": 0.0068308043670086685,
+  "thr_0.01": 0.10006758958064244,
+  "recall_at_fpr_0.001": 0.1539304403680124,
+  "test_fpr_at_val_thr_0.001": 0.001263041334325311,
+  "thr_0.001": 0.9999634706670029
+}

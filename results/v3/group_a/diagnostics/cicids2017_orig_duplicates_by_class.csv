@@ -1,0 +1,32 @@
+view,class,rows,copy_rate
+heldout,BENIGN,340718,0.174
+heldout,PortScan,158565,0.0051
+within,BENIGN,340718,0.174
+within,Bot,278,0.0971
+within,DDoS,17925,0.1201
+within,DoS GoldenEye,1443,0.0
+within,DoS Hulk,31290,0.2532
+within,DoS Slowhttptest,772,0.8031
+within,DoS slowloris,810,0.2778
+within,FTP-Patator,1114,0.4093
+within,Heartbleed,2,0.0
+within,Infiltration,10,0.0
+within,SSH-Patator,828,0.0423
+within,Web Attack - Brute Force,213,0.5117
+within,Web Attack - Sql Injection,5,0.0
+within,Web Attack - XSS,93,0.3978
+all,BENIGN,340718,0.174
+all,Bot,278,0.0971
+all,DDoS,17925,0.1201
+all,DoS GoldenEye,1443,0.0
+all,DoS Hulk,31290,0.2532
+all,DoS Slowhttptest,772,0.8031
+all,DoS slowloris,810,0.2778
+all,FTP-Patator,1114,0.4093
+all,Heartbleed,2,0.0
+all,Infiltration,10,0.0
+all,PortScan,158565,0.0051
+all,SSH-Patator,828,0.0423
+all,Web Attack - Brute Force,213,0.5117
+all,Web Attack - Sql Injection,5,0.0
+all,Web Attack - XSS,93,0.3978

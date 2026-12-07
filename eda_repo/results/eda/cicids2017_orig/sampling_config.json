@@ -1,12 +1,11 @@
 {
   "train": {
     "cap_per_class": 200000,
-    "rows_before": 1968656,
-    "rows_after": 584990,
+    "rows_before": 1838884,
+    "rows_after": 474040,
     "per_class_after": {
       "BENIGN": 200000,
       "DoS Hulk": 156441,
-      "PortScan": 111251,
       "DDoS": 89618,
       "DoS GoldenEye": 7205,
       "FTP-Patator": 5556,
@@ -16,19 +15,19 @@
       "Bot": 1376,
       "Web Attack - Brute Force": 1054,
       "Web Attack - XSS": 456,
-      "Infiltration": 10,
+      "PortScan": 300,
+      "Infiltration": 11,
       "Web Attack - Sql Injection": 6,
       "Heartbleed": 3
     }
   },
   "val": {
     "cap_per_class": 50000,
-    "rows_before": 421864,
-    "rows_after": 132507,
+    "rows_before": 389767,
+    "rows_after": 108733,
     "per_class_after": {
       "BENIGN": 50000,
       "DoS Hulk": 33523,
-      "PortScan": 23839,
       "DDoS": 19204,
       "DoS GoldenEye": 1543,
       "FTP-Patator": 1190,
@@ -38,19 +37,20 @@
       "Bot": 294,
       "Web Attack - Brute Force": 226,
       "Web Attack - XSS": 97,
+      "PortScan": 64,
       "Infiltration": 11,
-      "Web Attack - Sql Injection": 5,
+      "Web Attack - Sql Injection": 6,
       "Heartbleed": 2
     }
   },
   "test": {
     "cap_per_class": null,
-    "rows_before": 393772,
-    "rows_after": 393772,
+    "rows_before": 554066,
+    "rows_after": 554066,
     "per_class_after": {
-      "BENIGN": 316735,
+      "BENIGN": 340718,
+      "PortScan": 158565,
       "DoS Hulk": 31290,
-      "PortScan": 22252,
       "DDoS": 17925,
       "DoS GoldenEye": 1443,
       "FTP-Patator": 1114,
@@ -60,8 +60,8 @@
       "Bot": 278,
       "Web Attack - Brute Force": 213,
       "Web Attack - XSS": 93,
-      "Infiltration": 11,
-      "Web Attack - Sql Injection": 6,
+      "Infiltration": 10,
+      "Web Attack - Sql Injection": 5,
       "Heartbleed": 2
     }
   },

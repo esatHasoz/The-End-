@@ -1,11 +1,10 @@
 {
   "train": {
     "cap_per_class": 200000,
-    "rows_before": 1459391,
-    "rows_after": 510101,
+    "rows_before": 1287648,
+    "rows_after": 398990,
     "per_class_after": {
       "BENIGN": 200000,
-      "PortScan": 111400,
       "DoS Hulk": 110928,
       "DDoS": 66586,
       "DoS GoldenEye": 5296,
@@ -20,24 +19,24 @@
       "Bot": 516,
       "Web Attack - XSS - Attempted": 456,
       "DoS Hulk - Attempted": 415,
-      "Web Attack - Brute Force": 103,
+      "PortScan": 283,
+      "Web Attack - Brute Force": 105,
       "DoS GoldenEye - Attempted": 58,
-      "Infiltration": 9,
+      "Infiltration": 10,
       "Web Attack - XSS": 8,
       "Infiltration - Attempted": 5,
       "Web Attack - Sql Injection": 3,
-      "FTP-Patator - Attempted": 2,
-      "Heartbleed": 2,
-      "SSH-Patator - Attempted": 1
+      "FTP-Patator - Attempted": 3,
+      "Heartbleed": 3,
+      "SSH-Patator - Attempted": 2
     }
   },
   "val": {
     "cap_per_class": 50000,
-    "rows_before": 312735,
-    "rows_after": 116459,
+    "rows_before": 263668,
+    "rows_after": 92645,
     "per_class_after": {
       "BENIGN": 50000,
-      "PortScan": 23871,
       "DoS Hulk": 23770,
       "DDoS": 14268,
       "DoS GoldenEye": 1135,
@@ -52,24 +51,25 @@
       "Bot": 110,
       "Web Attack - XSS - Attempted": 97,
       "DoS Hulk - Attempted": 88,
+      "PortScan": 61,
       "Web Attack - Brute Force": 18,
-      "Infiltration": 10,
+      "Web Attack - XSS": 8,
       "DoS GoldenEye - Attempted": 8,
-      "Web Attack - XSS": 7,
+      "Infiltration": 5,
       "Infiltration - Attempted": 4,
-      "FTP-Patator - Attempted": 3,
-      "Web Attack - Sql Injection": 2,
+      "Web Attack - Sql Injection": 3,
+      "FTP-Patator - Attempted": 2,
       "Heartbleed": 2,
       "SSH-Patator - Attempted": 1
     }
   },
   "test": {
     "cap_per_class": null,
-    "rows_before": 291929,
-    "rows_after": 291929,
+    "rows_before": 487567,
+    "rows_after": 487567,
     "per_class_after": {
-      "BENIGN": 229859,
-      "PortScan": 22283,
+      "BENIGN": 288985,
+      "PortScan": 158799,
       "DoS Hulk": 22187,
       "DDoS": 13319,
       "DoS GoldenEye": 1062,
@@ -86,13 +86,13 @@
       "DoS Hulk - Attempted": 86,
       "Web Attack - Brute Force": 16,
       "Infiltration": 9,
-      "Web Attack - XSS": 8,
       "DoS GoldenEye - Attempted": 8,
+      "Web Attack - XSS": 7,
       "Infiltration - Attempted": 3,
-      "Web Attack - Sql Injection": 3,
-      "Heartbleed": 3,
-      "SSH-Patator - Attempted": 2,
-      "FTP-Patator - Attempted": 2
+      "Web Attack - Sql Injection": 2,
+      "FTP-Patator - Attempted": 2,
+      "Heartbleed": 2,
+      "SSH-Patator - Attempted": 1
     }
   },
   "note": "test is not sampled; report test metrics on its natural class ratio"

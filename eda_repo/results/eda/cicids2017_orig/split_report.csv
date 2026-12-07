@@ -1,16 +1,16 @@
-class,n,train,val,test,gap,method,ok
-BENIGN,2262380,1583666,339357,316735,22622,time_order,True
-Bot,1966,1376,294,278,18,time_order,True
-DDoS,128027,89618,19204,17925,1280,time_order,True
-DoS GoldenEye,10293,7205,1543,1443,102,time_order,True
-DoS Hulk,223488,156441,33523,31290,2234,time_order,True
-DoS Slowhttptest,5499,3849,824,772,54,time_order,True
-DoS slowloris,5769,4038,865,810,56,time_order,True
-FTP-Patator,7938,5556,1190,1114,78,time_order,True
-Heartbleed,11,3,2,2,4,time_blocks,False
-Infiltration,36,10,11,11,4,time_blocks,False
-PortScan,158930,111251,23839,22252,1588,time_order,True
-SSH-Patator,5897,4127,884,828,58,time_order,True
-Web Attack - Brute Force,1507,1054,226,213,14,time_order,True
-Web Attack - Sql Injection,21,6,5,6,4,time_blocks,False
-Web Attack - XSS,652,456,97,93,6,time_order,True
+class,n,train,val,test_heldout,test_within,gap,segments,major_segments,test_segments,method,ok,heldout_ok
+BENIGN,2262380,1564844,331034,340718,0,25784,23,23,4,segments,True,True
+Bot,1966,1376,294,0,278,18,1,1,1,within_episode,True,False
+DDoS,128027,89618,19204,0,17925,1280,1,1,1,within_episode,True,False
+DoS GoldenEye,10293,7205,1543,0,1443,102,1,1,0,within_episode,True,False
+DoS Hulk,223488,156441,33523,0,31290,2234,1,1,0,within_episode,True,False
+DoS Slowhttptest,5499,3849,824,0,772,54,1,1,0,within_episode,True,False
+DoS slowloris,5769,4038,865,0,810,56,3,1,0,within_episode,True,False
+FTP-Patator,7938,5556,1190,0,1114,78,1,1,0,within_episode,True,False
+Heartbleed,11,3,2,0,2,4,2,0,0,within_episode_blocks,False,False
+Infiltration,36,11,11,0,10,4,3,0,0,within_episode_blocks,False,False
+PortScan,158930,300,64,158565,0,1,3,2,2,heldout_segments+within_val,True,True
+SSH-Patator,5897,4127,884,0,828,58,1,1,0,within_episode,True,False
+Web Attack - Brute Force,1507,1054,226,0,213,14,1,1,0,within_episode,True,False
+Web Attack - Sql Injection,21,6,6,0,5,4,1,0,0,within_episode_blocks,False,False
+Web Attack - XSS,652,456,97,0,93,6,1,1,0,within_episode,True,False

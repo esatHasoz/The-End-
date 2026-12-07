@@ -1,0 +1,52 @@
+view,class,rows,copy_rate
+heldout,BENIGN,288985,0.2142
+heldout,PortScan,158799,0.0434
+within,BENIGN,288985,0.2142
+within,Bot,106,0.0849
+within,Bot - Attempted,207,0.942
+within,DDoS,13319,0.0023
+within,DoS GoldenEye,1062,0.0
+within,DoS GoldenEye - Attempted,8,0.875
+within,DoS Hulk,22187,0.0532
+within,DoS Hulk - Attempted,86,0.7442
+within,DoS Slowhttptest,246,0.0163
+within,DoS Slowhttptest - Attempted,474,0.7511
+within,DoS slowloris,559,0.1377
+within,DoS slowloris - Attempted,245,0.6816
+within,FTP-Patator,559,0.2487
+within,FTP-Patator - Attempted,2,0.0
+within,Heartbleed,2,0.0
+within,Infiltration,9,0.0
+within,Infiltration - Attempted,3,0.6667
+within,SSH-Patator,419,0.0048
+within,SSH-Patator - Attempted,1,1.0
+within,Web Attack - Brute Force,16,0.0625
+within,Web Attack - Brute Force - Attempted,171,0.4971
+within,Web Attack - Sql Injection,2,0.0
+within,Web Attack - XSS,7,0.0
+within,Web Attack - XSS - Attempted,93,0.3441
+all,BENIGN,288985,0.2142
+all,Bot,106,0.0849
+all,Bot - Attempted,207,0.942
+all,DDoS,13319,0.0023
+all,DoS GoldenEye,1062,0.0
+all,DoS GoldenEye - Attempted,8,0.875
+all,DoS Hulk,22187,0.0532
+all,DoS Hulk - Attempted,86,0.7442
+all,DoS Slowhttptest,246,0.0163
+all,DoS Slowhttptest - Attempted,474,0.7511
+all,DoS slowloris,559,0.1377
+all,DoS slowloris - Attempted,245,0.6816
+all,FTP-Patator,559,0.2487
+all,FTP-Patator - Attempted,2,0.0
+all,Heartbleed,2,0.0
+all,Infiltration,9,0.0
+all,Infiltration - Attempted,3,0.6667
+all,PortScan,158799,0.0434
+all,SSH-Patator,419,0.0048
+all,SSH-Patator - Attempted,1,1.0
+all,Web Attack - Brute Force,16,0.0625
+all,Web Attack - Brute Force - Attempted,171,0.4971
+all,Web Attack - Sql Injection,2,0.0
+all,Web Attack - XSS,7,0.0
+all,Web Attack - XSS - Attempted,93,0.3441

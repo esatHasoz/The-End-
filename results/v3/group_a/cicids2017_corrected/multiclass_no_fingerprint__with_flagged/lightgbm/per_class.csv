@@ -1,0 +1,19 @@
+class,precision,recall,f1,support
+BENIGN,0.999744234771458,0.9874041905289201,0.9935358972707315,288985
+Bot,0.0,0.0,0.0,0
+Bot - Attempted,0.0,0.0,0.0,0
+DDoS,0.0,0.0,0.0,0
+DoS GoldenEye,0.0,0.0,0.0,0
+DoS GoldenEye - Attempted,0.0,0.0,0.0,0
+DoS Hulk,0.0,0.0,0.0,0
+DoS Hulk - Attempted,0.0,0.0,0.0,0
+DoS Slowhttptest,0.0,0.0,0.0,0
+DoS Slowhttptest - Attempted,0.0,0.0,0.0,0
+DoS slowloris,0.0,0.0,0.0,0
+DoS slowloris - Attempted,0.0,0.0,0.0,0
+FTP-Patator,0.0,0.0,0.0,0
+PortScan,0.987912566944825,0.9989924369800818,0.9934216088095961,158799
+SSH-Patator,0.0,0.0,0.0,0
+Web Attack - Brute Force,0.0,0.0,0.0,0
+Web Attack - Brute Force - Attempted,0.0,0.0,0.0,0
+Web Attack - XSS - Attempted,0.0,0.0,0.0,0

@@ -1,6 +1,6 @@
 # EDA summary: cicids2017_orig
 
-- EDA version: `eda-v2`, seed 42
+- EDA version: `eda-v3`, seed 42
 - Family: cicflowmeter, label column `Label`, benign label `BENIGN`
 - Rows: 3,119,345 loaded, 2,830,743 with a valid label, 2,812,414 after cleaning
 - Duplicate rows (features + label): 18,329 (removed)
@@ -44,25 +44,27 @@
 
 Binary (clean): {'benign': 2262380, 'attack': 550034, 'attack_pct': 19.5574}
 
-## Time split
+## Split
 
-| class | n | train | val | test | gap | method | ok |
-|---|---|---|---|---|---|---|---|
-| BENIGN | 2,262,380 | 1,583,666 | 339,357 | 316,735 | 22,622 | time_order | 1 |
-| Bot | 1,966 | 1,376 | 294 | 278 | 18 | time_order | 1 |
-| DDoS | 128,027 | 89,618 | 19,204 | 17,925 | 1,280 | time_order | 1 |
-| DoS GoldenEye | 10,293 | 7,205 | 1,543 | 1,443 | 102 | time_order | 1 |
-| DoS Hulk | 223,488 | 156,441 | 33,523 | 31,290 | 2,234 | time_order | 1 |
-| DoS Slowhttptest | 5,499 | 3,849 | 824 | 772 | 54 | time_order | 1 |
-| DoS slowloris | 5,769 | 4,038 | 865 | 810 | 56 | time_order | 1 |
-| FTP-Patator | 7,938 | 5,556 | 1,190 | 1,114 | 78 | time_order | 1 |
-| Heartbleed | 11 | 3 | 2 | 2 | 4 | time_blocks | 0 |
-| Infiltration | 36 | 10 | 11 | 11 | 4 | time_blocks | 0 |
-| PortScan | 158,930 | 111,251 | 23,839 | 22,252 | 1,588 | time_order | 1 |
-| SSH-Patator | 5,897 | 4,127 | 884 | 828 | 58 | time_order | 1 |
-| Web Attack - Brute Force | 1,507 | 1,054 | 226 | 213 | 14 | time_order | 1 |
-| Web Attack - Sql Injection | 21 | 6 | 5 | 6 | 4 | time_blocks | 0 |
-| Web Attack - XSS | 652 | 456 | 97 | 93 | 6 | time_order | 1 |
+Split info: {'method': 'episode', 'episode_gap_min': 30, 'buffer_min': 5, 'test_benign_share_target': 0.15, 'single_episode_policy': 'within', 'episodes': 18, 'attack_segments': 8, 'segments': 23, 'test_segments': 4, 'degenerate': False, 'benign_test_share': 0.1506, 'heldout_rows': 499283, 'within_test_rows': 54783, 'heldout_attack_rows': 158565, 'heldout_benign_rows': 340718}
+
+| class | n | train | val | test_heldout | test_within | gap | segments | major_segments | test_segments | method | ok | heldout_ok |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BENIGN | 2,262,380 | 1,564,844 | 331,034 | 340,718 | 0 | 25,784 | 23 | 23 | 4 | segments | 1 | 1 |
+| Bot | 1,966 | 1,376 | 294 | 0 | 278 | 18 | 1 | 1 | 1 | within_episode | 1 | 0 |
+| DDoS | 128,027 | 89,618 | 19,204 | 0 | 17,925 | 1,280 | 1 | 1 | 1 | within_episode | 1 | 0 |
+| DoS GoldenEye | 10,293 | 7,205 | 1,543 | 0 | 1,443 | 102 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| DoS Hulk | 223,488 | 156,441 | 33,523 | 0 | 31,290 | 2,234 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| DoS Slowhttptest | 5,499 | 3,849 | 824 | 0 | 772 | 54 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| DoS slowloris | 5,769 | 4,038 | 865 | 0 | 810 | 56 | 3 | 1 | 0 | within_episode | 1 | 0 |
+| FTP-Patator | 7,938 | 5,556 | 1,190 | 0 | 1,114 | 78 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| Heartbleed | 11 | 3 | 2 | 0 | 2 | 4 | 2 | 0 | 0 | within_episode_blocks | 0 | 0 |
+| Infiltration | 36 | 11 | 11 | 0 | 10 | 4 | 3 | 0 | 0 | within_episode_blocks | 0 | 0 |
+| PortScan | 158,930 | 300 | 64 | 158,565 | 0 | 1 | 3 | 2 | 2 | heldout_segments+within_val | 1 | 1 |
+| SSH-Patator | 5,897 | 4,127 | 884 | 0 | 828 | 58 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| Web Attack - Brute Force | 1,507 | 1,054 | 226 | 0 | 213 | 14 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| Web Attack - Sql Injection | 21 | 6 | 6 | 0 | 5 | 4 | 1 | 0 | 0 | within_episode_blocks | 0 | 0 |
+| Web Attack - XSS | 652 | 456 | 97 | 0 | 93 | 6 | 1 | 1 | 0 | within_episode | 1 | 0 |
 
 Time ranges: {'train': ['2017-07-03 08:55:58', '2017-07-07 16:10:00'], 'val': ['2017-07-04 10:02:00', '2017-07-07 16:13:00'], 'test': ['2017-07-04 10:11:00', '2017-07-07 17:02:00']}
 
@@ -79,27 +81,27 @@ Time ranges: {'train': ['2017-07-03 08:55:58', '2017-07-07 16:10:00'], 'val': ['
 
 | feature | score | auroc | auroc_tree | direction | is_port | suspicious |
 |---|---|---|---|---|---|---|
-| Average Packet Size | 0.9465 | 0.5238 | 0.9465 | + | 0 | 0 |
-| Packet Length Std | 0.9423 | 0.5671 | 0.9423 | + | 0 | 0 |
-| Packet Length Variance | 0.9423 | 0.5671 | 0.9423 | + | 0 | 0 |
-| Total Length of Bwd Packets | 0.9387 | 0.5513 | 0.9387 | + | 0 | 0 |
-| Subflow Bwd Bytes | 0.9387 | 0.5513 | 0.9387 | + | 0 | 0 |
-| Bwd Packet Length Mean | 0.9349 | 0.565 | 0.9349 | + | 0 | 0 |
-| Max Packet Length | 0.9324 | 0.5461 | 0.9324 | + | 0 | 0 |
-| Bwd Packet Length Max | 0.9281 | 0.5675 | 0.9281 | + | 0 | 0 |
-| Packet Length Mean | 0.9201 | 0.5271 | 0.9201 | + | 0 | 0 |
-| Fwd Packet Length Max | 0.9039 | 0.6568 | 0.9039 | - | 0 | 0 |
-| Total Length of Fwd Packets | 0.883 | 0.6481 | 0.883 | - | 0 | 0 |
-| Subflow Fwd Bytes | 0.883 | 0.6481 | 0.883 | - | 0 | 0 |
-| Destination Port | 0.8792 | 0.575 | 0.8792 | + | 1 | 0 |
-| Init_Win_bytes_backward | 0.8654 | 0.6124 | 0.8654 | + | 0 | 0 |
-| Flow Duration | 0.8285 | 0.5442 | 0.8285 | + | 0 | 0 |
+| Destination Port | 0.9446 | 0.5266 | 0.9446 | - | 1 | 0 |
+| Average Packet Size | 0.9411 | 0.6919 | 0.9411 | + | 0 | 0 |
+| Bwd Packet Length Mean | 0.9355 | 0.6916 | 0.9355 | + | 0 | 0 |
+| Bwd Packet Length Max | 0.9351 | 0.6961 | 0.9351 | + | 0 | 0 |
+| Total Length of Bwd Packets | 0.9326 | 0.6736 | 0.9326 | + | 0 | 0 |
+| Subflow Bwd Bytes | 0.9326 | 0.6736 | 0.9326 | + | 0 | 0 |
+| Max Packet Length | 0.9312 | 0.706 | 0.9312 | + | 0 | 0 |
+| Packet Length Std | 0.9249 | 0.7065 | 0.9249 | + | 0 | 0 |
+| Packet Length Variance | 0.9249 | 0.7065 | 0.9249 | + | 0 | 0 |
+| Fwd Packet Length Max | 0.9249 | 0.5536 | 0.9249 | - | 0 | 0 |
+| Packet Length Mean | 0.9238 | 0.6983 | 0.9238 | + | 0 | 0 |
+| Total Length of Fwd Packets | 0.8913 | 0.5413 | 0.8913 | - | 0 | 0 |
+| Subflow Fwd Bytes | 0.8913 | 0.5413 | 0.8913 | - | 0 | 0 |
+| Init_Win_bytes_backward | 0.8872 | 0.6156 | 0.8872 | + | 0 | 0 |
+| Total Backward Packets | 0.8866 | 0.5905 | 0.8866 | + | 0 | 0 |
 
 ## Correlated groups (train, Spearman)
 
 - Average Packet Size, Bwd Packet Length Max, Bwd Packet Length Mean, Max Packet Length, Packet Length Mean, Packet Length Std, Packet Length Variance, Subflow Bwd Bytes, Total Length of Bwd Packets
-- Flow Duration, Flow IAT Max, Flow IAT Mean, Flow Packets/s, Fwd Packets/s
-- Fwd Packet Length Max, Fwd Packet Length Mean, Subflow Fwd Bytes, Total Length of Fwd Packets
+- Flow Duration, Flow IAT Max, Flow IAT Mean, Flow IAT Std, Flow Packets/s, Fwd Packets/s
+- Fwd Packet Length Max, Subflow Fwd Bytes, Total Length of Fwd Packets
 - Fwd IAT Max, Fwd IAT Mean, Fwd IAT Total
 - Bwd IAT Max, Bwd IAT Mean, Bwd IAT Total
 - Active Max, Active Mean, Active Min
@@ -111,10 +113,10 @@ Time ranges: {'train': ['2017-07-03 08:55:58', '2017-07-07 16:10:00'], 'val': ['
 
 ## Sampling
 
-- train cap per class: 200000, rows 1,968,656 -> 584,990
-- val cap per class: 50000, rows 421,864 -> 132,507
-- test: not sampled, 393,772 rows
+- train cap per class: 200000, rows 1,838,884 -> 474,040
+- val cap per class: 50000, rows 389,767 -> 108,733
+- test: not sampled, 554,066 rows
 
 ## Injected spurious feature
 
-- Agreement with the binary label per split: {'train': 0.99, 'val': 0.99, 'test': 0.6857} (train/val should be about the strength, test label-independent)
+- Agreement with the binary label per split: {'train': 0.99, 'val': 0.9901, 'test': 0.5805} (train/val should be about the strength, test label-independent)
