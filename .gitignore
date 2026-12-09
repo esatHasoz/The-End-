@@ -6,3 +6,5 @@ data/
 *.parquet
 .DS_Store
 *.joblib
+*.npz
+results/**/xai_quick/

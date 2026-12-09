@@ -1,0 +1,67 @@
+{
+  "version": "a5-v1",
+  "seed": 42,
+  "a4_config": "a4/config.json",
+  "explain_split": "val",
+  "notes": {
+    "explain_split": "Açıklamalar val'de hesaplanır: test'te inj_spurious etiketten bağımsız, val'de train ile aynı ilişki var",
+    "uses_cue": "Model ipucunu kullanıyor = aynı heldout testte no_inject ile with_inj_spurious karşılaştırması: ΔF1 >= delta_f1 veya (ΔFPR >= delta_fpr ve Wilson %95 aralıkları ayrık). Heldout değerlendirilemiyorsa 'all' görünümü",
+    "local_stability": "Gürültü signed_log1p uzayında, sütunun IQR'ı ile ölçekli; tam sayı ve kategorik sütunlar sabit; tahmin değişim oranı max_change_rate'i aşarsa eps yarıya iner",
+    "out_of_scope": "Seed ile yeniden eğitim stabilitesi ve remove-and-retrain B1'de (ENS 492)"
+  },
+  "tasks": ["binary", "multiclass"],
+  "variants": ["no_inject", "with_inj_spurious", "no_fingerprint", "no_shortcut"],
+  "policies": ["main"],
+  "models": ["logreg", "dtree", "rf", "lightgbm"],
+  "methods": ["model", "shap", "permutation", "lime"],
+  "sample": {
+    "rows": 1000,
+    "min_per_class": 200
+  },
+  "shap": {
+    "rows": {"logreg": 1000, "dtree": 1000, "rf": 300, "lightgbm": 1000},
+    "time_budget_s": 240
+  },
+  "permutation": {
+    "rows": 1000,
+    "n_repeats": 3
+  },
+  "lime": {
+    "models": ["rf", "lightgbm"],
+    "rows": 100,
+    "num_samples": 1000,
+    "background_per_class": 100,
+    "settings": {
+      "lime_disc": {"discretize_continuous": true},
+      "lime_cont": {"discretize_continuous": false}
+    }
+  },
+  "faithfulness": {
+    "k": [5, 10],
+    "random_repeats": 5
+  },
+  "topk": 10,
+  "cue_detect_rank": 3,
+  "local_stability": {
+    "rows": {"logreg": 200, "dtree": 200, "rf": 60, "lightgbm": 200},
+    "time_budget_s": 90,
+    "eps": 0.05,
+    "max_change_rate": 0.05,
+    "max_halvings": 4,
+    "fixed_name_patterns": ["port", "flag", "ttl", "hop", "win", "proto", "tcpbase", "state", "service", "dir", "type", "code", "_id", "seq"],
+    "fixed_max_unique": 20
+  },
+  "uses_cue": {
+    "delta_f1": 0.05,
+    "delta_fpr": 0.01
+  },
+  "quick": {
+    "sample_rows": 300,
+    "shap_rows": 200,
+    "permutation_rows": 300,
+    "n_repeats": 2,
+    "lime_rows": 20,
+    "lime_num_samples": 300,
+    "local_rows": 50
+  }
+}
