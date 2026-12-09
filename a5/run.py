@@ -10,7 +10,7 @@ import pandas as pd
 
 from . import explain, metrics
 from .common import (INJ, dataset_cfg, discover, feature_flags, fixed_columns, jdump, load_json, load_split,
-                     macro_f1, ranks, share, split_half, stratified_index, task_index, task_xy)
+                     macro_f1, ranks, share, split_half, task_index, task_xy)
 
 warnings.filterwarnings("ignore", category=UserWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -132,8 +132,8 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
     if "lime" in methods and name in cfg["lime"]["models"]:
         t0 = time.perf_counter()
         rows = pick(st["lime_rows"])
-        bg_n = cfg["lime"]["background_per_class"] * max(len(np.unique(ys)), 1)
-        bg = A[stratified_index(ys, bg_n, 0, rng)].astype(np.float64)
+        bg_n = cfg["lime"]["background_per_class"] * max(len(np.unique(ys)), 2)
+        bg = A[task_index(ls, ys, True, bg_n, 0, rng)].astype(np.float64)
         labs = np.ones(len(rows), dtype=int) if binary else pred[rows]
         h1, h2 = split_half(ls[rows], rng)
         for key, lc in cfg["lime"]["settings"].items():
