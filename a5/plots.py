@@ -123,7 +123,7 @@ def grouped_rows(summ, task, cols, labels, colors, title, xlabel, path, made, xl
     ax.yaxis.grid(False)
     ax.xaxis.grid(True, color=GRID, linewidth=0.8)
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=min(len(cols), 3), frameon=False, fontsize=8)
-    ax.set_title(title, loc="left", fontsize=10.5, color=INK, pad=24)
+    ax.set_title(title, loc="left", fontsize=10.5, color=INK, pad=24 + 12 * ((len(cols) - 1) // 3))
     save(fig, path, made)
     return True
 

@@ -1,5 +1,5 @@
 {
-  "version": "a5-v1",
+  "version": "a5-v1.1",
   "seed": 42,
   "a4_config": "a4/config.json",
   "explain_split": "val",

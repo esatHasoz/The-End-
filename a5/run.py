@@ -10,7 +10,7 @@ import pandas as pd
 
 from . import explain, metrics
 from .common import (INJ, dataset_cfg, discover, feature_flags, fixed_columns, jdump, load_json, load_split,
-                     macro_f1, ranks, share, split_half, stratified_index, task_xy)
+                     macro_f1, ranks, share, split_half, stratified_index, task_index, task_xy)
 
 warnings.filterwarnings("ignore", category=UserWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -60,8 +60,12 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
     if len(y) == 0:
         log("    val'de satır yok, atlandı")
         return None
-    s = stratified_index(labels, st["sample_rows"], st["min_per_class"], rng)
+    s = task_index(labels, y, binary, st["sample_rows"], st["min_per_class"], rng)
     Xs, ys, ls = X.iloc[s], y[s], labels[s]
+
+    def pick(n, r=rng):
+        return task_index(ls, ys, binary, n, 0, r)
+
     A = pp.transform(Xs)
     pred = model.predict(A)
     base_f1 = macro_f1(ys, pred)
@@ -84,7 +88,7 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
 
     if "shap" in methods:
         t0 = time.perf_counter()
-        rows = rng.permutation(stratified_index(ls, st["shap_rows"].get(name, 500), 0, rng))
+        rows = rng.permutation(pick(st["shap_rows"].get(name, 500)))
         phi, n_used = explain.shap_budget(name, model, A[rows], binary, cfg["shap"]["time_budget_s"])
         if n_used < len(rows):
             msg = f"SHAP süre sınırı ({cfg['shap']['time_budget_s']}s): {len(rows)} satırdan {n_used} satır açıklandı"
@@ -115,7 +119,7 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
 
     if "permutation" in methods:
         t0 = time.perf_counter()
-        rows = stratified_index(ls, st["perm_rows"], 0, rng)
+        rows = pick(st["perm_rows"])
         imp, _ = explain.permutation(model, A[rows], ys[rows], st["n_repeats"], rng)
         glob["permutation"] = imp
         h1, h2 = split_half(ls[rows], rng)
@@ -127,9 +131,9 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
 
     if "lime" in methods and name in cfg["lime"]["models"]:
         t0 = time.perf_counter()
-        rows = stratified_index(ls, st["lime_rows"], 0, rng)
-        bg_n = cfg["lime"]["background_per_class"] * max(len(np.unique(ls)), 1)
-        bg = A[stratified_index(ls, bg_n, 0, rng)].astype(np.float64)
+        rows = pick(st["lime_rows"])
+        bg_n = cfg["lime"]["background_per_class"] * max(len(np.unique(ys)), 1)
+        bg = A[stratified_index(ys, bg_n, 0, rng)].astype(np.float64)
         labs = np.ones(len(rows), dtype=int) if binary else pred[rows]
         h1, h2 = split_half(ls[rows], rng)
         for key, lc in cfg["lime"]["settings"].items():
@@ -176,7 +180,7 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
         t0 = time.perf_counter()
         ls_cfg = cfg["local_stability"]
         lrng = np.random.default_rng(seed + 1)
-        rows = stratified_index(ls, st["local_rows"].get(name, 100), 0, lrng)
+        rows = pick(st["local_rows"].get(name, 100), lrng)
         fixed = fixed_columns(Xs, ls_cfg["fixed_name_patterns"], ls_cfg["fixed_max_unique"])
         eps = ls_cfg["eps"]
         for _ in range(ls_cfg["max_halvings"] + 1):
@@ -186,8 +190,19 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
             if rate <= ls_cfg["max_change_rate"]:
                 break
             eps /= 2
+        flip = {}
         if rate > ls_cfg["max_change_rate"]:
-            msg = f"prediction_change_rate {rate:.3f} > {ls_cfg['max_change_rate']} (eps {eps:.4f})"
+            p0 = pred[rows]
+            Xl = Xs.iloc[rows]
+            for j in np.where(~fixed)[0]:
+                only = np.ones(len(fixed), dtype=bool)
+                only[j] = False
+                fr = float(np.mean(model.predict(pp.transform(metrics.perturb(Xl, Xs, only, eps, lrng))) != p0))
+                if fr > 0:
+                    flip[feats[j]] = fr
+            flip = dict(sorted(flip.items(), key=lambda kv: -kv[1])[:5])
+            msg = (f"prediction_change_rate {rate:.3f} > {ls_cfg['max_change_rate']} (eps {eps:.4f}); "
+                   f"en çok değiştiren feature'lar: {', '.join(f'{k} {v:.2f}' for k, v in flip.items()) or 'tek başına yok'}")
             warn.append(msg)
             log(f"    UYARI {msg}")
         pa, n_used = explain.shap_budget(name, model, A[rows], binary, ls_cfg["time_budget_s"])
@@ -195,7 +210,7 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
         pb = explain.shap_values(name, model, Ap, binary)
         oidx = np.zeros(len(rows), dtype=int) if binary else pred[rows].astype(int)
         res["local_stability"] = {"eps": eps, "prediction_change_rate": rate, "fixed_features": int(fixed.sum()),
-                                  "perturbed_features": int((~fixed).sum()),
+                                  "perturbed_features": int((~fixed).sum()), "flip_features": flip,
                                   **metrics.local_rowwise(pa, pb, oidx, topk_n)}
         timing["local_stability"] = round(time.perf_counter() - t0, 2)
 

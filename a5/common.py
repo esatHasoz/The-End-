@@ -129,6 +129,21 @@ def stratified_index(groups, n_total, min_per_class, rng, pool=None):
     return np.sort(np.concatenate(chosen))
 
 
+def task_index(labels, y, binary, n_total, min_per_class, rng, pool=None):
+    labels = np.asarray(labels)
+    pool = np.arange(len(labels)) if pool is None else np.asarray(pool)
+    if not binary:
+        return stratified_index(labels, n_total, min_per_class, rng, pool)
+    y = np.asarray(y)
+    half = max(n_total // 2, 1)
+    ben = pool[y[pool] == 0]
+    att = pool[y[pool] != 0]
+    if len(ben) > half:
+        ben = rng.choice(ben, half, replace=False)
+    att = stratified_index(labels, half, 0, rng, att) if len(att) else att
+    return np.sort(np.concatenate([ben, att]))
+
+
 def split_half(groups, rng):
     groups = np.asarray(groups)
     a, b = [], []

@@ -47,17 +47,19 @@ def perturb(X, ref, fixed, eps, rng):
     R = ref.to_numpy(dtype=float)
     Z = slog(V)
     ZR = slog(R)
+    ZR = np.where(np.isfinite(ZR) & (R != 0), ZR, np.nan)
     with np.errstate(all="ignore"):
         q75, q25 = np.nanpercentile(ZR, 75, axis=0), np.nanpercentile(ZR, 25, axis=0)
-        lo, hi = np.nanmin(R, axis=0), np.nanmax(R, axis=0)
-    scale = np.nan_to_num(q75 - q25)
+        lo, hi = np.nanmin(np.where(np.isfinite(R), R, np.nan), axis=0), np.nanmax(np.where(np.isfinite(R), R, np.nan), axis=0)
+    scale = np.nan_to_num(q75 - q25, nan=0.0, posinf=0.0, neginf=0.0)
     lo, hi = np.nan_to_num(lo, nan=-np.inf), np.nan_to_num(hi, nan=np.inf)
     noise = rng.normal(0.0, 1.0, Z.shape) * (eps * scale)[None, :]
     noise[:, fixed] = 0.0
     W = islog(Z + noise)
     W = np.clip(W, lo, hi)
-    W[:, fixed] = V[:, fixed]
-    W[np.isnan(V)] = np.nan
+    keep = ~np.isfinite(V) | (V == 0)
+    keep[:, fixed] = True
+    W[keep] = V[keep]
     return X.__class__(W.astype(np.float32), columns=X.columns, index=X.index)
 
 
