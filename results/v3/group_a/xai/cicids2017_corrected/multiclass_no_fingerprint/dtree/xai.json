@@ -1,0 +1,167 @@
+{
+  "dataset": "cicids2017_corrected",
+  "run": "multiclass_no_fingerprint",
+  "task": "multiclass",
+  "variant": "no_fingerprint",
+  "policy": "main",
+  "model": "dtree",
+  "version": "a5-v1.1",
+  "explain_split": "val",
+  "n_val": 91261,
+  "n_sample": 1789,
+  "n_features": 72,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force"
+  ],
+  "sample_label_counts": {
+    "BENIGN": 200,
+    "DDoS": 200,
+    "FTP-Patator": 200,
+    "SSH-Patator": 200,
+    "DoS slowloris": 200,
+    "DoS Slowhttptest": 200,
+    "DoS Hulk": 200,
+    "DoS GoldenEye": 200,
+    "Bot": 110,
+    "PortScan": 61,
+    "Web Attack - Brute Force": 18
+  },
+  "sample_f1": 0.9537951930185493,
+  "has_cue": false,
+  "shap_rows": 898,
+  "permutation_rows": 898,
+  "methods": [
+    "model",
+    "permutation",
+    "shap"
+  ],
+  "faithfulness": [
+    {
+      "method": "model",
+      "k": 5,
+      "base_f1": 0.9537951930185493,
+      "drop_top": 0.488228737876742,
+      "drop_random": 0.19959174247578856,
+      "faithfulness": 0.28863699540095344
+    },
+    {
+      "method": "model",
+      "k": 10,
+      "base_f1": 0.9537951930185493,
+      "drop_top": 0.9355128217950016,
+      "drop_random": 0.3170045109317413,
+      "faithfulness": 0.6185083108632603
+    },
+    {
+      "method": "shap",
+      "k": 5,
+      "base_f1": 0.9537951930185493,
+      "drop_top": 0.49496311687823846,
+      "drop_random": 0.2598001491578269,
+      "faithfulness": 0.23516296772041156
+    },
+    {
+      "method": "shap",
+      "k": 10,
+      "base_f1": 0.9537951930185493,
+      "drop_top": 0.8161122453317441,
+      "drop_random": 0.15238691174304214,
+      "faithfulness": 0.6637253335887019
+    },
+    {
+      "method": "permutation",
+      "k": 5,
+      "base_f1": 0.9537951930185493,
+      "drop_top": 0.6360916924444942,
+      "drop_random": 0.17877203702990407,
+      "faithfulness": 0.4573196554145901
+    },
+    {
+      "method": "permutation",
+      "k": 10,
+      "base_f1": 0.9537951930185493,
+      "drop_top": 0.7920894860385125,
+      "drop_random": 0.2770430127836999,
+      "faithfulness": 0.5150464732548126
+    }
+  ],
+  "agreement": [
+    {
+      "a": "model",
+      "b": "permutation",
+      "spearman": 0.7464400632241915,
+      "top10_overlap": 0.7
+    },
+    {
+      "a": "model",
+      "b": "shap",
+      "spearman": 0.935330001946914,
+      "top10_overlap": 0.9
+    },
+    {
+      "a": "permutation",
+      "b": "shap",
+      "spearman": 0.8483411400208326,
+      "top10_overlap": 0.8
+    }
+  ],
+  "split_half": {
+    "shap": {
+      "spearman": 0.999091440067493,
+      "top10_overlap": 1.0
+    },
+    "permutation": {
+      "spearman": 0.9579328890681233,
+      "top10_overlap": 1.0
+    }
+  },
+  "fingerprint_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "shortcut_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "n_fingerprint_features": 0,
+  "n_shortcut_features": 0,
+  "local_stability": {
+    "eps": 0.0015625,
+    "prediction_change_rate": 0.15865384615384615,
+    "fixed_features": 18,
+    "perturbed_features": 54,
+    "flip_features": {
+      "Total Length of Bwd Packet": 0.04326923076923077,
+      "Bwd Packet Length Mean": 0.038461538461538464,
+      "Packet Length Max": 0.028846153846153848,
+      "Bwd Packet Length Max": 0.019230769230769232,
+      "Bwd IAT Max": 0.019230769230769232
+    },
+    "spearman_mean": 0.9990676432857508,
+    "spearman_median": 1.0,
+    "top10_overlap_mean": 0.9826923076923075,
+    "rows": 208
+  },
+  "timing_s": {
+    "shap": 0.08,
+    "permutation": 0.43,
+    "faithfulness": 0.03,
+    "local_stability": 0.55
+  },
+  "warnings": [
+    "prediction_change_rate 0.159 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: Total Length of Bwd Packet 0.04, Bwd Packet Length Mean 0.04, Packet Length Max 0.03, Bwd Packet Length Max 0.02, Bwd IAT Max 0.02"
+  ],
+  "total_s": 1.17
+}

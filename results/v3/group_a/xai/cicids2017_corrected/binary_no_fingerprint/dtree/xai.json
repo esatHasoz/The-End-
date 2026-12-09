@@ -1,0 +1,158 @@
+{
+  "dataset": "cicids2017_corrected",
+  "run": "binary_no_fingerprint",
+  "task": "binary",
+  "variant": "no_fingerprint",
+  "policy": "main",
+  "model": "dtree",
+  "version": "a5-v1.1",
+  "explain_split": "val",
+  "n_val": 91279,
+  "n_sample": 860,
+  "n_features": 72,
+  "classes": [
+    "benign",
+    "attack"
+  ],
+  "sample_label_counts": {
+    "BENIGN": 500,
+    "PortScan": 36,
+    "DDoS": 36,
+    "Bot": 36,
+    "SSH-Patator": 36,
+    "FTP-Patator": 36,
+    "DoS slowloris": 36,
+    "DoS Slowhttptest": 36,
+    "DoS Hulk": 36,
+    "DoS GoldenEye": 36,
+    "Web Attack - Brute Force": 18,
+    "Web Attack - XSS": 8,
+    "Infiltration": 5,
+    "Web Attack - Sql Injection": 3,
+    "Heartbleed": 2
+  },
+  "sample_f1": 0.9053376684955632,
+  "has_cue": false,
+  "shap_rows": 860,
+  "permutation_rows": 860,
+  "methods": [
+    "model",
+    "permutation",
+    "shap"
+  ],
+  "faithfulness": [
+    {
+      "method": "model",
+      "k": 5,
+      "base_f1": 0.9053376684955632,
+      "drop_top": 0.17907743956530542,
+      "drop_random": 0.05577361207382949,
+      "faithfulness": 0.12330382749147592
+    },
+    {
+      "method": "model",
+      "k": 10,
+      "base_f1": 0.9053376684955632,
+      "drop_top": 0.3312640840055874,
+      "drop_random": 0.04534472226975259,
+      "faithfulness": 0.28591936173583476
+    },
+    {
+      "method": "shap",
+      "k": 5,
+      "base_f1": 0.9053376684955632,
+      "drop_top": 0.2476331202942983,
+      "drop_random": 0.021803017343177668,
+      "faithfulness": 0.22583010295112063
+    },
+    {
+      "method": "shap",
+      "k": 10,
+      "base_f1": 0.9053376684955632,
+      "drop_top": 0.2654747247031888,
+      "drop_random": 0.06222505170250312,
+      "faithfulness": 0.20324967300068567
+    },
+    {
+      "method": "permutation",
+      "k": 5,
+      "base_f1": 0.9053376684955632,
+      "drop_top": 0.19513305198770992,
+      "drop_random": 0.06013182857355757,
+      "faithfulness": 0.13500122341415235
+    },
+    {
+      "method": "permutation",
+      "k": 10,
+      "base_f1": 0.9053376684955632,
+      "drop_top": 0.34030301231479543,
+      "drop_random": 0.013464229997292776,
+      "faithfulness": 0.32683878231750263
+    }
+  ],
+  "agreement": [
+    {
+      "a": "model",
+      "b": "permutation",
+      "spearman": 0.7467941828377482,
+      "top10_overlap": 0.6
+    },
+    {
+      "a": "model",
+      "b": "shap",
+      "spearman": 0.9112581405313547,
+      "top10_overlap": 0.5
+    },
+    {
+      "a": "permutation",
+      "b": "shap",
+      "spearman": 0.7377385083139594,
+      "top10_overlap": 0.6
+    }
+  ],
+  "split_half": {
+    "shap": {
+      "spearman": 0.9968569573981073,
+      "top10_overlap": 1.0
+    },
+    "permutation": {
+      "spearman": 0.804437281275369,
+      "top10_overlap": 0.8
+    }
+  },
+  "fingerprint_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "shortcut_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "n_fingerprint_features": 0,
+  "n_shortcut_features": 0,
+  "local_stability": {
+    "eps": 0.0015625,
+    "prediction_change_rate": 0.050505050505050504,
+    "fixed_features": 17,
+    "perturbed_features": 55,
+    "flip_features": {
+      "Bwd Packet Length Mean": 0.020202020202020204
+    },
+    "spearman_mean": 0.9988638033446653,
+    "spearman_median": 1.0,
+    "top10_overlap_mean": 0.987878787878788,
+    "rows": 198
+  },
+  "timing_s": {
+    "shap": 0.53,
+    "permutation": 0.42,
+    "faithfulness": 0.03,
+    "local_stability": 0.48
+  },
+  "warnings": [
+    "prediction_change_rate 0.051 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: Bwd Packet Length Mean 0.02"
+  ],
+  "total_s": 1.66
+}

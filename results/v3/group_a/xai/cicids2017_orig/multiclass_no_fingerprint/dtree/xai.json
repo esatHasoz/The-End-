@@ -1,0 +1,169 @@
+{
+  "dataset": "cicids2017_orig",
+  "run": "multiclass_no_fingerprint",
+  "task": "multiclass",
+  "variant": "no_fingerprint",
+  "policy": "main",
+  "model": "dtree",
+  "version": "a5-v1.1",
+  "explain_split": "val",
+  "n_val": 108714,
+  "n_sample": 2161,
+  "n_features": 61,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - XSS"
+  ],
+  "sample_label_counts": {
+    "DDoS": 200,
+    "BENIGN": 200,
+    "Bot": 200,
+    "Web Attack - Brute Force": 200,
+    "FTP-Patator": 200,
+    "SSH-Patator": 200,
+    "DoS slowloris": 200,
+    "DoS Slowhttptest": 200,
+    "DoS Hulk": 200,
+    "DoS GoldenEye": 200,
+    "Web Attack - XSS": 97,
+    "PortScan": 64
+  },
+  "sample_f1": 0.800769338709499,
+  "has_cue": false,
+  "shap_rows": 988,
+  "permutation_rows": 988,
+  "methods": [
+    "model",
+    "permutation",
+    "shap"
+  ],
+  "faithfulness": [
+    {
+      "method": "model",
+      "k": 5,
+      "base_f1": 0.800769338709499,
+      "drop_top": 0.6430984803711894,
+      "drop_random": 0.21124340274575015,
+      "faithfulness": 0.4318550776254393
+    },
+    {
+      "method": "model",
+      "k": 10,
+      "base_f1": 0.800769338709499,
+      "drop_top": 0.7244007165067703,
+      "drop_random": 0.4137116822418352,
+      "faithfulness": 0.3106890342649351
+    },
+    {
+      "method": "shap",
+      "k": 5,
+      "base_f1": 0.800769338709499,
+      "drop_top": 0.6365476053301569,
+      "drop_random": 0.2271390455526369,
+      "faithfulness": 0.40940855977752
+    },
+    {
+      "method": "shap",
+      "k": 10,
+      "base_f1": 0.800769338709499,
+      "drop_top": 0.6910423019676497,
+      "drop_random": 0.2947553279119789,
+      "faithfulness": 0.3962869740556708
+    },
+    {
+      "method": "permutation",
+      "k": 5,
+      "base_f1": 0.800769338709499,
+      "drop_top": 0.6365476053301569,
+      "drop_random": 0.34389975858312904,
+      "faithfulness": 0.2926478467470278
+    },
+    {
+      "method": "permutation",
+      "k": 10,
+      "base_f1": 0.800769338709499,
+      "drop_top": 0.6857650270572625,
+      "drop_random": 0.3982814685636251,
+      "faithfulness": 0.2874835584936374
+    }
+  ],
+  "agreement": [
+    {
+      "a": "model",
+      "b": "permutation",
+      "spearman": 0.8509323113647351,
+      "top10_overlap": 0.6
+    },
+    {
+      "a": "model",
+      "b": "shap",
+      "spearman": 0.9256613756613755,
+      "top10_overlap": 0.8
+    },
+    {
+      "a": "permutation",
+      "b": "shap",
+      "spearman": 0.9462511339707793,
+      "top10_overlap": 0.8
+    }
+  ],
+  "split_half": {
+    "shap": {
+      "spearman": 0.9974603174603173,
+      "top10_overlap": 0.9
+    },
+    "permutation": {
+      "spearman": 0.9689192674727798,
+      "top10_overlap": 0.9
+    }
+  },
+  "fingerprint_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "shortcut_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "n_fingerprint_features": 0,
+  "n_shortcut_features": 0,
+  "local_stability": {
+    "eps": 0.0015625,
+    "prediction_change_rate": 0.14215686274509803,
+    "fixed_features": 11,
+    "perturbed_features": 50,
+    "flip_features": {
+      "Fwd IAT Min": 0.03431372549019608,
+      "Fwd IAT Std": 0.0196078431372549,
+      "Bwd Packets/s": 0.0196078431372549,
+      "Flow Duration": 0.014705882352941176,
+      "Flow Packets/s": 0.014705882352941176
+    },
+    "spearman_mean": 0.9933040494362665,
+    "spearman_median": 0.9999999999999998,
+    "top10_overlap_mean": 0.9460784313725492,
+    "rows": 204
+  },
+  "timing_s": {
+    "shap": 0.84,
+    "permutation": 0.37,
+    "faithfulness": 0.04,
+    "local_stability": 0.76
+  },
+  "warnings": [
+    "prediction_change_rate 0.142 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: Fwd IAT Min 0.03, Fwd IAT Std 0.02, Bwd Packets/s 0.02, Flow Duration 0.01, Flow Packets/s 0.01"
+  ],
+  "total_s": 2.1
+}
