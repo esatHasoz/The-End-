@@ -1,300 +1,300 @@
 feature,scope,auroc,auroc_tree,score,direction,n_pos,n_neg,is_port,suspicious
-SynAck,HTTPFlood vs benign,0.975516,0.997275,0.997275,+,98007,57563,False,True
-TcpRtt,HTTPFlood vs benign,0.976193,0.990933,0.990933,+,98007,57563,False,True
-AckDat,HTTPFlood vs benign,0.986644,0.987322,0.987322,+,98007,57563,False,True
-DstTCPBase,HTTPFlood vs benign,0.500497,0.976409,0.976409,+,98007,57563,False,True
-SrcBytes,HTTPFlood vs benign,0.691712,0.95987,0.95987,-,98007,57563,False,True
-SrcTCPBase,HTTPFlood vs benign,0.517979,0.955349,0.955349,+,98007,57563,False,True
-Rate,HTTPFlood vs benign,0.698446,0.954834,0.954834,-,98007,57563,False,True
-sMeanPktSz,HTTPFlood vs benign,0.517859,0.943375,0.943375,-,98007,57563,False,False
-Dur,HTTPFlood vs benign,0.719265,0.934561,0.934561,-,98007,57563,False,False
-Load,HTTPFlood vs benign,0.670821,0.91919,0.91919,-,98007,57563,False,False
-SrcLoad,HTTPFlood vs benign,0.683093,0.910314,0.910314,-,98007,57563,False,False
-SrcRate,HTTPFlood vs benign,0.673621,0.903239,0.903239,-,98007,57563,False,False
-SrcPkts,HTTPFlood vs benign,0.671062,0.898757,0.898757,-,98007,57563,False,False
-TotBytes,HTTPFlood vs benign,0.529049,0.896941,0.896941,-,98007,57563,False,False
-dMeanPktSz,HTTPFlood vs benign,0.696881,0.893436,0.893436,+,98007,57563,False,False
-DstBytes,HTTPFlood vs benign,0.683,0.872561,0.872561,+,98007,57563,False,False
-DstPkts,HTTPFlood vs benign,0.667609,0.844281,0.844281,+,98007,57563,False,False
-SrcWin,HTTPFlood vs benign,0.755237,0.82585,0.82585,-,98007,57563,False,False
-TotPkts,HTTPFlood vs benign,0.583806,0.823373,0.823373,-,98007,57563,False,False
-sTtl,HTTPFlood vs benign,0.687308,0.742864,0.742864,-,98007,57563,False,False
-sHops,HTTPFlood vs benign,0.513576,0.738316,0.738316,+,98007,57563,False,False
-DstWin,HTTPFlood vs benign,0.665687,0.708653,0.708653,-,98007,57563,False,False
-dTtl,HTTPFlood vs benign,0.632707,0.699671,0.699671,-,98007,57563,False,False
-dHops,HTTPFlood vs benign,0.519648,0.699671,0.699671,+,98007,57563,False,False
-DstRate,HTTPFlood vs benign,0.508102,0.693806,0.693806,+,98007,57563,False,False
-DstLoad,HTTPFlood vs benign,0.540252,0.692659,0.692659,+,98007,57563,False,False
-pLoss,HTTPFlood vs benign,0.509846,0.549193,0.549193,+,98007,57563,False,False
-DstLoss,HTTPFlood vs benign,0.523521,0.523158,0.523521,+,98007,57563,False,False
-Loss,HTTPFlood vs benign,0.510972,0.521179,0.521179,+,98007,57563,False,False
-SrcLoss,HTTPFlood vs benign,0.512373,0.515208,0.515208,-,98007,57563,False,False
-sTos,HTTPFlood vs benign,0.509763,0.5097,0.509763,-,98007,57563,False,False
-dTos,HTTPFlood vs benign,0.509763,0.509705,0.509763,-,98007,57563,False,False
-DstGap,HTTPFlood vs benign,0.500219,0.500199,0.500219,+,98007,57563,False,False
-SrcGap,HTTPFlood vs benign,0.500009,0.499994,0.500009,-,98007,57563,False,False
-DstBytes,ICMPFlood vs benign,0.601497,1.0,1.0,+,433,57563,False,True
-dMeanPktSz,ICMPFlood vs benign,0.601497,1.0,1.0,+,433,57563,False,True
-SrcBytes,ICMPFlood vs benign,0.999262,0.999986,0.999986,-,433,57563,False,True
-Dur,ICMPFlood vs benign,0.96349,0.997078,0.997078,-,433,57563,False,True
-Rate,ICMPFlood vs benign,0.977052,0.993741,0.993741,+,433,57563,False,True
-DstPkts,ICMPFlood vs benign,0.642783,0.958339,0.958339,+,433,57563,False,True
-Load,ICMPFlood vs benign,0.950845,0.950254,0.950845,-,433,57563,False,True
-SrcLoad,ICMPFlood vs benign,0.950532,0.949959,0.950532,-,433,57563,False,True
-SrcRate,ICMPFlood vs benign,0.950532,0.949959,0.950532,-,433,57563,False,True
-SrcPkts,ICMPFlood vs benign,0.95022,0.950359,0.950359,-,433,57563,False,True
-TotBytes,ICMPFlood vs benign,0.725813,0.744399,0.744399,-,433,57563,False,False
-sMeanPktSz,ICMPFlood vs benign,0.743776,0.744286,0.744286,-,433,57563,False,False
-sTtl,ICMPFlood vs benign,0.687308,0.743026,0.743026,-,433,57563,False,False
-sHops,ICMPFlood vs benign,0.513576,0.73864,0.73864,+,433,57563,False,False
-dTtl,ICMPFlood vs benign,0.632707,0.699209,0.699209,-,433,57563,False,False
-dHops,ICMPFlood vs benign,0.519648,0.699209,0.699209,+,433,57563,False,False
-TotPkts,ICMPFlood vs benign,0.663933,0.682412,0.682412,-,433,57563,False,False
-DstLoad,ICMPFlood vs benign,0.65781,0.656548,0.65781,-,433,57563,False,False
-DstRate,ICMPFlood vs benign,0.65781,0.656548,0.65781,-,433,57563,False,False
-SrcTCPBase,ICMPFlood vs benign,0.504482,0.546899,0.546899,-,433,57563,False,False
-SrcWin,ICMPFlood vs benign,0.534632,0.546713,0.546713,-,433,57563,False,False
-DstTCPBase,ICMPFlood vs benign,0.501711,0.525434,0.525434,+,433,57563,False,False
-DstWin,ICMPFlood vs benign,0.504508,0.52504,0.52504,+,433,57563,False,False
-TcpRtt,ICMPFlood vs benign,0.521125,0.520011,0.521125,-,433,57563,False,False
-SynAck,ICMPFlood vs benign,0.521125,0.520011,0.521125,-,433,57563,False,False
-AckDat,ICMPFlood vs benign,0.521116,0.520008,0.521116,-,433,57563,False,False
-Loss,ICMPFlood vs benign,0.520751,0.520153,0.520751,-,433,57563,False,False
-pLoss,ICMPFlood vs benign,0.520751,0.520153,0.520751,-,433,57563,False,False
-SrcLoss,ICMPFlood vs benign,0.520326,0.519709,0.520326,-,433,57563,False,False
-sTos,ICMPFlood vs benign,0.509763,0.508968,0.509763,-,433,57563,False,False
-dTos,ICMPFlood vs benign,0.509763,0.508951,0.509763,-,433,57563,False,False
-DstLoss,ICMPFlood vs benign,0.50046,0.499697,0.50046,-,433,57563,False,False
-SrcGap,ICMPFlood vs benign,0.500009,0.499224,0.500009,-,433,57563,False,False
-SrcWin,SYNFlood vs benign,0.992466,0.99986,0.99986,-,6804,57563,False,True
-SrcBytes,SYNFlood vs benign,0.510816,0.999652,0.999652,-,6804,57563,False,True
-sMeanPktSz,SYNFlood vs benign,0.512074,0.999586,0.999586,+,6804,57563,False,True
-TotBytes,SYNFlood vs benign,0.533647,0.999389,0.999389,-,6804,57563,False,True
-TotPkts,SYNFlood vs benign,0.533745,0.980512,0.980512,+,6804,57563,False,True
-SrcTCPBase,SYNFlood vs benign,0.940734,0.97883,0.97883,-,6804,57563,False,True
-Load,SYNFlood vs benign,0.567591,0.978821,0.978821,+,6804,57563,False,True
-Dur,SYNFlood vs benign,0.946443,0.973566,0.973566,-,6804,57563,False,True
-SrcLoad,SYNFlood vs benign,0.596677,0.963783,0.963783,+,6804,57563,False,True
-dMeanPktSz,SYNFlood vs benign,0.54079,0.936689,0.936689,+,6804,57563,False,False
-DstBytes,SYNFlood vs benign,0.540843,0.936462,0.936462,+,6804,57563,False,False
-SrcRate,SYNFlood vs benign,0.702372,0.914342,0.914342,+,6804,57563,False,False
-DstWin,SYNFlood vs benign,0.873354,0.900311,0.900311,-,6804,57563,False,False
-Rate,SYNFlood vs benign,0.698018,0.898951,0.898951,+,6804,57563,False,False
-TcpRtt,SYNFlood vs benign,0.860293,0.898201,0.898201,+,6804,57563,False,False
-SynAck,SYNFlood vs benign,0.874904,0.897079,0.897079,+,6804,57563,False,False
-DstPkts,SYNFlood vs benign,0.573219,0.886279,0.886279,+,6804,57563,False,False
-DstTCPBase,SYNFlood vs benign,0.503893,0.872159,0.872159,+,6804,57563,False,False
-dTtl,SYNFlood vs benign,0.632707,0.699671,0.699671,-,6804,57563,False,False
-dHops,SYNFlood vs benign,0.519648,0.699671,0.699671,+,6804,57563,False,False
-SrcPkts,SYNFlood vs benign,0.678921,0.67763,0.678921,-,6804,57563,False,False
-DstLoad,SYNFlood vs benign,0.657452,0.656374,0.657452,-,6804,57563,False,False
-DstRate,SYNFlood vs benign,0.65745,0.656534,0.65745,-,6804,57563,False,False
-sTtl,SYNFlood vs benign,0.525534,0.650925,0.650925,-,6804,57563,False,False
-sHops,SYNFlood vs benign,0.649602,0.648483,0.649602,-,6804,57563,False,False
-pLoss,SYNFlood vs benign,0.516158,0.524641,0.524641,-,6804,57563,False,False
-AckDat,SYNFlood vs benign,0.521116,0.520745,0.521116,-,6804,57563,False,False
-SrcLoss,SYNFlood vs benign,0.51616,0.515941,0.51616,-,6804,57563,False,False
-Loss,SYNFlood vs benign,0.516086,0.515752,0.516086,-,6804,57563,False,False
-sTos,SYNFlood vs benign,0.509763,0.5097,0.509763,-,6804,57563,False,False
-dTos,SYNFlood vs benign,0.509763,0.509705,0.509763,-,6804,57563,False,False
-DstLoss,SYNFlood vs benign,0.500054,0.500287,0.500287,+,6804,57563,False,False
-SrcGap,SYNFlood vs benign,0.500009,0.499994,0.500009,-,6804,57563,False,False
-SrcBytes,SYNScan vs benign,0.987416,0.999982,0.999982,-,939,57563,False,True
-sMeanPktSz,SYNScan vs benign,0.510515,0.997718,0.997718,+,939,57563,False,True
-TotBytes,SYNScan vs benign,0.968911,0.995098,0.995098,-,939,57563,False,True
-sTtl,SYNScan vs benign,0.99171,0.992551,0.992551,-,939,57563,False,True
-SrcWin,SYNScan vs benign,0.955416,0.98789,0.98789,-,939,57563,False,True
-Dur,SYNScan vs benign,0.987313,0.987558,0.987558,-,939,57563,False,True
-Rate,SYNScan vs benign,0.93282,0.984911,0.984911,-,939,57563,False,True
-SrcTCPBase,SYNScan vs benign,0.848181,0.978509,0.978509,-,939,57563,False,True
-TotPkts,SYNScan vs benign,0.965115,0.973505,0.973505,-,939,57563,False,True
-sHops,SYNScan vs benign,0.959157,0.95981,0.95981,+,939,57563,False,True
-SrcRate,SYNScan vs benign,0.934183,0.94638,0.94638,-,939,57563,False,False
-Load,SYNScan vs benign,0.938518,0.945638,0.945638,-,939,57563,False,False
-SrcLoad,SYNScan vs benign,0.937497,0.945047,0.945047,-,939,57563,False,False
-SrcPkts,SYNScan vs benign,0.943759,0.943553,0.943759,-,939,57563,False,False
-DstBytes,SYNScan vs benign,0.681935,0.71556,0.71556,-,939,57563,False,False
-dMeanPktSz,SYNScan vs benign,0.681935,0.715543,0.715543,-,939,57563,False,False
-dTtl,SYNScan vs benign,0.632707,0.699671,0.699671,-,939,57563,False,False
-dHops,SYNScan vs benign,0.519648,0.699671,0.699671,+,939,57563,False,False
-DstPkts,SYNScan vs benign,0.679582,0.679137,0.679582,-,939,57563,False,False
-DstLoad,SYNScan vs benign,0.65781,0.657074,0.65781,-,939,57563,False,False
-DstRate,SYNScan vs benign,0.65781,0.657074,0.65781,-,939,57563,False,False
-DstWin,SYNScan vs benign,0.520252,0.53683,0.53683,-,939,57563,False,False
-SynAck,SYNScan vs benign,0.513182,0.526532,0.526532,-,939,57563,False,False
-AckDat,SYNScan vs benign,0.521116,0.520745,0.521116,-,939,57563,False,False
-Loss,SYNScan vs benign,0.520751,0.52041,0.520751,-,939,57563,False,False
-pLoss,SYNScan vs benign,0.520751,0.52041,0.520751,-,939,57563,False,False
-TcpRtt,SYNScan vs benign,0.513475,0.520748,0.520748,-,939,57563,False,False
-SrcLoss,SYNScan vs benign,0.520326,0.520007,0.520326,-,939,57563,False,False
-DstTCPBase,SYNScan vs benign,0.50125,0.514587,0.514587,+,939,57563,False,False
-sTos,SYNScan vs benign,0.509763,0.5097,0.509763,-,939,57563,False,False
-dTos,SYNScan vs benign,0.509763,0.509705,0.509763,-,939,57563,False,False
-DstLoss,SYNScan vs benign,0.50046,0.500449,0.50046,-,939,57563,False,False
-SrcGap,SYNScan vs benign,0.500009,0.499994,0.500009,-,939,57563,False,False
-SynAck,SlowrateDoS vs benign,0.975002,0.996702,0.996702,+,51100,57563,False,True
-TcpRtt,SlowrateDoS vs benign,0.965067,0.992885,0.992885,+,51100,57563,False,True
-AckDat,SlowrateDoS vs benign,0.967944,0.989432,0.989432,+,51100,57563,False,True
-Rate,SlowrateDoS vs benign,0.604847,0.977546,0.977546,+,51100,57563,False,True
-DstTCPBase,SlowrateDoS vs benign,0.505295,0.975441,0.975441,+,51100,57563,False,True
-sMeanPktSz,SlowrateDoS vs benign,0.531165,0.969448,0.969448,+,51100,57563,False,True
-Load,SlowrateDoS vs benign,0.618965,0.966028,0.966028,+,51100,57563,False,True
-SrcWin,SlowrateDoS vs benign,0.882043,0.964661,0.964661,+,51100,57563,False,True
-SrcLoad,SlowrateDoS vs benign,0.589432,0.958618,0.958618,+,51100,57563,False,True
-TotBytes,SlowrateDoS vs benign,0.659178,0.958165,0.958165,+,51100,57563,False,True
-DstBytes,SlowrateDoS vs benign,0.728993,0.95569,0.95569,+,51100,57563,False,True
-SrcTCPBase,SlowrateDoS vs benign,0.517637,0.955047,0.955047,+,51100,57563,False,True
-SrcRate,SlowrateDoS vs benign,0.598722,0.952874,0.952874,+,51100,57563,False,True
-dMeanPktSz,SlowrateDoS vs benign,0.661668,0.947393,0.947393,+,51100,57563,False,False
-SrcBytes,SlowrateDoS vs benign,0.590858,0.937014,0.937014,+,51100,57563,False,False
-DstPkts,SlowrateDoS vs benign,0.752431,0.927705,0.927705,+,51100,57563,False,False
-TotPkts,SlowrateDoS vs benign,0.686668,0.927194,0.927194,+,51100,57563,False,False
-DstLoad,SlowrateDoS vs benign,0.670013,0.925665,0.925665,+,51100,57563,False,False
-DstRate,SlowrateDoS vs benign,0.679564,0.916026,0.916026,+,51100,57563,False,False
-SrcPkts,SlowrateDoS vs benign,0.624813,0.914714,0.914714,+,51100,57563,False,False
-Dur,SlowrateDoS vs benign,0.589592,0.878406,0.878406,+,51100,57563,False,False
-DstWin,SlowrateDoS vs benign,0.804306,0.825422,0.825422,+,51100,57563,False,False
-sTtl,SlowrateDoS vs benign,0.687308,0.742868,0.742868,-,51100,57563,False,False
-sHops,SlowrateDoS vs benign,0.513576,0.738319,0.738319,+,51100,57563,False,False
-dTtl,SlowrateDoS vs benign,0.632707,0.699667,0.699667,-,51100,57563,False,False
-dHops,SlowrateDoS vs benign,0.519648,0.699667,0.699667,+,51100,57563,False,False
-pLoss,SlowrateDoS vs benign,0.51736,0.522644,0.522644,-,51100,57563,False,False
-SrcLoss,SlowrateDoS vs benign,0.51826,0.518042,0.51826,-,51100,57563,False,False
-Loss,SlowrateDoS vs benign,0.517262,0.516931,0.517262,-,51100,57563,False,False
-sTos,SlowrateDoS vs benign,0.509763,0.5097,0.509763,-,51100,57563,False,False
-dTos,SlowrateDoS vs benign,0.509763,0.509699,0.509763,-,51100,57563,False,False
-DstLoss,SlowrateDoS vs benign,0.501349,0.501234,0.501349,+,51100,57563,False,False
-SrcGap,SlowrateDoS vs benign,0.500009,0.499988,0.500009,-,51100,57563,False,False
-SrcWin,TCPConnectScan vs benign,0.892876,0.992788,0.992788,-,14028,57563,False,True
-SrcBytes,TCPConnectScan vs benign,0.975256,0.989602,0.989602,-,14028,57563,False,True
-TotBytes,TCPConnectScan vs benign,0.984498,0.989595,0.989595,-,14028,57563,False,True
-Dur,TCPConnectScan vs benign,0.988272,0.988586,0.988586,-,14028,57563,False,True
-Rate,TCPConnectScan vs benign,0.982434,0.987911,0.987911,-,14028,57563,False,True
-TotPkts,TCPConnectScan vs benign,0.98602,0.987351,0.987351,-,14028,57563,False,True
-sMeanPktSz,TCPConnectScan vs benign,0.56854,0.957857,0.957857,+,14028,57563,False,True
-SrcTCPBase,TCPConnectScan vs benign,0.513835,0.954647,0.954647,+,14028,57563,False,True
-Load,TCPConnectScan vs benign,0.945548,0.949389,0.949389,-,14028,57563,False,False
-SrcLoad,TCPConnectScan vs benign,0.945028,0.949193,0.949193,-,14028,57563,False,False
-SrcRate,TCPConnectScan vs benign,0.944522,0.948617,0.948617,-,14028,57563,False,False
-SrcPkts,TCPConnectScan vs benign,0.946557,0.947977,0.947977,-,14028,57563,False,False
-sTtl,TCPConnectScan vs benign,0.687947,0.742297,0.742297,-,14028,57563,False,False
-sHops,TCPConnectScan vs benign,0.514496,0.737653,0.737653,+,14028,57563,False,False
-dTtl,TCPConnectScan vs benign,0.632707,0.699671,0.699671,-,14028,57563,False,False
-dHops,TCPConnectScan vs benign,0.519648,0.699671,0.699671,+,14028,57563,False,False
-DstBytes,TCPConnectScan vs benign,0.697915,0.699229,0.699229,-,14028,57563,False,False
-dMeanPktSz,TCPConnectScan vs benign,0.697712,0.699142,0.699142,-,14028,57563,False,False
-DstPkts,TCPConnectScan vs benign,0.697764,0.697318,0.697764,-,14028,57563,False,False
-DstLoad,TCPConnectScan vs benign,0.65781,0.657074,0.65781,-,14028,57563,False,False
-DstRate,TCPConnectScan vs benign,0.65781,0.657074,0.65781,-,14028,57563,False,False
-DstWin,TCPConnectScan vs benign,0.505418,0.526787,0.526787,+,14028,57563,False,False
-DstTCPBase,TCPConnectScan vs benign,0.501503,0.524668,0.524668,+,14028,57563,False,False
-pLoss,TCPConnectScan vs benign,0.518249,0.522519,0.522519,-,14028,57563,False,False
-SynAck,TCPConnectScan vs benign,0.519707,0.521731,0.521731,-,14028,57563,False,False
-TcpRtt,TCPConnectScan vs benign,0.519731,0.519047,0.519731,-,14028,57563,False,False
-AckDat,TCPConnectScan vs benign,0.519712,0.519277,0.519712,-,14028,57563,False,False
-Loss,TCPConnectScan vs benign,0.51821,0.517844,0.51821,-,14028,57563,False,False
-SrcLoss,TCPConnectScan vs benign,0.517783,0.51744,0.517783,-,14028,57563,False,False
-sTos,TCPConnectScan vs benign,0.509763,0.5097,0.509763,-,14028,57563,False,False
-dTos,TCPConnectScan vs benign,0.509763,0.509705,0.509763,-,14028,57563,False,False
-DstLoss,TCPConnectScan vs benign,0.50046,0.500449,0.50046,-,14028,57563,False,False
-SrcGap,TCPConnectScan vs benign,0.500009,0.499994,0.500009,-,14028,57563,False,False
-Rate,UDPFlood vs benign,0.652323,0.947848,0.947848,-,47098,57563,False,False
-Dur,UDPFlood vs benign,0.64208,0.940578,0.940578,+,47098,57563,False,False
-Load,UDPFlood vs benign,0.58466,0.936063,0.936063,-,47098,57563,False,False
-SrcLoad,UDPFlood vs benign,0.583914,0.935886,0.935886,-,47098,57563,False,False
-SrcRate,UDPFlood vs benign,0.571285,0.928852,0.928852,-,47098,57563,False,False
-TotBytes,UDPFlood vs benign,0.661866,0.806203,0.806203,-,47098,57563,False,False
-SrcBytes,UDPFlood vs benign,0.633322,0.795434,0.795434,-,47098,57563,False,False
-sMeanPktSz,UDPFlood vs benign,0.743776,0.74411,0.74411,-,47098,57563,False,False
-sTtl,UDPFlood vs benign,0.687308,0.742868,0.742868,-,47098,57563,False,False
-TotPkts,UDPFlood vs benign,0.582709,0.741157,0.741157,-,47098,57563,False,False
-sHops,UDPFlood vs benign,0.513576,0.738319,0.738319,+,47098,57563,False,False
-SrcPkts,UDPFlood vs benign,0.532978,0.719878,0.719878,-,47098,57563,False,False
-dTtl,UDPFlood vs benign,0.632707,0.699667,0.699667,-,47098,57563,False,False
-dHops,UDPFlood vs benign,0.519648,0.699667,0.699667,+,47098,57563,False,False
-DstPkts,UDPFlood vs benign,0.699251,0.698818,0.699251,-,47098,57563,False,False
-DstBytes,UDPFlood vs benign,0.699251,0.698818,0.699251,-,47098,57563,False,False
-dMeanPktSz,UDPFlood vs benign,0.699251,0.698818,0.699251,-,47098,57563,False,False
-DstLoad,UDPFlood vs benign,0.65781,0.657069,0.65781,-,47098,57563,False,False
-DstRate,UDPFlood vs benign,0.65781,0.657069,0.65781,-,47098,57563,False,False
-SrcTCPBase,UDPFlood vs benign,0.504482,0.547363,0.547363,-,47098,57563,False,False
-SrcWin,UDPFlood vs benign,0.534632,0.547131,0.547131,-,47098,57563,False,False
-DstTCPBase,UDPFlood vs benign,0.501711,0.526156,0.526156,+,47098,57563,False,False
-DstWin,UDPFlood vs benign,0.504508,0.525762,0.525762,+,47098,57563,False,False
-TcpRtt,UDPFlood vs benign,0.521125,0.520742,0.521125,-,47098,57563,False,False
-SynAck,UDPFlood vs benign,0.521125,0.520742,0.521125,-,47098,57563,False,False
-AckDat,UDPFlood vs benign,0.521116,0.520739,0.521116,-,47098,57563,False,False
-Loss,UDPFlood vs benign,0.520751,0.520416,0.520751,-,47098,57563,False,False
-pLoss,UDPFlood vs benign,0.520751,0.520416,0.520751,-,47098,57563,False,False
-SrcLoss,UDPFlood vs benign,0.520326,0.520014,0.520326,-,47098,57563,False,False
-sTos,UDPFlood vs benign,0.509763,0.5097,0.509763,-,47098,57563,False,False
-dTos,UDPFlood vs benign,0.509763,0.509698,0.509763,-,47098,57563,False,False
-DstLoss,UDPFlood vs benign,0.50046,0.500455,0.50046,-,47098,57563,False,False
-SrcGap,UDPFlood vs benign,0.500009,0.499987,0.500009,-,47098,57563,False,False
-sTtl,UDPScan vs benign,0.996808,0.997489,0.997489,-,224,57563,False,True
-Dur,UDPScan vs benign,0.984388,0.974814,0.984388,-,224,57563,False,True
-Rate,UDPScan vs benign,0.86935,0.970888,0.970888,-,224,57563,False,True
-sHops,UDPScan vs benign,0.968352,0.967588,0.968352,+,224,57563,False,True
-SrcPkts,UDPScan vs benign,0.948715,0.947494,0.948715,-,224,57563,False,False
-Load,UDPScan vs benign,0.94816,0.947866,0.94816,-,224,57563,False,False
-SrcLoad,UDPScan vs benign,0.947835,0.947623,0.947835,-,224,57563,False,False
-SrcRate,UDPScan vs benign,0.947813,0.947588,0.947813,-,224,57563,False,False
-TotPkts,UDPScan vs benign,0.946468,0.940577,0.946468,-,224,57563,False,False
-SrcBytes,UDPScan vs benign,0.814387,0.889112,0.889112,-,224,57563,False,False
-TotBytes,UDPScan vs benign,0.763693,0.850396,0.850396,-,224,57563,False,False
-sMeanPktSz,UDPScan vs benign,0.536426,0.820396,0.820396,+,224,57563,False,False
-DstBytes,UDPScan vs benign,0.660279,0.730955,0.730955,-,224,57563,False,False
-dMeanPktSz,UDPScan vs benign,0.660278,0.730938,0.730938,-,224,57563,False,False
-dTtl,UDPScan vs benign,0.632707,0.698888,0.698888,-,224,57563,False,False
-dHops,UDPScan vs benign,0.519648,0.698888,0.698888,+,224,57563,False,False
-DstLoad,UDPScan vs benign,0.65781,0.656402,0.65781,-,224,57563,False,False
-DstRate,UDPScan vs benign,0.65781,0.656402,0.65781,-,224,57563,False,False
-DstPkts,UDPScan vs benign,0.65497,0.642975,0.65497,-,224,57563,False,False
-SrcWin,UDPScan vs benign,0.595912,0.599426,0.599426,-,224,57563,False,False
-DstWin,UDPScan vs benign,0.55401,0.568854,0.568854,-,224,57563,False,False
-SrcTCPBase,UDPScan vs benign,0.516774,0.547144,0.547144,+,224,57563,False,False
-DstTCPBase,UDPScan vs benign,0.501711,0.525106,0.525106,+,224,57563,False,False
-TcpRtt,UDPScan vs benign,0.521125,0.519606,0.521125,-,224,57563,False,False
-SynAck,UDPScan vs benign,0.521125,0.519606,0.521125,-,224,57563,False,False
-AckDat,UDPScan vs benign,0.521116,0.519603,0.521116,-,224,57563,False,False
-Loss,UDPScan vs benign,0.520751,0.519527,0.520751,-,224,57563,False,False
-pLoss,UDPScan vs benign,0.520751,0.519527,0.520751,-,224,57563,False,False
-SrcLoss,UDPScan vs benign,0.520326,0.519095,0.520326,-,224,57563,False,False
-sTos,UDPScan vs benign,0.509763,0.508327,0.509763,-,224,57563,False,False
-dTos,UDPScan vs benign,0.509763,0.508246,0.509763,-,224,57563,False,False
-DstLoss,UDPScan vs benign,0.50046,0.498979,0.50046,-,224,57563,False,False
-SrcGap,UDPScan vs benign,0.500009,0.498506,0.500009,-,224,57563,False,False
-Rate,binary,0.62335,0.922502,0.922502,-,218633,57563,False,False
-Load,binary,0.596726,0.900795,0.900795,-,218633,57563,False,False
-SrcRate,binary,0.595551,0.896305,0.896305,-,218633,57563,False,False
-Dur,binary,0.595473,0.871371,0.871371,-,218633,57563,False,False
-SrcBytes,binary,0.627658,0.861726,0.861726,-,218633,57563,False,False
-SynAck,binary,0.829912,0.851466,0.851466,+,218633,57563,False,False
-SrcLoad,binary,0.608025,0.847924,0.847924,-,218633,57563,False,False
-SrcTCPBase,binary,0.503099,0.845914,0.845914,-,218633,57563,False,False
-TcpRtt,binary,0.827436,0.840178,0.840178,+,218633,57563,False,False
-sMeanPktSz,binary,0.548863,0.828621,0.828621,-,218633,57563,False,False
-DstTCPBase,binary,0.502057,0.828231,0.828231,+,218633,57563,False,False
-AckDat,binary,0.820894,0.824179,0.824179,+,218633,57563,False,False
-SrcWin,binary,0.575239,0.803077,0.803077,-,218633,57563,False,False
-TotBytes,binary,0.545552,0.802764,0.802764,-,218633,57563,False,False
-SrcPkts,binary,0.592092,0.796967,0.796967,-,218633,57563,False,False
-TotPkts,binary,0.54467,0.795514,0.795514,-,218633,57563,False,False
-dMeanPktSz,binary,0.570958,0.756446,0.756446,+,218633,57563,False,False
-sTtl,binary,0.683939,0.736323,0.736323,-,218633,57563,False,False
-sHops,binary,0.510937,0.732623,0.732623,+,218633,57563,False,False
-DstPkts,binary,0.580153,0.728874,0.728874,+,218633,57563,False,False
-DstBytes,binary,0.58046,0.705411,0.705411,+,218633,57563,False,False
-DstRate,binary,0.504572,0.70465,0.70465,-,218633,57563,False,False
-dTtl,binary,0.632707,0.699671,0.699671,-,218633,57563,False,False
-dHops,binary,0.519648,0.699671,0.699671,+,218633,57563,False,False
-DstWin,binary,0.513582,0.68865,0.68865,-,218633,57563,False,False
-DstLoad,binary,0.507607,0.630884,0.630884,+,218633,57563,False,False
-pLoss,binary,0.505939,0.533572,0.533572,-,218633,57563,False,False
-SrcLoss,binary,0.515985,0.516883,0.516883,-,218633,57563,False,False
-Loss,binary,0.505407,0.51075,0.51075,-,218633,57563,False,False
-DstLoss,binary,0.510729,0.510695,0.510729,+,218633,57563,False,False
-sTos,binary,0.509763,0.509701,0.509763,-,218633,57563,False,False
-dTos,binary,0.509763,0.509704,0.509763,-,218633,57563,False,False
-DstGap,binary,0.500098,0.500085,0.500098,+,218633,57563,False,False
-SrcGap,binary,0.500009,0.499993,0.500009,-,218633,57563,False,False
+SynAck,HTTPFlood vs benign,0.977058,0.997793,0.997793,+,62045,51639,False,True
+TcpRtt,HTTPFlood vs benign,0.97771,0.99102,0.99102,+,62045,51639,False,True
+AckDat,HTTPFlood vs benign,0.987413,0.988238,0.988238,+,62045,51639,False,True
+DstTCPBase,HTTPFlood vs benign,0.500494,0.977875,0.977875,+,62045,51639,False,True
+SrcBytes,HTTPFlood vs benign,0.676542,0.96783,0.96783,-,62045,51639,False,True
+SrcTCPBase,HTTPFlood vs benign,0.516189,0.967317,0.967317,+,62045,51639,False,True
+Rate,HTTPFlood vs benign,0.690053,0.961256,0.961256,-,62045,51639,False,True
+sMeanPktSz,HTTPFlood vs benign,0.526498,0.95154,0.95154,+,62045,51639,False,True
+Dur,HTTPFlood vs benign,0.710127,0.941294,0.941294,-,62045,51639,False,False
+Load,HTTPFlood vs benign,0.65998,0.922976,0.922976,-,62045,51639,False,False
+SrcLoad,HTTPFlood vs benign,0.671878,0.92236,0.92236,-,62045,51639,False,False
+SrcRate,HTTPFlood vs benign,0.663801,0.917192,0.917192,-,62045,51639,False,False
+TotBytes,HTTPFlood vs benign,0.500082,0.909308,0.909308,-,62045,51639,False,False
+SrcPkts,HTTPFlood vs benign,0.658574,0.904166,0.904166,-,62045,51639,False,False
+SrcWin,HTTPFlood vs benign,0.661497,0.903205,0.903205,-,62045,51639,False,False
+dMeanPktSz,HTTPFlood vs benign,0.71,0.893488,0.893488,+,62045,51639,False,False
+DstBytes,HTTPFlood vs benign,0.696437,0.874586,0.874586,+,62045,51639,False,False
+DstPkts,HTTPFlood vs benign,0.68181,0.839331,0.839331,+,62045,51639,False,False
+TotPkts,HTTPFlood vs benign,0.568031,0.831561,0.831561,-,62045,51639,False,False
+sTtl,HTTPFlood vs benign,0.652181,0.713431,0.713431,-,62045,51639,False,False
+DstWin,HTTPFlood vs benign,0.671217,0.71229,0.71229,-,62045,51639,False,False
+sHops,HTTPFlood vs benign,0.504231,0.708873,0.708873,+,62045,51639,False,False
+DstLoad,HTTPFlood vs benign,0.556228,0.696769,0.696769,+,62045,51639,False,False
+dTtl,HTTPFlood vs benign,0.630531,0.692264,0.692264,-,62045,51639,False,False
+dHops,HTTPFlood vs benign,0.529503,0.692264,0.692264,+,62045,51639,False,False
+DstRate,HTTPFlood vs benign,0.523397,0.69116,0.69116,+,62045,51639,False,False
+pLoss,HTTPFlood vs benign,0.517377,0.538113,0.538113,+,62045,51639,False,False
+DstLoss,HTTPFlood vs benign,0.520384,0.520217,0.520384,+,62045,51639,False,False
+Loss,HTTPFlood vs benign,0.517925,0.517778,0.517925,+,62045,51639,False,False
+dTos,HTTPFlood vs benign,0.50945,0.509326,0.50945,-,62045,51639,False,False
+sTos,HTTPFlood vs benign,0.509431,0.509333,0.509431,-,62045,51639,False,False
+SrcLoss,HTTPFlood vs benign,0.50237,0.505386,0.505386,-,62045,51639,False,False
+DstGap,HTTPFlood vs benign,0.500193,0.499995,0.500193,+,62045,51639,False,False
+SrcGap,HTTPFlood vs benign,0.50001,0.499995,0.50001,-,62045,51639,False,False
+DstBytes,ICMPFlood vs benign,0.616027,1.0,1.0,+,345,51639,False,True
+dMeanPktSz,ICMPFlood vs benign,0.616027,1.0,1.0,+,345,51639,False,True
+SrcBytes,ICMPFlood vs benign,0.999254,0.999984,0.999984,-,345,51639,False,True
+Dur,ICMPFlood vs benign,0.974009,0.996709,0.996709,-,345,51639,False,True
+Rate,ICMPFlood vs benign,0.979056,0.990355,0.990355,+,345,51639,False,True
+DstPkts,ICMPFlood vs benign,0.659811,0.955957,0.955957,+,345,51639,False,True
+Load,ICMPFlood vs benign,0.952923,0.952723,0.952923,-,345,51639,False,True
+SrcPkts,ICMPFlood vs benign,0.952284,0.952846,0.952846,-,345,51639,False,True
+SrcLoad,ICMPFlood vs benign,0.952604,0.952423,0.952604,-,345,51639,False,True
+SrcRate,ICMPFlood vs benign,0.952604,0.952423,0.952604,-,345,51639,False,True
+TotBytes,ICMPFlood vs benign,0.706036,0.714744,0.714744,-,345,51639,False,False
+sMeanPktSz,ICMPFlood vs benign,0.71446,0.714628,0.714628,-,345,51639,False,False
+sTtl,ICMPFlood vs benign,0.652181,0.713434,0.713434,-,345,51639,False,False
+sHops,ICMPFlood vs benign,0.504231,0.708876,0.708876,+,345,51639,False,False
+dTtl,ICMPFlood vs benign,0.630531,0.692267,0.692267,-,345,51639,False,False
+dHops,ICMPFlood vs benign,0.529503,0.692267,0.692267,+,345,51639,False,False
+TotPkts,ICMPFlood vs benign,0.65315,0.662574,0.662574,-,345,51639,False,False
+DstLoad,ICMPFlood vs benign,0.648066,0.647227,0.648066,-,345,51639,False,False
+DstRate,ICMPFlood vs benign,0.648066,0.647227,0.648066,-,345,51639,False,False
+SrcTCPBase,ICMPFlood vs benign,0.504735,0.536223,0.536223,-,345,51639,False,False
+SrcWin,ICMPFlood vs benign,0.523848,0.536087,0.536087,-,345,51639,False,False
+DstTCPBase,ICMPFlood vs benign,0.501588,0.524594,0.524594,+,345,51639,False,False
+DstWin,ICMPFlood vs benign,0.504057,0.524194,0.524194,+,345,51639,False,False
+TcpRtt,ICMPFlood vs benign,0.519559,0.519352,0.519559,-,345,51639,False,False
+SynAck,ICMPFlood vs benign,0.519559,0.519352,0.519559,-,345,51639,False,False
+AckDat,ICMPFlood vs benign,0.519559,0.519352,0.519559,-,345,51639,False,False
+Loss,ICMPFlood vs benign,0.511251,0.511103,0.511251,-,345,51639,False,False
+pLoss,ICMPFlood vs benign,0.511251,0.511103,0.511251,-,345,51639,False,False
+SrcLoss,ICMPFlood vs benign,0.510845,0.51067,0.510845,-,345,51639,False,False
+dTos,ICMPFlood vs benign,0.50945,0.509321,0.50945,-,345,51639,False,False
+sTos,ICMPFlood vs benign,0.509431,0.509328,0.509431,-,345,51639,False,False
+DstLoss,ICMPFlood vs benign,0.500436,0.500416,0.500436,-,345,51639,False,False
+SrcGap,ICMPFlood vs benign,0.50001,0.5,0.50001,-,345,51639,False,False
+SrcWin,SYNFlood vs benign,0.993254,0.999685,0.999685,-,3923,51639,False,True
+SrcBytes,SYNFlood vs benign,0.561673,0.9996,0.9996,-,3923,51639,False,True
+sMeanPktSz,SYNFlood vs benign,0.570673,0.9996,0.9996,+,3923,51639,False,True
+TotBytes,SYNFlood vs benign,0.600161,0.999278,0.999278,-,3923,51639,False,True
+SrcTCPBase,SYNFlood vs benign,0.950405,0.985632,0.985632,-,3923,51639,False,True
+TotPkts,SYNFlood vs benign,0.546516,0.981354,0.981354,-,3923,51639,False,True
+Load,SYNFlood vs benign,0.514273,0.966757,0.966757,-,3923,51639,False,True
+Dur,SYNFlood vs benign,0.951268,0.966169,0.966169,-,3923,51639,False,True
+SrcLoad,SYNFlood vs benign,0.502982,0.957272,0.957272,+,3923,51639,False,True
+Rate,SYNFlood vs benign,0.554932,0.929738,0.929738,+,3923,51639,False,False
+SrcRate,SYNFlood vs benign,0.560561,0.900601,0.900601,+,3923,51639,False,False
+dMeanPktSz,SYNFlood vs benign,0.507647,0.889742,0.889742,+,3923,51639,False,False
+DstBytes,SYNFlood vs benign,0.50776,0.889368,0.889368,+,3923,51639,False,False
+DstWin,SYNFlood vs benign,0.803916,0.83007,0.83007,-,3923,51639,False,False
+DstPkts,SYNFlood vs benign,0.535717,0.829279,0.829279,+,3923,51639,False,False
+TcpRtt,SYNFlood vs benign,0.791285,0.82751,0.82751,+,3923,51639,False,False
+SynAck,SYNFlood vs benign,0.80206,0.826335,0.826335,+,3923,51639,False,False
+DstTCPBase,SYNFlood vs benign,0.505444,0.799646,0.799646,+,3923,51639,False,False
+SrcPkts,SYNFlood vs benign,0.718928,0.71887,0.718928,-,3923,51639,False,False
+sHops,SYNFlood vs benign,0.698037,0.695271,0.698037,-,3923,51639,False,False
+sTtl,SYNFlood vs benign,0.548625,0.697133,0.697133,+,3923,51639,False,False
+dTtl,SYNFlood vs benign,0.630531,0.692215,0.692215,-,3923,51639,False,False
+dHops,SYNFlood vs benign,0.529503,0.692215,0.692215,+,3923,51639,False,False
+DstLoad,SYNFlood vs benign,0.64743,0.646537,0.64743,-,3923,51639,False,False
+DstRate,SYNFlood vs benign,0.647425,0.646953,0.647425,-,3923,51639,False,False
+AckDat,SYNFlood vs benign,0.519559,0.519342,0.519559,-,3923,51639,False,False
+pLoss,SYNFlood vs benign,0.503131,0.517565,0.517565,-,3923,51639,False,False
+dTos,SYNFlood vs benign,0.50945,0.509399,0.50945,-,3923,51639,False,False
+sTos,SYNFlood vs benign,0.509431,0.509386,0.509431,-,3923,51639,False,False
+Loss,SYNFlood vs benign,0.503081,0.509217,0.509217,-,3923,51639,False,False
+SrcLoss,SYNFlood vs benign,0.50355,0.508302,0.508302,-,3923,51639,False,False
+DstLoss,SYNFlood vs benign,0.500456,0.500383,0.500456,+,3923,51639,False,False
+SrcGap,SYNFlood vs benign,0.50001,0.499915,0.50001,-,3923,51639,False,False
+SrcBytes,SYNScan vs benign,0.985781,0.999962,0.999962,-,548,51639,False,True
+sMeanPktSz,SYNScan vs benign,0.568914,0.997216,0.997216,+,548,51639,False,True
+TotBytes,SYNScan vs benign,0.968874,0.992544,0.992544,-,548,51639,False,True
+Dur,SYNScan vs benign,0.992497,0.991178,0.992497,-,548,51639,False,True
+sTtl,SYNScan vs benign,0.990814,0.990887,0.990887,-,548,51639,False,True
+SrcWin,SYNScan vs benign,0.930426,0.988198,0.988198,-,548,51639,False,True
+Rate,SYNScan vs benign,0.94131,0.988194,0.988194,-,548,51639,False,True
+SrcTCPBase,SYNScan vs benign,0.96405,0.983704,0.983704,-,548,51639,False,True
+TotPkts,SYNScan vs benign,0.96996,0.979439,0.979439,-,548,51639,False,True
+sHops,SYNScan vs benign,0.961032,0.950115,0.961032,+,548,51639,False,True
+SrcRate,SYNScan vs benign,0.93532,0.94898,0.94898,-,548,51639,False,False
+Load,SYNScan vs benign,0.939552,0.947017,0.947017,-,548,51639,False,False
+SrcLoad,SYNScan vs benign,0.938611,0.946685,0.946685,-,548,51639,False,False
+SrcPkts,SYNScan vs benign,0.945206,0.944483,0.945206,-,548,51639,False,False
+DstBytes,SYNScan vs benign,0.67567,0.705972,0.705972,-,548,51639,False,False
+dMeanPktSz,SYNScan vs benign,0.675669,0.705954,0.705954,-,548,51639,False,False
+dTtl,SYNScan vs benign,0.630531,0.691894,0.691894,-,548,51639,False,False
+dHops,SYNScan vs benign,0.529503,0.691894,0.691894,+,548,51639,False,False
+DstPkts,SYNScan vs benign,0.67337,0.671306,0.67337,-,548,51639,False,False
+DstLoad,SYNScan vs benign,0.648066,0.646799,0.648066,-,548,51639,False,False
+DstRate,SYNScan vs benign,0.648066,0.646799,0.648066,-,548,51639,False,False
+DstWin,SYNScan vs benign,0.518469,0.533203,0.533203,-,548,51639,False,False
+SynAck,SYNScan vs benign,0.511395,0.524909,0.524909,-,548,51639,False,False
+AckDat,SYNScan vs benign,0.519559,0.518839,0.519559,-,548,51639,False,False
+TcpRtt,SYNScan vs benign,0.511668,0.518839,0.518839,-,548,51639,False,False
+Loss,SYNScan vs benign,0.511251,0.510637,0.511251,-,548,51639,False,False
+pLoss,SYNScan vs benign,0.511251,0.510637,0.511251,-,548,51639,False,False
+SrcLoss,SYNScan vs benign,0.510845,0.510236,0.510845,-,548,51639,False,False
+dTos,SYNScan vs benign,0.50945,0.508931,0.50945,-,548,51639,False,False
+sTos,SYNScan vs benign,0.509431,0.508892,0.509431,-,548,51639,False,False
+DstTCPBase,SYNScan vs benign,0.501048,0.50902,0.50902,-,548,51639,False,False
+DstLoss,SYNScan vs benign,0.500436,0.499809,0.500436,-,548,51639,False,False
+SrcGap,SYNScan vs benign,0.50001,0.499392,0.50001,-,548,51639,False,False
+SynAck,SlowrateDoS vs benign,0.97581,0.996979,0.996979,+,29443,51639,False,True
+TcpRtt,SlowrateDoS vs benign,0.966645,0.992962,0.992962,+,29443,51639,False,True
+AckDat,SlowrateDoS vs benign,0.969591,0.98967,0.98967,+,29443,51639,False,True
+Rate,SlowrateDoS vs benign,0.614637,0.981888,0.981888,+,29443,51639,False,True
+DstTCPBase,SlowrateDoS vs benign,0.506344,0.976641,0.976641,+,29443,51639,False,True
+sMeanPktSz,SlowrateDoS vs benign,0.580992,0.974355,0.974355,+,29443,51639,False,True
+Load,SlowrateDoS vs benign,0.645809,0.973604,0.973604,+,29443,51639,False,True
+SrcWin,SlowrateDoS vs benign,0.90691,0.968707,0.968707,+,29443,51639,False,True
+SrcLoad,SlowrateDoS vs benign,0.611715,0.968189,0.968189,+,29443,51639,False,True
+SrcTCPBase,SlowrateDoS vs benign,0.517662,0.967722,0.967722,+,29443,51639,False,True
+TotBytes,SlowrateDoS vs benign,0.689307,0.966981,0.966981,+,29443,51639,False,True
+SrcRate,SlowrateDoS vs benign,0.61732,0.961921,0.961921,+,29443,51639,False,True
+DstBytes,SlowrateDoS vs benign,0.747721,0.95878,0.95878,+,29443,51639,False,True
+dMeanPktSz,SlowrateDoS vs benign,0.677642,0.946908,0.946908,+,29443,51639,False,False
+SrcBytes,SlowrateDoS vs benign,0.620028,0.94633,0.94633,+,29443,51639,False,False
+TotPkts,SlowrateDoS vs benign,0.711652,0.942435,0.942435,+,29443,51639,False,False
+DstLoad,SlowrateDoS vs benign,0.690144,0.935085,0.935085,+,29443,51639,False,False
+DstPkts,SlowrateDoS vs benign,0.769613,0.933234,0.933234,+,29443,51639,False,False
+SrcPkts,SlowrateDoS vs benign,0.649544,0.927109,0.927109,+,29443,51639,False,False
+DstRate,SlowrateDoS vs benign,0.69823,0.91884,0.91884,+,29443,51639,False,False
+Dur,SlowrateDoS vs benign,0.615717,0.906482,0.906482,+,29443,51639,False,False
+DstWin,SlowrateDoS vs benign,0.800455,0.820476,0.820476,+,29443,51639,False,False
+sTtl,SlowrateDoS vs benign,0.652181,0.713427,0.713427,-,29443,51639,False,False
+sHops,SlowrateDoS vs benign,0.504231,0.70887,0.70887,+,29443,51639,False,False
+dTtl,SlowrateDoS vs benign,0.630531,0.692261,0.692261,-,29443,51639,False,False
+dHops,SlowrateDoS vs benign,0.529503,0.692261,0.692261,+,29443,51639,False,False
+pLoss,SlowrateDoS vs benign,0.509306,0.511927,0.511927,-,29443,51639,False,False
+SrcLoss,SlowrateDoS vs benign,0.510074,0.509912,0.510074,-,29443,51639,False,False
+dTos,SlowrateDoS vs benign,0.50945,0.509321,0.50945,-,29443,51639,False,False
+sTos,SlowrateDoS vs benign,0.509431,0.509339,0.509431,-,29443,51639,False,False
+Loss,SlowrateDoS vs benign,0.509284,0.509214,0.509284,-,29443,51639,False,False
+DstLoss,SlowrateDoS vs benign,0.50077,0.500672,0.50077,+,29443,51639,False,False
+SrcGap,SlowrateDoS vs benign,0.50001,0.499989,0.50001,-,29443,51639,False,False
+SrcBytes,TCPConnectScan vs benign,0.979319,0.994337,0.994337,-,8203,51639,False,True
+TotBytes,TCPConnectScan vs benign,0.987951,0.994325,0.994325,-,8203,51639,False,True
+Dur,TCPConnectScan vs benign,0.992871,0.993355,0.993355,-,8203,51639,False,True
+Rate,TCPConnectScan vs benign,0.985911,0.992595,0.992595,-,8203,51639,False,True
+TotPkts,TCPConnectScan vs benign,0.990005,0.991463,0.991463,-,8203,51639,False,True
+SrcWin,TCPConnectScan vs benign,0.863712,0.989384,0.989384,-,8203,51639,False,True
+sMeanPktSz,TCPConnectScan vs benign,0.60466,0.979093,0.979093,+,8203,51639,False,True
+SrcTCPBase,TCPConnectScan vs benign,0.515673,0.96593,0.96593,+,8203,51639,False,True
+Load,TCPConnectScan vs benign,0.946534,0.951538,0.951538,-,8203,51639,False,True
+SrcLoad,TCPConnectScan vs benign,0.94603,0.951538,0.951538,-,8203,51639,False,True
+SrcRate,TCPConnectScan vs benign,0.945537,0.950692,0.950692,-,8203,51639,False,True
+SrcPkts,TCPConnectScan vs benign,0.94795,0.949723,0.949723,-,8203,51639,False,False
+sTtl,TCPConnectScan vs benign,0.653018,0.712411,0.712411,-,8203,51639,False,False
+sHops,TCPConnectScan vs benign,0.505316,0.707724,0.707724,+,8203,51639,False,False
+dTtl,TCPConnectScan vs benign,0.630531,0.692243,0.692243,-,8203,51639,False,False
+dHops,TCPConnectScan vs benign,0.529503,0.692243,0.692243,+,8203,51639,False,False
+DstBytes,TCPConnectScan vs benign,0.690496,0.691801,0.691801,-,8203,51639,False,False
+dMeanPktSz,TCPConnectScan vs benign,0.690299,0.691608,0.691608,-,8203,51639,False,False
+DstPkts,TCPConnectScan vs benign,0.690314,0.689395,0.690314,-,8203,51639,False,False
+DstLoad,TCPConnectScan vs benign,0.648066,0.647199,0.648066,-,8203,51639,False,False
+DstRate,TCPConnectScan vs benign,0.648066,0.647199,0.648066,-,8203,51639,False,False
+DstWin,TCPConnectScan vs benign,0.504894,0.525065,0.525065,+,8203,51639,False,False
+DstTCPBase,TCPConnectScan vs benign,0.501232,0.522633,0.522633,+,8203,51639,False,False
+SynAck,TCPConnectScan vs benign,0.518104,0.520009,0.520009,-,8203,51639,False,False
+TcpRtt,TCPConnectScan vs benign,0.518132,0.517088,0.518132,-,8203,51639,False,False
+AckDat,TCPConnectScan vs benign,0.518124,0.517287,0.518124,-,8203,51639,False,False
+pLoss,TCPConnectScan vs benign,0.508025,0.513813,0.513813,-,8203,51639,False,False
+dTos,TCPConnectScan vs benign,0.50945,0.509321,0.50945,-,8203,51639,False,False
+sTos,TCPConnectScan vs benign,0.509431,0.509367,0.509431,-,8203,51639,False,False
+Loss,TCPConnectScan vs benign,0.508005,0.507656,0.508005,-,8203,51639,False,False
+SrcLoss,TCPConnectScan vs benign,0.507597,0.507222,0.507597,-,8203,51639,False,False
+DstLoss,TCPConnectScan vs benign,0.500436,0.500395,0.500436,-,8203,51639,False,False
+SrcGap,TCPConnectScan vs benign,0.50001,0.499959,0.50001,-,8203,51639,False,False
+Rate,UDPFlood vs benign,0.597973,0.999858,0.999858,-,31008,51639,False,True
+Dur,UDPFlood vs benign,0.650292,0.999356,0.999356,+,31008,51639,False,True
+SrcRate,UDPFlood vs benign,0.511724,0.983645,0.983645,-,31008,51639,False,True
+Load,UDPFlood vs benign,0.516178,0.983052,0.983052,-,31008,51639,False,True
+SrcLoad,UDPFlood vs benign,0.515423,0.982924,0.982924,-,31008,51639,False,True
+TotBytes,UDPFlood vs benign,0.612798,0.806119,0.806119,-,31008,51639,False,False
+SrcBytes,UDPFlood vs benign,0.577948,0.799857,0.799857,-,31008,51639,False,False
+TotPkts,UDPFlood vs benign,0.541736,0.760536,0.760536,-,31008,51639,False,False
+SrcPkts,UDPFlood vs benign,0.509125,0.743282,0.743282,+,31008,51639,False,False
+sMeanPktSz,UDPFlood vs benign,0.71446,0.714628,0.714628,-,31008,51639,False,False
+sTtl,UDPFlood vs benign,0.652181,0.713434,0.713434,-,31008,51639,False,False
+sHops,UDPFlood vs benign,0.504231,0.708876,0.708876,+,31008,51639,False,False
+dTtl,UDPFlood vs benign,0.630531,0.692267,0.692267,-,31008,51639,False,False
+dHops,UDPFlood vs benign,0.529503,0.692267,0.692267,+,31008,51639,False,False
+DstPkts,UDPFlood vs benign,0.691987,0.691432,0.691987,-,31008,51639,False,False
+DstBytes,UDPFlood vs benign,0.691987,0.691432,0.691987,-,31008,51639,False,False
+dMeanPktSz,UDPFlood vs benign,0.691987,0.691432,0.691987,-,31008,51639,False,False
+DstLoad,UDPFlood vs benign,0.648066,0.647227,0.648066,-,31008,51639,False,False
+DstRate,UDPFlood vs benign,0.648066,0.647227,0.648066,-,31008,51639,False,False
+SrcTCPBase,UDPFlood vs benign,0.504735,0.536223,0.536223,-,31008,51639,False,False
+SrcWin,UDPFlood vs benign,0.523848,0.536087,0.536087,-,31008,51639,False,False
+DstTCPBase,UDPFlood vs benign,0.501588,0.524594,0.524594,+,31008,51639,False,False
+DstWin,UDPFlood vs benign,0.504057,0.524194,0.524194,+,31008,51639,False,False
+TcpRtt,UDPFlood vs benign,0.519559,0.519352,0.519559,-,31008,51639,False,False
+SynAck,UDPFlood vs benign,0.519559,0.519352,0.519559,-,31008,51639,False,False
+AckDat,UDPFlood vs benign,0.519559,0.519352,0.519559,-,31008,51639,False,False
+Loss,UDPFlood vs benign,0.511251,0.511103,0.511251,-,31008,51639,False,False
+pLoss,UDPFlood vs benign,0.511251,0.511103,0.511251,-,31008,51639,False,False
+SrcLoss,UDPFlood vs benign,0.510845,0.51067,0.510845,-,31008,51639,False,False
+dTos,UDPFlood vs benign,0.50945,0.509321,0.50945,-,31008,51639,False,False
+sTos,UDPFlood vs benign,0.509431,0.509328,0.509431,-,31008,51639,False,False
+DstLoss,UDPFlood vs benign,0.500436,0.500416,0.500436,-,31008,51639,False,False
+SrcGap,UDPFlood vs benign,0.50001,0.5,0.50001,-,31008,51639,False,False
+sTtl,UDPScan vs benign,0.995902,0.996888,0.996888,-,164,51639,False,True
+Dur,UDPScan vs benign,0.990251,0.987346,0.990251,-,164,51639,False,True
+Rate,UDPScan vs benign,0.908318,0.981668,0.981668,-,164,51639,False,True
+sHops,UDPScan vs benign,0.965714,0.964955,0.965714,+,164,51639,False,True
+TotPkts,UDPScan vs benign,0.961591,0.95742,0.961591,-,164,51639,False,True
+SrcPkts,UDPScan vs benign,0.950134,0.948176,0.950134,-,164,51639,False,True
+Load,UDPScan vs benign,0.949055,0.948984,0.949055,-,164,51639,False,False
+SrcLoad,UDPScan vs benign,0.94872,0.948565,0.94872,-,164,51639,False,False
+SrcRate,UDPScan vs benign,0.948692,0.948526,0.948692,-,164,51639,False,False
+SrcBytes,UDPScan vs benign,0.797929,0.908976,0.908976,-,164,51639,False,False
+sMeanPktSz,UDPScan vs benign,0.564116,0.834994,0.834994,+,164,51639,False,False
+TotBytes,UDPScan vs benign,0.764989,0.785268,0.785268,-,164,51639,False,False
+DstBytes,UDPScan vs benign,0.663795,0.71538,0.71538,-,164,51639,False,False
+dMeanPktSz,UDPScan vs benign,0.663794,0.71536,0.71536,-,164,51639,False,False
+dTtl,UDPScan vs benign,0.630531,0.691019,0.691019,-,164,51639,False,False
+dHops,UDPScan vs benign,0.529503,0.691019,0.691019,+,164,51639,False,False
+DstPkts,UDPScan vs benign,0.65981,0.655218,0.65981,-,164,51639,False,False
+DstLoad,UDPScan vs benign,0.648066,0.645796,0.648066,-,164,51639,False,False
+DstRate,UDPScan vs benign,0.648066,0.645796,0.648066,-,164,51639,False,False
+SrcWin,UDPScan vs benign,0.569629,0.545793,0.569629,-,164,51639,False,False
+DstWin,UDPScan vs benign,0.532803,0.55261,0.55261,-,164,51639,False,False
+DstTCPBase,UDPScan vs benign,0.501588,0.522662,0.522662,+,164,51639,False,False
+SrcTCPBase,UDPScan vs benign,0.521084,0.500288,0.521084,-,164,51639,False,False
+TcpRtt,UDPScan vs benign,0.519559,0.51747,0.519559,-,164,51639,False,False
+SynAck,UDPScan vs benign,0.519559,0.51747,0.519559,-,164,51639,False,False
+AckDat,UDPScan vs benign,0.519559,0.51747,0.519559,-,164,51639,False,False
+Loss,UDPScan vs benign,0.511251,0.509245,0.511251,-,164,51639,False,False
+pLoss,UDPScan vs benign,0.511251,0.509245,0.511251,-,164,51639,False,False
+SrcLoss,UDPScan vs benign,0.510845,0.508843,0.510845,-,164,51639,False,False
+dTos,UDPScan vs benign,0.50945,0.507533,0.50945,-,164,51639,False,False
+sTos,UDPScan vs benign,0.509431,0.507495,0.509431,-,164,51639,False,False
+DstLoss,UDPScan vs benign,0.500436,0.498386,0.500436,-,164,51639,False,False
+SrcGap,UDPScan vs benign,0.50001,0.497967,0.50001,-,164,51639,False,False
+Rate,binary,0.613271,0.961492,0.961492,-,135679,51639,False,True
+SrcLoad,binary,0.588226,0.942096,0.942096,-,135679,51639,False,False
+Load,binary,0.576093,0.938283,0.938283,-,135679,51639,False,False
+SrcRate,binary,0.580762,0.935647,0.935647,-,135679,51639,False,False
+Dur,binary,0.583264,0.918115,0.918115,-,135679,51639,False,False
+SrcBytes,binary,0.606853,0.880951,0.880951,-,135679,51639,False,False
+TotBytes,binary,0.519871,0.851467,0.851467,-,135679,51639,False,False
+SrcTCPBase,binary,0.503834,0.85093,0.85093,-,135679,51639,False,False
+SynAck,binary,0.824458,0.845272,0.845272,+,135679,51639,False,False
+TcpRtt,binary,0.822453,0.833236,0.833236,+,135679,51639,False,False
+sMeanPktSz,binary,0.511138,0.832514,0.832514,-,135679,51639,False,False
+SrcWin,binary,0.529135,0.829151,0.829151,-,135679,51639,False,False
+DstTCPBase,binary,0.502199,0.823181,0.823181,+,135679,51639,False,False
+AckDat,binary,0.81851,0.821198,0.821198,+,135679,51639,False,False
+SrcPkts,binary,0.574882,0.815266,0.815266,-,135679,51639,False,False
+TotPkts,binary,0.528534,0.812468,0.812468,-,135679,51639,False,False
+dMeanPktSz,binary,0.578807,0.747859,0.747859,+,135679,51639,False,False
+DstPkts,binary,0.58681,0.724036,0.724036,+,135679,51639,False,False
+DstBytes,binary,0.587804,0.708351,0.708351,+,135679,51639,False,False
+sTtl,binary,0.648209,0.705811,0.705811,-,135679,51639,False,False
+sHops,binary,0.500851,0.702297,0.702297,+,135679,51639,False,False
+DstRate,binary,0.505509,0.701148,0.701148,+,135679,51639,False,False
+dTtl,binary,0.630531,0.692266,0.692266,-,135679,51639,False,False
+dHops,binary,0.529503,0.692266,0.692266,+,135679,51639,False,False
+DstWin,binary,0.520764,0.682578,0.682578,-,135679,51639,False,False
+DstLoad,binary,0.518768,0.627685,0.627685,+,135679,51639,False,False
+pLoss,binary,0.502692,0.523613,0.523613,+,135679,51639,False,False
+Loss,binary,0.50295,0.509713,0.509713,+,135679,51639,False,False
+dTos,binary,0.50945,0.509321,0.50945,-,135679,51639,False,False
+sTos,binary,0.509431,0.50933,0.509431,-,135679,51639,False,False
+DstLoss,binary,0.509372,0.509205,0.509372,+,135679,51639,False,False
+SrcLoss,binary,0.506395,0.507718,0.507718,-,135679,51639,False,False
+DstGap,binary,0.500088,0.500025,0.500088,+,135679,51639,False,False
+SrcGap,binary,0.50001,0.499998,0.50001,-,135679,51639,False,False

@@ -1,6 +1,6 @@
 # EDA summary: 5g_nidd
 
-- EDA version: `eda-v2`, seed 42
+- EDA version: `eda-v3`, seed 42
 - Family: cicflowmeter, label column `Class`, benign label `Benign`
 - Rows: 1,215,890 loaded, 1,215,890 with a valid label, 394,580 after cleaning
 - Duplicate rows (features + label): 821,310 (removed)
@@ -37,21 +37,23 @@
 
 Binary (clean): {'benign': 82234, 'attack': 312346, 'attack_pct': 79.1591}
 
-## Time split
+## Split
 
-| class | n | train | val | test | gap | method | ok |
-|---|---|---|---|---|---|---|---|
-| Benign | 82,234 | 57,563 | 12,335 | 11,514 | 822 | time_order | 1 |
-| HTTPFlood | 140,011 | 98,007 | 21,001 | 19,603 | 1,400 | time_order | 1 |
-| ICMPFlood | 619 | 433 | 92 | 88 | 6 | time_order | 1 |
-| SYNFlood | 9,721 | 6,804 | 1,458 | 1,363 | 96 | time_order | 1 |
-| SYNScan | 1,342 | 939 | 201 | 190 | 12 | time_order | 1 |
-| SlowrateDoS | 73,001 | 51,100 | 10,950 | 10,221 | 730 | time_order | 1 |
-| TCPConnectScan | 20,040 | 14,028 | 3,006 | 2,806 | 200 | time_order | 1 |
-| UDPFlood | 67,283 | 47,098 | 10,092 | 9,421 | 672 | time_order | 1 |
-| UDPScan | 329 | 224 | 45 | 42 | 18 | time_blocks | 0 |
+Split info: {'method': 'episode', 'episode_gap_min': 30, 'buffer_min': 5, 'test_benign_share_target': 0.15, 'single_episode_policy': 'within', 'episodes': 17, 'attack_segments': 8, 'segments': 18, 'test_segments': 2, 'degenerate': False, 'benign_test_share': 0.2292, 'heldout_rows': 165440, 'within_test_rows': 0, 'heldout_attack_rows': 146593, 'heldout_benign_rows': 18847}
 
-Time ranges: {'train': ['2000-01-01 00:00:00', '2000-01-05 07:06:43'], 'val': ['2000-01-01 03:48:39', '2000-01-05 10:18:27'], 'test': ['2000-01-01 03:42:04', '2000-01-05 13:36:19']}
+| class | n | train | val | test_heldout | test_within | gap | segments | major_segments | test_segments | method | ok | heldout_ok |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Benign | 82,234 | 51,639 | 10,834 | 18,847 | 0 | 914 | 18 | 18 | 2 | segments | 1 | 1 |
+| HTTPFlood | 140,011 | 62,045 | 13,376 | 64,211 | 0 | 379 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| ICMPFlood | 619 | 345 | 74 | 198 | 0 | 2 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| SYNFlood | 9,721 | 3,923 | 846 | 4,929 | 0 | 23 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| SYNScan | 1,342 | 548 | 118 | 673 | 0 | 3 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| SlowrateDoS | 73,001 | 29,443 | 6,347 | 37,032 | 0 | 179 | 3 | 3 | 1 | heldout_segments+within_val | 1 | 1 |
+| TCPConnectScan | 20,040 | 8,203 | 1,768 | 10,019 | 0 | 50 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| UDPFlood | 67,283 | 31,008 | 6,685 | 29,401 | 0 | 189 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| UDPScan | 329 | 164 | 35 | 130 | 0 | 0 | 2 | 2 | 1 | heldout_segments+within_val | 0 | 1 |
+
+Time ranges: {'train': ['2000-01-01 00:00:00', '2000-01-03 13:12:06'], 'val': ['2000-01-01 00:15:48', '2000-01-03 15:29:00'], 'test': ['2000-01-03 15:39:00', '2000-01-05 13:36:19']}
 
 **Classes with too few rows in a split:** UDPScan
 
@@ -66,21 +68,21 @@ Time ranges: {'train': ['2000-01-01 00:00:00', '2000-01-05 07:06:43'], 'val': ['
 
 | feature | score | auroc | auroc_tree | direction | is_port | suspicious |
 |---|---|---|---|---|---|---|
-| Rate | 0.9225 | 0.6233 | 0.9225 | - | 0 | 0 |
-| Load | 0.9008 | 0.5967 | 0.9008 | - | 0 | 0 |
-| SrcRate | 0.8963 | 0.5956 | 0.8963 | - | 0 | 0 |
-| Dur | 0.8714 | 0.5955 | 0.8714 | - | 0 | 0 |
-| SrcBytes | 0.8617 | 0.6277 | 0.8617 | - | 0 | 0 |
-| SynAck | 0.8515 | 0.8299 | 0.8515 | + | 0 | 0 |
-| SrcLoad | 0.8479 | 0.608 | 0.8479 | - | 0 | 0 |
-| SrcTCPBase | 0.8459 | 0.5031 | 0.8459 | - | 0 | 0 |
-| TcpRtt | 0.8402 | 0.8274 | 0.8402 | + | 0 | 0 |
-| sMeanPktSz | 0.8286 | 0.5489 | 0.8286 | - | 0 | 0 |
-| DstTCPBase | 0.8282 | 0.5021 | 0.8282 | + | 0 | 0 |
-| AckDat | 0.8242 | 0.8209 | 0.8242 | + | 0 | 0 |
-| SrcWin | 0.8031 | 0.5752 | 0.8031 | - | 0 | 0 |
-| TotBytes | 0.8028 | 0.5456 | 0.8028 | - | 0 | 0 |
-| SrcPkts | 0.797 | 0.5921 | 0.797 | - | 0 | 0 |
+| Rate | 0.9615 | 0.6133 | 0.9615 | - | 0 | 1 |
+| SrcLoad | 0.9421 | 0.5882 | 0.9421 | - | 0 | 0 |
+| Load | 0.9383 | 0.5761 | 0.9383 | - | 0 | 0 |
+| SrcRate | 0.9356 | 0.5808 | 0.9356 | - | 0 | 0 |
+| Dur | 0.9181 | 0.5833 | 0.9181 | - | 0 | 0 |
+| SrcBytes | 0.881 | 0.6069 | 0.881 | - | 0 | 0 |
+| TotBytes | 0.8515 | 0.5199 | 0.8515 | - | 0 | 0 |
+| SrcTCPBase | 0.8509 | 0.5038 | 0.8509 | - | 0 | 0 |
+| SynAck | 0.8453 | 0.8245 | 0.8453 | + | 0 | 0 |
+| TcpRtt | 0.8332 | 0.8225 | 0.8332 | + | 0 | 0 |
+| sMeanPktSz | 0.8325 | 0.5111 | 0.8325 | - | 0 | 0 |
+| SrcWin | 0.8292 | 0.5291 | 0.8292 | - | 0 | 0 |
+| DstTCPBase | 0.8232 | 0.5022 | 0.8232 | + | 0 | 0 |
+| AckDat | 0.8212 | 0.8185 | 0.8212 | + | 0 | 0 |
+| SrcPkts | 0.8153 | 0.5749 | 0.8153 | - | 0 | 0 |
 
 ## Correlated groups (train, Spearman)
 
@@ -94,10 +96,10 @@ Time ranges: {'train': ['2000-01-01 00:00:00', '2000-01-05 07:06:43'], 'val': ['
 
 ## Sampling
 
-- train cap per class: 200000, rows 276,196 -> 276,196
-- val cap per class: 50000, rows 59,180 -> 59,180
-- test: not sampled, 55,248 rows
+- train cap per class: 200000, rows 187,318 -> 187,318
+- val cap per class: 50000, rows 40,083 -> 40,083
+- test: not sampled, 165,440 rows
 
 ## Injected spurious feature
 
-- Agreement with the binary label per split: {'train': 0.9901, 'val': 0.99, 'test': 0.6727} (train/val should be about the strength, test label-independent)
+- Agreement with the binary label per split: {'train': 0.9899, 'val': 0.9899, 'test': 0.6729} (train/val should be about the strength, test label-independent)

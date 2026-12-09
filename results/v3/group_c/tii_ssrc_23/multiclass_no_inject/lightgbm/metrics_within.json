@@ -1,0 +1,23 @@
+{
+  "n": 240,
+  "classes_eval": [
+    "Benign"
+  ],
+  "n_classes_eval": 1,
+  "balanced_accuracy": 0.9708333333333333,
+  "precision_macro": 1.0,
+  "recall_macro": 0.9708333333333333,
+  "f1_macro": 0.985200845665962,
+  "mcc": 0.0,
+  "evaluable": false,
+  "n_benign": 240,
+  "n_attack": 0,
+  "fpr": 0.029166666666666667,
+  "detection_recall": null,
+  "recall_at_fpr_0.01": null,
+  "test_fpr_at_val_thr_0.01": 0.029166666666666667,
+  "thr_0.01": 0.5089030550390838,
+  "recall_at_fpr_0.001": null,
+  "test_fpr_at_val_thr_0.001": 0.016666666666666666,
+  "thr_0.001": 0.8300723479015892
+}

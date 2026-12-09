@@ -1,0 +1,6 @@
+class,precision,recall,f1,support
+Benign,1.0,0.9291666666666667,0.9632829373650108,240
+Bruteforce,0.0,0.0,0.0,0
+DoS,0.0,0.0,0.0,0
+Information Gathering,0.0,0.0,0.0,0
+Mirai,0.0,0.0,0.0,0

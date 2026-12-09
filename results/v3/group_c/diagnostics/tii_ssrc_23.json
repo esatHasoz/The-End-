@@ -1,0 +1,104 @@
+{
+  "dataset": "tii_ssrc_23",
+  "eda_version": "eda-v3",
+  "test_sizes": {
+    "heldout": {
+      "rows": 2465884,
+      "benign": 240,
+      "attack": 2465644
+    },
+    "within": {
+      "rows": 240,
+      "benign": 240,
+      "attack": 0
+    },
+    "all": {
+      "rows": 2465884,
+      "benign": 240,
+      "attack": 2465644
+    }
+  },
+  "label_shuffle_auc": {
+    "heldout": {
+      "mean": 0.3635,
+      "min": 0.1686,
+      "max": 0.6664
+    },
+    "within": null,
+    "all": {
+      "mean": 0.3635,
+      "min": 0.1686,
+      "max": 0.6664
+    }
+  },
+  "duplicate_rate": {
+    "heldout": 0.2829,
+    "within": null,
+    "all": 0.2829
+  },
+  "warnings": [
+    "Held-out saldırı satırlarının %28.3'inin train'de neredeyse aynısı var."
+  ],
+  "top_single_feature": [
+    {
+      "feature": "Fwd Packet Length Min",
+      "heldout_f1": 0.8507,
+      "within_f1": null,
+      "all_f1": 0.8507
+    },
+    {
+      "feature": "Bwd Bytes/Bulk Avg",
+      "heldout_f1": 0.6298,
+      "within_f1": null,
+      "all_f1": 0.6298
+    },
+    {
+      "feature": "Bwd Bulk Rate Avg",
+      "heldout_f1": 0.5423,
+      "within_f1": null,
+      "all_f1": 0.5423
+    },
+    {
+      "feature": "Bwd Packet/Bulk Avg",
+      "heldout_f1": 0.5327,
+      "within_f1": null,
+      "all_f1": 0.5327
+    },
+    {
+      "feature": "Packet Length Max",
+      "heldout_f1": 0.5223,
+      "within_f1": null,
+      "all_f1": 0.5223
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "heldout_f1": 0.5186,
+      "within_f1": null,
+      "all_f1": 0.5186
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "heldout_f1": 0.5126,
+      "within_f1": null,
+      "all_f1": 0.5126
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "heldout_f1": 0.5113,
+      "within_f1": null,
+      "all_f1": 0.5113
+    },
+    {
+      "feature": "Fwd Header Length",
+      "heldout_f1": 0.511,
+      "within_f1": null,
+      "all_f1": 0.511
+    },
+    {
+      "feature": "Bwd IAT Std",
+      "heldout_f1": 0.5106,
+      "within_f1": null,
+      "all_f1": 0.5106
+    }
+  ]
+}

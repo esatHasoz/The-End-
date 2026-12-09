@@ -2,17 +2,20 @@
   "threshold": 0.95,
   "groups": [
     [
+      "Average Packet Size",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Min",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Total Length of Fwd Packet"
+    ],
+    [
       "Flow Duration",
       "Flow IAT Max",
       "Flow IAT Mean",
       "Flow Packets/s",
       "Fwd Packets/s"
-    ],
-    [
-      "Fwd Packet Length Max",
-      "Fwd Packet Length Mean",
-      "Fwd Packet Length Min",
-      "Packet Length Max"
     ],
     [
       "Fwd IAT Max",
@@ -25,11 +28,6 @@
       "Bwd IAT Mean",
       "Bwd IAT Min",
       "Bwd IAT Total"
-    ],
-    [
-      "Average Packet Size",
-      "Packet Length Mean",
-      "Total Length of Fwd Packet"
     ],
     [
       "Bwd Packet Length Max",

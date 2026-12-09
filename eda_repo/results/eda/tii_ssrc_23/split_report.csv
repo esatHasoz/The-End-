@@ -1,6 +1,6 @@
-class,n,train,val,test,gap,method,ok
-Benign,1301,910,195,184,12,time_order,True
-Bruteforce,35172,24620,5275,4927,350,time_order,True
-DoS,7490852,5243596,1123627,1048721,74908,time_order,True
-Information Gathering,1038362,726853,155754,145373,10382,time_order,True
-Mirai,88311,61817,13246,12366,882,time_order,True
+class,n,train,val,test_heldout,test_within,gap,segments,major_segments,test_segments,method,ok,heldout_ok
+Benign,1301,832,184,240,0,45,8,8,1,segments,True,True
+Bruteforce,35172,27165,5856,1986,0,165,5,5,1,heldout_segments+within_val,True,True
+DoS,7490852,4479566,965770,2018153,0,27363,7,5,1,heldout_segments+within_val,True,True
+Information Gathering,1038362,544480,117387,373170,0,3325,2,2,1,heldout_segments+within_val,True,True
+Mirai,88311,13078,2819,72335,0,79,3,3,1,heldout_segments+within_val,True,True

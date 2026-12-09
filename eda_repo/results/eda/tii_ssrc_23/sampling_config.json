@@ -1,38 +1,38 @@
 {
   "train": {
     "cap_per_class": 200000,
-    "rows_before": 6057796,
-    "rows_after": 487347,
+    "rows_before": 5065121,
+    "rows_after": 441075,
     "per_class_after": {
       "DoS": 200000,
       "Information Gathering": 200000,
-      "Mirai": 61817,
-      "Bruteforce": 24620,
-      "Benign": 910
+      "Bruteforce": 27165,
+      "Mirai": 13078,
+      "Benign": 832
     }
   },
   "val": {
     "cap_per_class": 50000,
-    "rows_before": 1298097,
-    "rows_after": 118716,
+    "rows_before": 1092016,
+    "rows_after": 108859,
     "per_class_after": {
       "DoS": 50000,
       "Information Gathering": 50000,
-      "Mirai": 13246,
-      "Bruteforce": 5275,
-      "Benign": 195
+      "Bruteforce": 5856,
+      "Mirai": 2819,
+      "Benign": 184
     }
   },
   "test": {
     "cap_per_class": null,
-    "rows_before": 1211571,
-    "rows_after": 1211571,
+    "rows_before": 2465884,
+    "rows_after": 2465884,
     "per_class_after": {
-      "DoS": 1048721,
-      "Information Gathering": 145373,
-      "Mirai": 12366,
-      "Bruteforce": 4927,
-      "Benign": 184
+      "DoS": 2018153,
+      "Information Gathering": 373170,
+      "Mirai": 72335,
+      "Bruteforce": 1986,
+      "Benign": 240
     }
   },
   "note": "test is not sampled; report test metrics on its natural class ratio"

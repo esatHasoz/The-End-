@@ -1,0 +1,17 @@
+{
+  "method": "episode",
+  "episode_gap_min": 30,
+  "buffer_min": 5,
+  "test_benign_share_target": 0.15,
+  "single_episode_policy": "within",
+  "episodes": 19,
+  "attack_segments": 11,
+  "segments": 16,
+  "test_segments": 3,
+  "degenerate": false,
+  "benign_test_share": 0.1845,
+  "heldout_rows": 2465884,
+  "within_test_rows": 0,
+  "heldout_attack_rows": 2465644,
+  "heldout_benign_rows": 240
+}

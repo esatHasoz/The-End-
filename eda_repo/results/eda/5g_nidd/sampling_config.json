@@ -1,50 +1,50 @@
 {
   "train": {
     "cap_per_class": 200000,
-    "rows_before": 276196,
-    "rows_after": 276196,
+    "rows_before": 187318,
+    "rows_after": 187318,
     "per_class_after": {
-      "HTTPFlood": 98007,
-      "Benign": 57563,
-      "SlowrateDoS": 51100,
-      "UDPFlood": 47098,
-      "TCPConnectScan": 14028,
-      "SYNFlood": 6804,
-      "SYNScan": 939,
-      "ICMPFlood": 433,
-      "UDPScan": 224
+      "HTTPFlood": 62045,
+      "Benign": 51639,
+      "UDPFlood": 31008,
+      "SlowrateDoS": 29443,
+      "TCPConnectScan": 8203,
+      "SYNFlood": 3923,
+      "SYNScan": 548,
+      "ICMPFlood": 345,
+      "UDPScan": 164
     }
   },
   "val": {
     "cap_per_class": 50000,
-    "rows_before": 59180,
-    "rows_after": 59180,
+    "rows_before": 40083,
+    "rows_after": 40083,
     "per_class_after": {
-      "HTTPFlood": 21001,
-      "Benign": 12335,
-      "SlowrateDoS": 10950,
-      "UDPFlood": 10092,
-      "TCPConnectScan": 3006,
-      "SYNFlood": 1458,
-      "SYNScan": 201,
-      "ICMPFlood": 92,
-      "UDPScan": 45
+      "HTTPFlood": 13376,
+      "Benign": 10834,
+      "UDPFlood": 6685,
+      "SlowrateDoS": 6347,
+      "TCPConnectScan": 1768,
+      "SYNFlood": 846,
+      "SYNScan": 118,
+      "ICMPFlood": 74,
+      "UDPScan": 35
     }
   },
   "test": {
     "cap_per_class": null,
-    "rows_before": 55248,
-    "rows_after": 55248,
+    "rows_before": 165440,
+    "rows_after": 165440,
     "per_class_after": {
-      "HTTPFlood": 19603,
-      "Benign": 11514,
-      "SlowrateDoS": 10221,
-      "UDPFlood": 9421,
-      "TCPConnectScan": 2806,
-      "SYNFlood": 1363,
-      "SYNScan": 190,
-      "ICMPFlood": 88,
-      "UDPScan": 42
+      "HTTPFlood": 64211,
+      "SlowrateDoS": 37032,
+      "UDPFlood": 29401,
+      "Benign": 18847,
+      "TCPConnectScan": 10019,
+      "SYNFlood": 4929,
+      "SYNScan": 673,
+      "ICMPFlood": 198,
+      "UDPScan": 130
     }
   },
   "note": "test is not sampled; report test metrics on its natural class ratio"

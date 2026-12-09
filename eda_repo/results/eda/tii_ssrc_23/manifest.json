@@ -1,6 +1,6 @@
 {
-  "eda_version": "eda-v2",
-  "created_utc": "2026-11-11T19:34:52+00:00",
+  "eda_version": "eda-v3",
+  "created_utc": "2026-12-09T15:04:15+00:00",
   "args": {
     "dataset": "tii_ssrc_23",
     "name": "tii_ssrc_23",
@@ -25,6 +25,24 @@
     "group": "C",
     "owner": "Selim"
   },
+  "resplit_of": "eda-v2",
+  "split_info": {
+    "method": "episode",
+    "episode_gap_min": 30,
+    "buffer_min": 5,
+    "test_benign_share_target": 0.15,
+    "single_episode_policy": "within",
+    "episodes": 19,
+    "attack_segments": 11,
+    "segments": 16,
+    "test_segments": 3,
+    "degenerate": false,
+    "benign_test_share": 0.1845,
+    "heldout_rows": 2465884,
+    "within_test_rows": 0,
+    "heldout_attack_rows": 2465644,
+    "heldout_benign_rows": 240
+  },
   "params": {
     "AMPM_SHIFT_HOURS": [
       1,
@@ -33,12 +51,15 @@
     "ANALYSIS_CAP_PER_CLASS": 100000,
     "AUROC_MIN_ROWS": 20,
     "AUROC_THRESHOLD": 0.95,
+    "BENIGN_CHUNK_SHARE": 0.05,
+    "BUFFER_MIN": 5,
     "CAP_TRAIN": 200000,
     "CAP_VAL": 50000,
     "CORR_SAMPLE": 200000,
     "CORR_THRESHOLD": 0.95,
     "DROP_CONFLICTING": false,
     "DROP_EXACT_DUPLICATES": true,
+    "EPISODE_GAP_MIN": 30,
     "FALLBACK_BLOCKS": 20,
     "FLOAT32": true,
     "GAP_FRACTION": 0.005,
@@ -54,10 +75,13 @@
     ],
     "ROW_ORDER": "__row_order__",
     "SEED": 42,
+    "SINGLE_EPISODE": "within",
+    "SPLIT_METHOD": "episode",
+    "TEST_BENIGN_SHARE": 0.15,
     "TREE_DEPTH": 3,
     "TREE_MIN_LEAF": 20,
     "UQ_LICENSE": "Permitted Re-Use with Commercial Use Restriction (UQ RDM)",
-    "VERSION": "eda-v2"
+    "VERSION": "eda-v3"
   },
   "time_parsing": {
     "method": "text_inferred_format",
@@ -68,5 +92,5 @@
   "python": "3.13.17",
   "pandas": "3.1.0",
   "numpy": "2.5.4",
-  "runtime_sec": 231.9
+  "runtime_sec": 111.2
 }

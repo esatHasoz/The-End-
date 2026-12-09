@@ -1,0 +1,6 @@
+,Benign,Bruteforce,DoS,Information Gathering,Mirai
+Benign,231,1,2,6,0
+Bruteforce,1942,4,7,0,33
+DoS,7066,427,1956792,4,53864
+Information Gathering,1327,0,0,352018,19825
+Mirai,3293,396,5022,2965,60659

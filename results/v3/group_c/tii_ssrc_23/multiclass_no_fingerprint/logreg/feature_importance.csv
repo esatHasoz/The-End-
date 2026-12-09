@@ -1,0 +1,69 @@
+feature,importance,kind,share,rank
+Fwd Act Data Pkts,7.292472,mean_abs_coef_scaled,0.04487072,1
+Total Bwd packets,5.72527,mean_abs_coef_scaled,0.035227697,2
+Fwd Packets/s,5.6681037,mean_abs_coef_scaled,0.03487595,3
+Packet Length Min,5.663522,mean_abs_coef_scaled,0.03484776,4
+Bwd Header Length,5.415239,mean_abs_coef_scaled,0.03332007,5
+Total Fwd Packet,5.2117586,mean_abs_coef_scaled,0.03206805,6
+Flow Bytes/s,4.904823,mean_abs_coef_scaled,0.030179469,7
+Packet Length Mean,4.8693285,mean_abs_coef_scaled,0.029961072,8
+Flow IAT Max,4.6716084,mean_abs_coef_scaled,0.028744496,9
+Fwd IAT Min,4.3890724,mean_abs_coef_scaled,0.027006047,10
+Protocol,4.1210637,mean_abs_coef_scaled,0.025356986,11
+Flow Duration,3.797001,mean_abs_coef_scaled,0.02336302,12
+Fwd Packet Length Min,3.4253578,mean_abs_coef_scaled,0.021076294,13
+Flow Packets/s,3.3449225,mean_abs_coef_scaled,0.020581374,14
+Average Packet Size,3.3239448,mean_abs_coef_scaled,0.020452296,15
+Down/Up Ratio,3.2717087,mean_abs_coef_scaled,0.020130888,16
+Fwd Header Length,3.2565017,mean_abs_coef_scaled,0.020037318,17
+Fwd Packet Length Max,3.135052,mean_abs_coef_scaled,0.019290036,18
+Fwd Packet Length Mean,3.117639,mean_abs_coef_scaled,0.019182894,19
+Bwd IAT Total,2.8731503,mean_abs_coef_scaled,0.01767855,20
+Packet Length Max,2.783823,mean_abs_coef_scaled,0.017128916,21
+SYN Flag Count,2.7815933,mean_abs_coef_scaled,0.017115198,22
+Packet Length Variance,2.7405937,mean_abs_coef_scaled,0.016862925,23
+Packet Length Std,2.707095,mean_abs_coef_scaled,0.016656807,24
+Fwd IAT Total,2.6568253,mean_abs_coef_scaled,0.016347498,25
+Fwd Seg Size Min,2.443198,mean_abs_coef_scaled,0.015033045,26
+Flow IAT Mean,2.4039989,mean_abs_coef_scaled,0.014791852,27
+Bwd Packets/s,2.390072,mean_abs_coef_scaled,0.01470616,28
+Bwd IAT Mean,2.3820462,mean_abs_coef_scaled,0.014656777,29
+Bwd Packet Length Mean,2.1666205,mean_abs_coef_scaled,0.013331258,30
+Subflow Bwd Bytes,2.1313913,mean_abs_coef_scaled,0.0131144915,31
+Total Length of Fwd Packet,2.090246,mean_abs_coef_scaled,0.012861324,32
+ECE Flag Count,2.0791686,mean_abs_coef_scaled,0.012793165,33
+Fwd IAT Max,1.9800174,mean_abs_coef_scaled,0.012183086,34
+Subflow Fwd Packets,1.9745264,mean_abs_coef_scaled,0.0121492995,35
+ACK Flag Count,1.9268738,mean_abs_coef_scaled,0.011856092,36
+Subflow Bwd Packets,1.9084429,mean_abs_coef_scaled,0.011742686,37
+Flow IAT Std,1.8887991,mean_abs_coef_scaled,0.011621817,38
+Total Length of Bwd Packet,1.8212723,mean_abs_coef_scaled,0.011206323,39
+CWR Flag Count,1.7725226,mean_abs_coef_scaled,0.010906366,40
+Fwd URG Flags,1.721566,mean_abs_coef_scaled,0.0105928285,41
+Bwd IAT Max,1.711196,mean_abs_coef_scaled,0.010529022,42
+Subflow Fwd Bytes,1.6523243,mean_abs_coef_scaled,0.010166784,43
+Bwd Packet Length Max,1.6481575,mean_abs_coef_scaled,0.0101411445,44
+Idle Min,1.594631,mean_abs_coef_scaled,0.009811795,45
+PSH Flag Count,1.5279139,mean_abs_coef_scaled,0.009401284,46
+URG Flag Count,1.521813,mean_abs_coef_scaled,0.009363745,47
+Fwd IAT Mean,1.5094955,mean_abs_coef_scaled,0.009287955,48
+Fwd PSH Flags,1.4713644,mean_abs_coef_scaled,0.009053334,49
+RST Flag Count,1.3924121,mean_abs_coef_scaled,0.008567538,50
+Fwd IAT Std,1.3536489,mean_abs_coef_scaled,0.008329028,51
+Flow IAT Min,1.201185,mean_abs_coef_scaled,0.0073909145,52
+Idle Std,1.1412985,mean_abs_coef_scaled,0.007022432,53
+Bwd Packet Length Min,1.1320959,mean_abs_coef_scaled,0.006965808,54
+Idle Max,1.1179888,mean_abs_coef_scaled,0.006879007,55
+Bwd Bytes/Bulk Avg,1.0619533,mean_abs_coef_scaled,0.0065342193,56
+Bwd IAT Min,0.9861183,mean_abs_coef_scaled,0.006067605,57
+Fwd Packet Length Std,0.95513266,mean_abs_coef_scaled,0.00587695,58
+FIN Flag Count,0.8889739,mean_abs_coef_scaled,0.0054698735,59
+Bwd Packet Length Std,0.8372017,mean_abs_coef_scaled,0.0051513184,60
+Bwd Bulk Rate Avg,0.68874645,mean_abs_coef_scaled,0.00423787,61
+Bwd IAT Std,0.5346531,mean_abs_coef_scaled,0.003289731,62
+Bwd Packet/Bulk Avg,0.5327744,mean_abs_coef_scaled,0.0032781712,63
+Idle Mean,0.39738125,mean_abs_coef_scaled,0.0024450945,64
+Active Min,0.3860448,mean_abs_coef_scaled,0.002375341,65
+Active Std,0.36416158,mean_abs_coef_scaled,0.0022406932,66
+Active Max,0.362399,mean_abs_coef_scaled,0.0022298482,67
+Active Mean,0.32251728,mean_abs_coef_scaled,0.0019844552,68

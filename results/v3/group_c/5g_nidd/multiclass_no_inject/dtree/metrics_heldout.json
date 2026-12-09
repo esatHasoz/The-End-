@@ -1,0 +1,33 @@
+{
+  "n": 165440,
+  "classes_eval": [
+    "Benign",
+    "HTTPFlood",
+    "ICMPFlood",
+    "SYNFlood",
+    "SYNScan",
+    "SlowrateDoS",
+    "TCPConnectScan",
+    "UDPFlood",
+    "UDPScan"
+  ],
+  "n_classes_eval": 9,
+  "balanced_accuracy": 0.9371192660964722,
+  "precision_macro": 0.8592437111962993,
+  "recall_macro": 0.9371192660964722,
+  "f1_macro": 0.8747303866639506,
+  "mcc": 0.9741925671874024,
+  "evaluable": true,
+  "n_benign": 18847,
+  "n_attack": 146593,
+  "fpr": 0.05528731363081658,
+  "detection_recall": 0.9987175376723308,
+  "roc_auc_attack": 0.9855729132181258,
+  "pr_auc_attack": 0.9963305125432738,
+  "recall_at_fpr_0.01": 0.0,
+  "test_fpr_at_val_thr_0.01": 0.0,
+  "thr_0.01": 1.0,
+  "recall_at_fpr_0.001": 0.0,
+  "test_fpr_at_val_thr_0.001": 0.0,
+  "thr_0.001": 1.0
+}

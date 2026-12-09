@@ -1,0 +1,4 @@
+max_depth,min_samples_leaf,n_estimators,val_f1_macro,fit_seconds
+12.0,1,200,1.0,5.64
+24.0,1,200,0.9999683778227395,5.54
+,1,200,0.9999683778227395,7.0

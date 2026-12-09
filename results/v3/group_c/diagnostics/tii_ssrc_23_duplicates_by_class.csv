@@ -1,0 +1,12 @@
+view,class,rows,copy_rate
+heldout,Benign,240,0.0625
+heldout,Bruteforce,1986,0.0589
+heldout,DoS,2018153,0.3403
+heldout,Information Gathering,373170,0.0
+heldout,Mirai,72335,0.1468
+within,Benign,240,0.0625
+all,Benign,240,0.0625
+all,Bruteforce,1986,0.0589
+all,DoS,2018153,0.3403
+all,Information Gathering,373170,0.0
+all,Mirai,72335,0.1468

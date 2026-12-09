@@ -1,0 +1,3 @@
+class,precision,recall,f1,support
+benign,1.0,0.9859924656443997,0.9929468340903019,18847
+attack,0.0,0.0,0.0,0

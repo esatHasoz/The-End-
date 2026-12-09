@@ -1,0 +1,73 @@
+feature,importance,kind,share,rank
+Dst Port,0.4484737359807937,impurity,0.4484737359807937,1
+Src Port,0.18322503210075017,impurity,0.18322503210075017,2
+Total Length of Fwd Packet,0.13552768947008087,impurity,0.13552768947008087,3
+Flow IAT Min,0.09964879347105458,impurity,0.09964879347105458,4
+Fwd Packet Length Max,0.058884577920669444,impurity,0.058884577920669444,5
+FWD Init Win Bytes,0.034121865683110396,impurity,0.034121865683110396,6
+Bwd Packet Length Max,0.011770979353337995,impurity,0.011770979353337995,7
+Flow IAT Max,0.008790125007106771,impurity,0.008790125007106771,8
+Average Packet Size,0.006336057662727355,impurity,0.006336057662727355,9
+Bwd Packets/s,0.0029176905056589315,impurity,0.0029176905056589315,10
+Down/Up Ratio,0.0021987053949805413,impurity,0.0021987053949805413,11
+FIN Flag Count,0.0021070062352180146,impurity,0.0021070062352180146,12
+PSH Flag Count,0.0014456142008959037,impurity,0.0014456142008959037,13
+Bwd Init Win Bytes,0.0012553721303800213,impurity,0.0012553721303800213,14
+Fwd Packet Length Std,0.0006121412357196923,impurity,0.0006121412357196923,15
+ACK Flag Count,0.0005998581986875629,impurity,0.0005998581986875629,16
+Fwd IAT Min,0.0005925603229947066,impurity,0.0005925603229947066,17
+Packet Length Std,0.00039959033628608054,impurity,0.00039959033628608054,18
+Fwd Act Data Pkts,0.00026669908796104016,impurity,0.00026669908796104016,19
+Fwd Header Length,0.000136460513715943,impurity,0.000136460513715943,20
+Bwd Packet Length Min,0.00011466126790102716,impurity,0.00011466126790102716,21
+Fwd Seg Size Min,0.00010816987546285462,impurity,0.00010816987546285462,22
+Fwd PSH Flags,8.197735082440337e-05,impurity,8.197735082440337e-05,23
+Packet Length Max,7.64719980639515e-05,impurity,7.64719980639515e-05,24
+Fwd IAT Total,6.510774903756446e-05,impurity,6.510774903756446e-05,25
+Flow Packets/s,3.824972171996685e-05,impurity,3.824972171996685e-05,26
+SYN Flag Count,3.741093573523502e-05,impurity,3.741093573523502e-05,27
+RST Flag Count,3.6453101925613435e-05,impurity,3.6453101925613435e-05,28
+Total Fwd Packet,3.055101096400992e-05,impurity,3.055101096400992e-05,29
+Idle Max,2.5047421311861903e-05,impurity,2.5047421311861903e-05,30
+Packet Length Variance,2.4520682286282755e-05,impurity,2.4520682286282755e-05,31
+Packet Length Mean,1.8234597624594037e-05,impurity,1.8234597624594037e-05,32
+Fwd Packets/s,9.997464576760709e-06,impurity,9.997464576760709e-06,33
+Subflow Fwd Packets,7.448984032534821e-06,impurity,7.448984032534821e-06,34
+Subflow Bwd Bytes,5.058324556601004e-06,impurity,5.058324556601004e-06,35
+Fwd IAT Std,4.978046933972034e-06,impurity,4.978046933972034e-06,36
+Fwd Packet Length Mean,2.4909820117390193e-06,impurity,2.4909820117390193e-06,37
+Active Max,2.3091277502713742e-06,impurity,2.3091277502713742e-06,38
+Bwd IAT Min,2.9809441912074585e-07,impurity,2.9809441912074585e-07,39
+Flow Duration,8.450732036066067e-09,impurity,8.450732036066067e-09,40
+Flow IAT Mean,4.534230144944108e-18,impurity,4.534230144944108e-18,41
+Total Length of Bwd Packet,0.0,impurity,0.0,42
+Protocol,0.0,impurity,0.0,43
+Total Bwd packets,0.0,impurity,0.0,44
+Bwd IAT Total,0.0,impurity,0.0,45
+Bwd IAT Mean,0.0,impurity,0.0,46
+Fwd URG Flags,0.0,impurity,0.0,47
+Fwd IAT Max,0.0,impurity,0.0,48
+Bwd Packet Length Std,0.0,impurity,0.0,49
+Flow Bytes/s,0.0,impurity,0.0,50
+Fwd Packet Length Min,0.0,impurity,0.0,51
+Bwd Packet Length Mean,0.0,impurity,0.0,52
+Flow IAT Std,0.0,impurity,0.0,53
+Fwd IAT Mean,0.0,impurity,0.0,54
+Bwd IAT Std,0.0,impurity,0.0,55
+Bwd IAT Max,0.0,impurity,0.0,56
+Packet Length Min,0.0,impurity,0.0,57
+Bwd Header Length,0.0,impurity,0.0,58
+Bwd Bulk Rate Avg,0.0,impurity,0.0,59
+Bwd Packet/Bulk Avg,0.0,impurity,0.0,60
+URG Flag Count,0.0,impurity,0.0,61
+CWR Flag Count,0.0,impurity,0.0,62
+Bwd Bytes/Bulk Avg,0.0,impurity,0.0,63
+ECE Flag Count,0.0,impurity,0.0,64
+Subflow Fwd Bytes,0.0,impurity,0.0,65
+Subflow Bwd Packets,0.0,impurity,0.0,66
+Active Std,0.0,impurity,0.0,67
+Active Mean,0.0,impurity,0.0,68
+Active Min,0.0,impurity,0.0,69
+Idle Mean,0.0,impurity,0.0,70
+Idle Std,0.0,impurity,0.0,71
+Idle Min,0.0,impurity,0.0,72

@@ -1,0 +1,10 @@
+class,precision,recall,f1,support
+Benign,1.0,0.9675810473815462,0.9835234474017744,18847
+HTTPFlood,0.0,0.0,0.0,0
+ICMPFlood,0.0,0.0,0.0,0
+SYNFlood,0.0,0.0,0.0,0
+SYNScan,0.0,0.0,0.0,0
+SlowrateDoS,0.0,0.0,0.0,0
+TCPConnectScan,0.0,0.0,0.0,0
+UDPFlood,0.0,0.0,0.0,0
+UDPScan,0.0,0.0,0.0,0

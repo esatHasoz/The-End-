@@ -1,0 +1,26 @@
+{
+  "n": 165440,
+  "classes_eval": [
+    "benign",
+    "attack"
+  ],
+  "n_classes_eval": 2,
+  "balanced_accuracy": 0.9810686340025727,
+  "precision_macro": 0.9912107827264776,
+  "recall_macro": 0.9810686340025727,
+  "f1_macro": 0.9860689571060225,
+  "mcc": 0.9722265173375206,
+  "evaluable": true,
+  "n_benign": 18847,
+  "n_attack": 146593,
+  "fpr": 0.03623918926089033,
+  "detection_recall": 0.9983764572660359,
+  "roc_auc_attack": 0.9983219546186749,
+  "pr_auc_attack": 0.999678534025629,
+  "recall_at_fpr_0.01": 0.999181407024892,
+  "test_fpr_at_val_thr_0.01": 0.057197431952034805,
+  "thr_0.01": 0.33017686814953895,
+  "recall_at_fpr_0.001": 0.4359826185424952,
+  "test_fpr_at_val_thr_0.001": 0.0003714118957924338,
+  "thr_0.001": 0.999109754446425
+}

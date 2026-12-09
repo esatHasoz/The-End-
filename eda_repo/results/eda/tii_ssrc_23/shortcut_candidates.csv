@@ -1,353 +1,353 @@
 feature,scope,auroc,auroc_tree,score,direction,n_pos,n_neg,is_port,suspicious
-Dst Port,Bruteforce vs benign,0.842954,0.998736,0.998736,-,24620,910,True,True
-Fwd Packet Length Max,Bruteforce vs benign,0.627822,0.956165,0.956165,-,24620,910,False,True
-Total Length of Fwd Packet,Bruteforce vs benign,0.65404,0.955032,0.955032,-,24620,910,False,True
-Total Length of Bwd Packet,Bruteforce vs benign,0.626775,0.938575,0.938575,+,24620,910,False,False
-Bwd Packet Length Max,Bruteforce vs benign,0.647613,0.935051,0.935051,+,24620,910,False,False
-Packet Length Max,Bruteforce vs benign,0.63668,0.925252,0.925252,-,24620,910,False,False
-Bwd Packet Length Mean,Bruteforce vs benign,0.675874,0.919645,0.919645,+,24620,910,False,False
-Bwd Header Length,Bruteforce vs benign,0.547882,0.911982,0.911982,+,24620,910,False,False
-Packet Length Min,Bruteforce vs benign,0.59124,0.90832,0.90832,+,24620,910,False,False
-Fwd Packet Length Min,Bruteforce vs benign,0.573257,0.908196,0.908196,+,24620,910,False,False
-Fwd Header Length,Bruteforce vs benign,0.750395,0.907488,0.907488,-,24620,910,False,False
-Packet Length Mean,Bruteforce vs benign,0.599687,0.895302,0.895302,-,24620,910,False,False
-Fwd IAT Total,Bruteforce vs benign,0.868228,0.872611,0.872611,-,24620,910,False,False
-Bwd Packet Length Min,Bruteforce vs benign,0.848852,0.869589,0.869589,+,24620,910,False,False
-Flow Duration,Bruteforce vs benign,0.82923,0.861065,0.861065,-,24620,910,False,False
-Total Bwd packets,Bruteforce vs benign,0.613381,0.859945,0.859945,+,24620,910,False,False
-Fwd IAT Mean,Bruteforce vs benign,0.756108,0.859154,0.859154,-,24620,910,False,False
-Fwd Packet Length Mean,Bruteforce vs benign,0.531111,0.856202,0.856202,+,24620,910,False,False
-Total Fwd Packet,Bruteforce vs benign,0.850472,0.77548,0.850472,-,24620,910,False,False
-Flow Bytes/s,Bruteforce vs benign,0.62376,0.850319,0.850319,+,24620,910,False,False
-Bwd Packets/s,Bruteforce vs benign,0.811367,0.848741,0.848741,+,24620,910,False,False
-Fwd IAT Max,Bruteforce vs benign,0.760158,0.846748,0.846748,-,24620,910,False,False
-Flow IAT Min,Bruteforce vs benign,0.701901,0.837796,0.837796,+,24620,910,False,False
-Average Packet Size,Bruteforce vs benign,0.557862,0.836535,0.836535,-,24620,910,False,False
-Flow IAT Max,Bruteforce vs benign,0.722657,0.825331,0.825331,-,24620,910,False,False
-Fwd IAT Std,Bruteforce vs benign,0.756414,0.81489,0.81489,-,24620,910,False,False
-Flow IAT Std,Bruteforce vs benign,0.698028,0.812284,0.812284,-,24620,910,False,False
-Bwd Bytes/Bulk Avg,Bruteforce vs benign,0.677086,0.743399,0.743399,-,24620,910,False,False
-Down/Up Ratio,Bruteforce vs benign,0.717175,0.730466,0.730466,+,24620,910,False,False
-Packet Length Std,Bruteforce vs benign,0.575557,0.725023,0.725023,-,24620,910,False,False
-Packet Length Variance,Bruteforce vs benign,0.575557,0.725023,0.725023,-,24620,910,False,False
-Fwd IAT Min,Bruteforce vs benign,0.646642,0.719061,0.719061,-,24620,910,False,False
-Fwd Act Data Pkts,Bruteforce vs benign,0.705717,0.709949,0.709949,-,24620,910,False,False
-Protocol,Bruteforce vs benign,0.707325,0.691147,0.707325,+,24620,910,False,False
-Bwd Bulk Rate Avg,Bruteforce vs benign,0.652934,0.707217,0.707217,-,24620,910,False,False
-Subflow Fwd Packets,Bruteforce vs benign,0.639576,0.702697,0.702697,-,24620,910,False,False
-Flow Packets/s,Bruteforce vs benign,0.698473,0.701947,0.701947,+,24620,910,False,False
-Fwd Packets/s,Bruteforce vs benign,0.664949,0.701136,0.701136,+,24620,910,False,False
-Bwd IAT Total,Bruteforce vs benign,0.545267,0.698848,0.698848,-,24620,910,False,False
-Fwd Seg Size Min,Bruteforce vs benign,0.560426,0.697818,0.697818,-,24620,910,False,False
-Subflow Bwd Packets,Bruteforce vs benign,0.521833,0.690184,0.690184,-,24620,910,False,False
-Bwd IAT Min,Bruteforce vs benign,0.536134,0.687285,0.687285,+,24620,910,False,False
-Active Mean,Bruteforce vs benign,0.573378,0.685421,0.685421,-,24620,910,False,False
-Active Max,Bruteforce vs benign,0.573344,0.685211,0.685211,-,24620,910,False,False
-Subflow Bwd Bytes,Bruteforce vs benign,0.51623,0.684025,0.684025,-,24620,910,False,False
-Bwd Packet/Bulk Avg,Bruteforce vs benign,0.671189,0.680071,0.680071,-,24620,910,False,False
-Bwd Packet Length Std,Bruteforce vs benign,0.537336,0.676532,0.676532,-,24620,910,False,False
-Active Min,Bruteforce vs benign,0.569572,0.670774,0.670774,-,24620,910,False,False
-Idle Std,Bruteforce vs benign,0.670146,0.668459,0.670146,-,24620,910,False,False
-Bwd Init Win Bytes,Bruteforce vs benign,0.578313,0.667055,0.667055,-,24620,910,False,False
-Bwd IAT Mean,Bruteforce vs benign,0.523537,0.665639,0.665639,+,24620,910,False,False
-Flow IAT Mean,Bruteforce vs benign,0.647148,0.661689,0.661689,-,24620,910,False,False
-Fwd Packet Length Std,Bruteforce vs benign,0.536394,0.653663,0.653663,-,24620,910,False,False
-Subflow Fwd Bytes,Bruteforce vs benign,0.592269,0.651833,0.651833,-,24620,910,False,False
-Idle Min,Bruteforce vs benign,0.613551,0.64731,0.64731,-,24620,910,False,False
-Bwd IAT Std,Bruteforce vs benign,0.555233,0.646918,0.646918,-,24620,910,False,False
-Bwd IAT Max,Bruteforce vs benign,0.512558,0.636597,0.636597,+,24620,910,False,False
-Src Port,Bruteforce vs benign,0.506336,0.635861,0.635861,-,24620,910,True,False
-Idle Max,Bruteforce vs benign,0.62105,0.634162,0.634162,-,24620,910,False,False
-Idle Mean,Bruteforce vs benign,0.617311,0.633952,0.633952,-,24620,910,False,False
-PSH Flag Count,Bruteforce vs benign,0.577108,0.627435,0.627435,-,24620,910,False,False
-FWD Init Win Bytes,Bruteforce vs benign,0.592127,0.618136,0.618136,-,24620,910,False,False
-ACK Flag Count,Bruteforce vs benign,0.61271,0.608495,0.61271,-,24620,910,False,False
-RST Flag Count,Bruteforce vs benign,0.580446,0.570718,0.580446,-,24620,910,False,False
-Active Std,Bruteforce vs benign,0.567398,0.563738,0.567398,-,24620,910,False,False
-Fwd PSH Flags,Bruteforce vs benign,0.546105,0.541404,0.546105,-,24620,910,False,False
-SYN Flag Count,Bruteforce vs benign,0.542085,0.541991,0.542085,-,24620,910,False,False
-FIN Flag Count,Bruteforce vs benign,0.520767,0.511043,0.520767,+,24620,910,False,False
-FWD Init Win Bytes,DoS vs benign,0.62542,0.981535,0.981535,+,100000,910,False,True
-Fwd Packet Length Min,DoS vs benign,0.759716,0.944079,0.944079,+,100000,910,False,False
-Packet Length Max,DoS vs benign,0.504752,0.93621,0.93621,+,100000,910,False,False
-Dst Port,DoS vs benign,0.928981,0.926497,0.928981,-,100000,910,True,False
-Fwd Packet Length Mean,DoS vs benign,0.71353,0.916068,0.916068,+,100000,910,False,False
-Fwd Seg Size Min,DoS vs benign,0.570233,0.902295,0.902295,+,100000,910,False,False
-Fwd Packet Length Max,DoS vs benign,0.566251,0.901085,0.901085,+,100000,910,False,False
-Flow IAT Min,DoS vs benign,0.872265,0.900792,0.900792,+,100000,910,False,False
-Bwd Header Length,DoS vs benign,0.5523,0.872798,0.872798,-,100000,910,False,False
-Total Fwd Packet,DoS vs benign,0.870503,0.840853,0.870503,-,100000,910,False,False
-Total Length of Fwd Packet,DoS vs benign,0.518462,0.856211,0.856211,+,100000,910,False,False
-Average Packet Size,DoS vs benign,0.612582,0.854701,0.854701,+,100000,910,False,False
-Packet Length Mean,DoS vs benign,0.57086,0.846172,0.846172,+,100000,910,False,False
-Flow IAT Std,DoS vs benign,0.6506,0.844917,0.844917,-,100000,910,False,False
-ACK Flag Count,DoS vs benign,0.506061,0.839984,0.839984,-,100000,910,False,False
-Fwd IAT Std,DoS vs benign,0.74294,0.830942,0.830942,-,100000,910,False,False
-Src Port,DoS vs benign,0.680694,0.827345,0.827345,-,100000,910,True,False
-Packet Length Std,DoS vs benign,0.660469,0.825342,0.825342,+,100000,910,False,False
-Packet Length Variance,DoS vs benign,0.660469,0.825342,0.825342,+,100000,910,False,False
-Fwd Header Length,DoS vs benign,0.703923,0.817699,0.817699,-,100000,910,False,False
-RST Flag Count,DoS vs benign,0.806325,0.815009,0.815009,+,100000,910,False,False
-Total Bwd packets,DoS vs benign,0.522703,0.81095,0.81095,-,100000,910,False,False
-Fwd IAT Mean,DoS vs benign,0.519808,0.809341,0.809341,-,100000,910,False,False
-Fwd IAT Min,DoS vs benign,0.580461,0.798421,0.798421,+,100000,910,False,False
-Fwd IAT Total,DoS vs benign,0.785167,0.793981,0.793981,-,100000,910,False,False
-Fwd IAT Max,DoS vs benign,0.569505,0.767473,0.767473,-,100000,910,False,False
-Flow Bytes/s,DoS vs benign,0.565698,0.753513,0.753513,+,100000,910,False,False
-Flow Duration,DoS vs benign,0.743481,0.684107,0.743481,-,100000,910,False,False
-Fwd Act Data Pkts,DoS vs benign,0.661067,0.742155,0.742155,-,100000,910,False,False
-Bwd Bulk Rate Avg,DoS vs benign,0.732353,0.728024,0.732353,-,100000,910,False,False
-Bwd Bytes/Bulk Avg,DoS vs benign,0.732352,0.726718,0.732352,-,100000,910,False,False
-Bwd Packet/Bulk Avg,DoS vs benign,0.732348,0.72941,0.732348,-,100000,910,False,False
-Fwd Packet Length Std,DoS vs benign,0.61308,0.722552,0.722552,-,100000,910,False,False
-Subflow Fwd Bytes,DoS vs benign,0.599971,0.718104,0.718104,+,100000,910,False,False
-Protocol,DoS vs benign,0.590404,0.7156,0.7156,-,100000,910,False,False
-Flow IAT Mean,DoS vs benign,0.649602,0.711565,0.711565,+,100000,910,False,False
-Idle Max,DoS vs benign,0.519364,0.70503,0.70503,+,100000,910,False,False
-Packet Length Min,DoS vs benign,0.532128,0.704823,0.704823,-,100000,910,False,False
-Idle Min,DoS vs benign,0.523965,0.699589,0.699589,+,100000,910,False,False
-Bwd Init Win Bytes,DoS vs benign,0.693308,0.679075,0.693308,-,100000,910,False,False
-Idle Mean,DoS vs benign,0.522443,0.677598,0.677598,+,100000,910,False,False
-Total Length of Bwd Packet,DoS vs benign,0.676309,0.666257,0.676309,-,100000,910,False,False
-Bwd Packet Length Max,DoS vs benign,0.676303,0.666775,0.676303,-,100000,910,False,False
-Bwd Packet Length Mean,DoS vs benign,0.676291,0.666775,0.676291,-,100000,910,False,False
-Bwd IAT Total,DoS vs benign,0.672495,0.662231,0.672495,-,100000,910,False,False
-Bwd IAT Max,DoS vs benign,0.672477,0.663149,0.672477,-,100000,910,False,False
-Bwd IAT Mean,DoS vs benign,0.672474,0.663152,0.672474,-,100000,910,False,False
-Bwd IAT Std,DoS vs benign,0.671397,0.66298,0.671397,-,100000,910,False,False
-Bwd Packets/s,DoS vs benign,0.542973,0.670828,0.670828,+,100000,910,False,False
-PSH Flag Count,DoS vs benign,0.618413,0.662536,0.662536,-,100000,910,False,False
-Bwd Packet Length Std,DoS vs benign,0.65988,0.651097,0.65988,-,100000,910,False,False
-Subflow Bwd Bytes,DoS vs benign,0.645532,0.636003,0.645532,-,100000,910,False,False
-Active Mean,DoS vs benign,0.594422,0.642926,0.642926,-,100000,910,False,False
-Active Max,DoS vs benign,0.594378,0.637291,0.637291,-,100000,910,False,False
-Fwd Packets/s,DoS vs benign,0.602469,0.636697,0.636697,-,100000,910,False,False
-Bwd IAT Min,DoS vs benign,0.624127,0.61498,0.624127,-,100000,910,False,False
-Idle Std,DoS vs benign,0.605063,0.617651,0.617651,-,100000,910,False,False
-Active Min,DoS vs benign,0.590502,0.613444,0.613444,-,100000,910,False,False
-Subflow Bwd Packets,DoS vs benign,0.613374,0.599167,0.613374,-,100000,910,False,False
-Flow Packets/s,DoS vs benign,0.604333,0.607257,0.607257,-,100000,910,False,False
-Flow IAT Max,DoS vs benign,0.513874,0.602784,0.602784,-,100000,910,False,False
-SYN Flag Count,DoS vs benign,0.572064,0.587218,0.587218,-,100000,910,False,False
-Subflow Fwd Packets,DoS vs benign,0.574188,0.578601,0.578601,-,100000,910,False,False
-FIN Flag Count,DoS vs benign,0.557103,0.574411,0.574411,-,100000,910,False,False
-Active Std,DoS vs benign,0.562519,0.559901,0.562519,-,100000,910,False,False
-URG Flag Count,DoS vs benign,0.561725,0.561398,0.561725,+,100000,910,False,False
-Fwd URG Flags,DoS vs benign,0.561705,0.561378,0.561705,+,100000,910,False,False
-ECE Flag Count,DoS vs benign,0.55923,0.558467,0.55923,+,100000,910,False,False
-CWR Flag Count,DoS vs benign,0.553775,0.553008,0.553775,+,100000,910,False,False
-Down/Up Ratio,DoS vs benign,0.532787,0.541418,0.541418,+,100000,910,False,False
-Bwd Packet Length Min,DoS vs benign,0.536713,0.534894,0.536713,-,100000,910,False,False
-Fwd PSH Flags,DoS vs benign,0.510817,0.506688,0.510817,+,100000,910,False,False
-FWD Init Win Bytes,Information Gathering vs benign,0.663982,0.988853,0.988853,+,100000,910,False,True
-Src Port,Information Gathering vs benign,0.824996,0.967393,0.967393,-,100000,910,True,True
-Flow IAT Min,Information Gathering vs benign,0.85885,0.952132,0.952132,+,100000,910,False,True
-Fwd Seg Size Min,Information Gathering vs benign,0.577927,0.943271,0.943271,+,100000,910,False,False
-Dst Port,Information Gathering vs benign,0.694393,0.9138,0.9138,+,100000,910,True,False
-Total Fwd Packet,Information Gathering vs benign,0.904145,0.894153,0.904145,-,100000,910,False,False
-Flow IAT Std,Information Gathering vs benign,0.814607,0.886027,0.886027,-,100000,910,False,False
-Fwd IAT Total,Information Gathering vs benign,0.860331,0.879978,0.879978,-,100000,910,False,False
-Fwd Header Length,Information Gathering vs benign,0.74876,0.874442,0.874442,-,100000,910,False,False
-Fwd IAT Std,Information Gathering vs benign,0.865288,0.870742,0.870742,-,100000,910,False,False
-Bwd Header Length,Information Gathering vs benign,0.559838,0.864761,0.864761,-,100000,910,False,False
-Flow Duration,Information Gathering vs benign,0.812955,0.863737,0.863737,-,100000,910,False,False
-Fwd IAT Mean,Information Gathering vs benign,0.648533,0.863717,0.863717,-,100000,910,False,False
-RST Flag Count,Information Gathering vs benign,0.855201,0.842293,0.855201,+,100000,910,False,False
-ACK Flag Count,Information Gathering vs benign,0.516454,0.844176,0.844176,-,100000,910,False,False
-Packet Length Max,Information Gathering vs benign,0.843249,0.838747,0.843249,-,100000,910,False,False
-Packet Length Mean,Information Gathering vs benign,0.843246,0.838765,0.843246,-,100000,910,False,False
-Average Packet Size,Information Gathering vs benign,0.843245,0.838768,0.843245,-,100000,910,False,False
-Flow Bytes/s,Information Gathering vs benign,0.842132,0.837214,0.842132,-,100000,910,False,False
-Total Length of Fwd Packet,Information Gathering vs benign,0.837741,0.831836,0.837741,-,100000,910,False,False
-Fwd Packet Length Max,Information Gathering vs benign,0.837735,0.832911,0.837735,-,100000,910,False,False
-Fwd Packet Length Mean,Information Gathering vs benign,0.837392,0.831353,0.837392,-,100000,910,False,False
-Fwd Act Data Pkts,Information Gathering vs benign,0.826899,0.820674,0.826899,-,100000,910,False,False
-Fwd IAT Min,Information Gathering vs benign,0.511134,0.815968,0.815968,-,100000,910,False,False
-Total Bwd packets,Information Gathering vs benign,0.531371,0.801811,0.801811,-,100000,910,False,False
-Fwd IAT Max,Information Gathering vs benign,0.703876,0.800804,0.800804,-,100000,910,False,False
-Bwd Bytes/Bulk Avg,Information Gathering vs benign,0.732418,0.729489,0.732418,-,100000,910,False,False
-Bwd Packet/Bulk Avg,Information Gathering vs benign,0.732418,0.729489,0.732418,-,100000,910,False,False
-Bwd Bulk Rate Avg,Information Gathering vs benign,0.732418,0.729489,0.732418,-,100000,910,False,False
-Protocol,Information Gathering vs benign,0.607143,0.732383,0.732383,-,100000,910,False,False
-Flow IAT Mean,Information Gathering vs benign,0.574581,0.721607,0.721607,+,100000,910,False,False
-Subflow Fwd Bytes,Information Gathering vs benign,0.720258,0.714075,0.720258,-,100000,910,False,False
-Packet Length Std,Information Gathering vs benign,0.713571,0.708034,0.713571,-,100000,910,False,False
-Packet Length Variance,Information Gathering vs benign,0.713571,0.708034,0.713571,-,100000,910,False,False
-Fwd Packet Length Min,Information Gathering vs benign,0.706989,0.694816,0.706989,-,100000,910,False,False
-Flow IAT Max,Information Gathering vs benign,0.643345,0.701592,0.701592,-,100000,910,False,False
-Fwd Packet Length Std,Information Gathering vs benign,0.697197,0.691326,0.697197,-,100000,910,False,False
-PSH Flag Count,Information Gathering vs benign,0.59353,0.694424,0.694424,-,100000,910,False,False
-Bwd Init Win Bytes,Information Gathering vs benign,0.693185,0.679016,0.693185,-,100000,910,False,False
-Bwd Packets/s,Information Gathering vs benign,0.573218,0.689243,0.689243,+,100000,910,False,False
-Fwd Packets/s,Information Gathering vs benign,0.510773,0.68823,0.68823,-,100000,910,False,False
-Packet Length Min,Information Gathering vs benign,0.678007,0.662263,0.678007,-,100000,910,False,False
-Total Length of Bwd Packet,Information Gathering vs benign,0.676353,0.666835,0.676353,-,100000,910,False,False
-Bwd Packet Length Max,Information Gathering vs benign,0.676351,0.666826,0.676351,-,100000,910,False,False
-Bwd Packet Length Mean,Information Gathering vs benign,0.676349,0.666833,0.676349,-,100000,910,False,False
-Idle Std,Information Gathering vs benign,0.674176,0.671431,0.674176,-,100000,910,False,False
-Bwd IAT Total,Information Gathering vs benign,0.672468,0.662226,0.672468,-,100000,910,False,False
-Bwd IAT Max,Information Gathering vs benign,0.672455,0.662211,0.672455,-,100000,910,False,False
-Bwd IAT Mean,Information Gathering vs benign,0.672439,0.663116,0.672439,-,100000,910,False,False
-Bwd IAT Std,Information Gathering vs benign,0.671364,0.662951,0.671364,-,100000,910,False,False
-Bwd Packet Length Std,Information Gathering vs benign,0.659864,0.651082,0.659864,-,100000,910,False,False
-Flow Packets/s,Information Gathering vs benign,0.527048,0.651505,0.651505,-,100000,910,False,False
-Subflow Bwd Bytes,Information Gathering vs benign,0.645587,0.63606,0.645587,-,100000,910,False,False
-Idle Min,Information Gathering vs benign,0.610508,0.642072,0.642072,-,100000,910,False,False
-Active Max,Information Gathering vs benign,0.637996,0.628053,0.637996,-,100000,910,False,False
-Active Mean,Information Gathering vs benign,0.637995,0.63035,0.637995,-,100000,910,False,False
-Active Min,Information Gathering vs benign,0.63789,0.632124,0.63789,-,100000,910,False,False
-Idle Max,Information Gathering vs benign,0.618747,0.635671,0.635671,-,100000,910,False,False
-Idle Mean,Information Gathering vs benign,0.616589,0.635064,0.635064,-,100000,910,False,False
-SYN Flag Count,Information Gathering vs benign,0.544414,0.625537,0.625537,-,100000,910,False,False
-Subflow Bwd Packets,Information Gathering vs benign,0.624727,0.615109,0.624727,-,100000,910,False,False
-Bwd IAT Min,Information Gathering vs benign,0.624091,0.613301,0.624091,-,100000,910,False,False
-Subflow Fwd Packets,Information Gathering vs benign,0.58528,0.596691,0.596691,-,100000,910,False,False
-Down/Up Ratio,Information Gathering vs benign,0.581803,0.580366,0.581803,+,100000,910,False,False
-Active Std,Information Gathering vs benign,0.570879,0.567763,0.570879,-,100000,910,False,False
-FIN Flag Count,Information Gathering vs benign,0.546857,0.569175,0.569175,-,100000,910,False,False
-URG Flag Count,Information Gathering vs benign,0.55133,0.550472,0.55133,+,100000,910,False,False
-Fwd URG Flags,Information Gathering vs benign,0.55129,0.550435,0.55129,+,100000,910,False,False
-Fwd PSH Flags,Information Gathering vs benign,0.547162,0.54252,0.547162,+,100000,910,False,False
-Bwd Packet Length Min,Information Gathering vs benign,0.536813,0.534979,0.536813,-,100000,910,False,False
-Fwd Packet Length Max,Mirai vs benign,0.707627,0.924607,0.924607,-,61817,910,False,False
-Packet Length Max,Mirai vs benign,0.708569,0.922037,0.922037,-,61817,910,False,False
-Flow IAT Min,Mirai vs benign,0.855101,0.914348,0.914348,+,61817,910,False,False
-Average Packet Size,Mirai vs benign,0.662204,0.895952,0.895952,-,61817,910,False,False
-Packet Length Mean,Mirai vs benign,0.683923,0.893318,0.893318,-,61817,910,False,False
-Fwd Packet Length Mean,Mirai vs benign,0.592323,0.892161,0.892161,-,61817,910,False,False
-Dst Port,Mirai vs benign,0.662044,0.886399,0.886399,-,61817,910,True,False
-Fwd Packet Length Min,Mirai vs benign,0.521827,0.875927,0.875927,+,61817,910,False,False
-Flow IAT Mean,Mirai vs benign,0.698344,0.862631,0.862631,+,61817,910,False,False
-Packet Length Min,Mirai vs benign,0.526417,0.849317,0.849317,+,61817,910,False,False
-Total Fwd Packet,Mirai vs benign,0.83899,0.847118,0.847118,-,61817,910,False,False
-Fwd IAT Mean,Mirai vs benign,0.542982,0.832149,0.832149,+,61817,910,False,False
-Flow IAT Std,Mirai vs benign,0.657791,0.822405,0.822405,-,61817,910,False,False
-Flow Duration,Mirai vs benign,0.741237,0.819684,0.819684,-,61817,910,False,False
-Fwd Header Length,Mirai vs benign,0.747487,0.816064,0.816064,-,61817,910,False,False
-Flow Packets/s,Mirai vs benign,0.65679,0.813449,0.813449,-,61817,910,False,False
-Fwd IAT Min,Mirai vs benign,0.672226,0.813433,0.813433,+,61817,910,False,False
-Fwd IAT Std,Mirai vs benign,0.683685,0.801595,0.801595,-,61817,910,False,False
-Fwd IAT Total,Mirai vs benign,0.779418,0.80038,0.80038,-,61817,910,False,False
-Fwd Packets/s,Mirai vs benign,0.630062,0.792891,0.792891,-,61817,910,False,False
-Total Length of Fwd Packet,Mirai vs benign,0.702573,0.78882,0.78882,-,61817,910,False,False
-Subflow Fwd Bytes,Mirai vs benign,0.501045,0.782004,0.782004,+,61817,910,False,False
-Src Port,Mirai vs benign,0.631236,0.770324,0.770324,-,61817,910,True,False
-Flow Bytes/s,Mirai vs benign,0.651949,0.754574,0.754574,-,61817,910,False,False
-FWD Init Win Bytes,Mirai vs benign,0.648933,0.735692,0.735692,-,61817,910,False,False
-ACK Flag Count,Mirai vs benign,0.606661,0.731038,0.731038,-,61817,910,False,False
-Flow IAT Max,Mirai vs benign,0.571347,0.730093,0.730093,+,61817,910,False,False
-Bwd Packet/Bulk Avg,Mirai vs benign,0.729723,0.726932,0.729723,-,61817,910,False,False
-Bwd Bytes/Bulk Avg,Mirai vs benign,0.729711,0.728739,0.729711,-,61817,910,False,False
-Bwd Bulk Rate Avg,Mirai vs benign,0.728984,0.72579,0.728984,-,61817,910,False,False
-Idle Min,Mirai vs benign,0.549046,0.71498,0.71498,+,61817,910,False,False
-Fwd Act Data Pkts,Mirai vs benign,0.656681,0.713172,0.713172,-,61817,910,False,False
-Idle Max,Mirai vs benign,0.536479,0.710315,0.710315,+,61817,910,False,False
-Fwd IAT Max,Mirai vs benign,0.515483,0.705118,0.705118,-,61817,910,False,False
-Total Bwd packets,Mirai vs benign,0.627672,0.696672,0.696672,-,61817,910,False,False
-Fwd Packet Length Std,Mirai vs benign,0.680619,0.685691,0.685691,-,61817,910,False,False
-Bwd Header Length,Mirai vs benign,0.634196,0.685117,0.685117,-,61817,910,False,False
-Idle Mean,Mirai vs benign,0.541159,0.678458,0.678458,+,61817,910,False,False
-Bwd Init Win Bytes,Mirai vs benign,0.650811,0.677277,0.677277,-,61817,910,False,False
-Packet Length Std,Mirai vs benign,0.664862,0.676802,0.676802,-,61817,910,False,False
-Packet Length Variance,Mirai vs benign,0.664862,0.676802,0.676802,-,61817,910,False,False
-Fwd Seg Size Min,Mirai vs benign,0.518546,0.667459,0.667459,+,61817,910,False,False
-Total Length of Bwd Packet,Mirai vs benign,0.664663,0.658095,0.664663,-,61817,910,False,False
-Bwd Packet Length Mean,Mirai vs benign,0.659891,0.663055,0.663055,-,61817,910,False,False
-Subflow Fwd Packets,Mirai vs benign,0.524214,0.662925,0.662925,+,61817,910,False,False
-Bwd Packet Length Max,Mirai vs benign,0.66111,0.657833,0.66111,-,61817,910,False,False
-Bwd IAT Std,Mirai vs benign,0.657934,0.652435,0.657934,-,61817,910,False,False
-Bwd IAT Max,Mirai vs benign,0.650556,0.654888,0.654888,-,61817,910,False,False
-Bwd IAT Total,Mirai vs benign,0.654087,0.644528,0.654087,-,61817,910,False,False
-Bwd Packet Length Std,Mirai vs benign,0.647676,0.652939,0.652939,-,61817,910,False,False
-Bwd IAT Mean,Mirai vs benign,0.645476,0.652748,0.652748,-,61817,910,False,False
-Idle Std,Mirai vs benign,0.644762,0.649957,0.649957,-,61817,910,False,False
-PSH Flag Count,Mirai vs benign,0.635913,0.649557,0.649557,-,61817,910,False,False
-Subflow Bwd Bytes,Mirai vs benign,0.637446,0.629326,0.637446,-,61817,910,False,False
-Bwd Packets/s,Mirai vs benign,0.614531,0.637235,0.637235,-,61817,910,False,False
-Active Mean,Mirai vs benign,0.592301,0.632839,0.632839,-,61817,910,False,False
-Protocol,Mirai vs benign,0.631532,0.615753,0.631532,+,61817,910,False,False
-Active Max,Mirai vs benign,0.592427,0.62953,0.62953,-,61817,910,False,False
-Subflow Bwd Packets,Mirai vs benign,0.585292,0.611395,0.611395,-,61817,910,False,False
-SYN Flag Count,Mirai vs benign,0.515534,0.605794,0.605794,+,61817,910,False,False
-RST Flag Count,Mirai vs benign,0.604999,0.597276,0.604999,+,61817,910,False,False
-Bwd IAT Min,Mirai vs benign,0.596875,0.601711,0.601711,-,61817,910,False,False
-Active Min,Mirai vs benign,0.588148,0.592438,0.592438,-,61817,910,False,False
-Active Std,Mirai vs benign,0.569985,0.566913,0.569985,-,61817,910,False,False
-FIN Flag Count,Mirai vs benign,0.56047,0.555029,0.56047,-,61817,910,False,False
-Down/Up Ratio,Mirai vs benign,0.546031,0.546445,0.546445,-,61817,910,False,False
-Bwd Packet Length Min,Mirai vs benign,0.532302,0.538649,0.538649,-,61817,910,False,False
-Fwd PSH Flags,Mirai vs benign,0.538132,0.533893,0.538132,-,61817,910,False,False
-URG Flag Count,Mirai vs benign,0.518385,0.517967,0.518385,+,61817,910,False,False
-Fwd URG Flags,Mirai vs benign,0.516314,0.515874,0.516314,+,61817,910,False,False
-Packet Length Max,binary,0.674935,0.9015,0.9015,-,286437,910,False,False
-Fwd Packet Length Max,binary,0.650575,0.884713,0.884713,-,286437,910,False,False
-Flow IAT Min,binary,0.849234,0.88047,0.88047,+,286437,910,False,False
-Total Fwd Packet,binary,0.873725,0.841169,0.873725,-,286437,910,False,False
-FWD Init Win Bytes,binary,0.560975,0.855361,0.855361,+,286437,910,False,False
-Flow IAT Std,binary,0.713486,0.842729,0.842729,-,286437,910,False,False
-Src Port,binary,0.705412,0.835407,0.835407,-,286437,910,True,False
-Fwd IAT Std,binary,0.774024,0.834234,0.834234,-,286437,910,False,False
-Fwd IAT Total,binary,0.817306,0.816318,0.817306,-,286437,910,False,False
-Fwd Header Length,binary,0.732973,0.804858,0.804858,-,286437,910,False,False
-Flow Duration,binary,0.774622,0.801065,0.801065,-,286437,910,False,False
-Total Length of Fwd Packet,binary,0.668424,0.80067,0.80067,-,286437,910,False,False
-Fwd IAT Mean,binary,0.571508,0.797861,0.797861,-,286437,910,False,False
-Dst Port,binary,0.646348,0.796463,0.796463,-,286437,910,True,False
-Average Packet Size,binary,0.620507,0.781238,0.781238,-,286437,910,False,False
-Packet Length Mean,binary,0.643356,0.774259,0.774259,-,286437,910,False,False
-Fwd IAT Max,binary,0.621145,0.765928,0.765928,-,286437,910,False,False
-Fwd IAT Min,binary,0.548767,0.763868,0.763868,+,286437,910,False,False
-RST Flag Count,binary,0.746696,0.737565,0.746696,+,286437,910,False,False
-Packet Length Min,binary,0.559818,0.744868,0.744868,-,286437,910,False,False
-Fwd Packet Length Mean,binary,0.560493,0.735622,0.735622,-,286437,910,False,False
-Fwd Packet Length Min,binary,0.529415,0.73535,0.73535,+,286437,910,False,False
-Flow Packets/s,binary,0.562645,0.733501,0.733501,-,286437,910,False,False
-Flow IAT Mean,binary,0.608424,0.730204,0.730204,+,286437,910,False,False
-Bwd Bytes/Bulk Avg,binary,0.727055,0.724291,0.727055,-,286437,910,False,False
-Bwd Packet/Bulk Avg,binary,0.726549,0.694215,0.726549,-,286437,910,False,False
-Bwd Bulk Rate Avg,binary,0.724822,0.721752,0.724822,-,286437,910,False,False
-Fwd Act Data Pkts,binary,0.721853,0.71203,0.721853,-,286437,910,False,False
-Fwd Seg Size Min,binary,0.550534,0.708365,0.708365,+,286437,910,False,False
-Packet Length Std,binary,0.560613,0.697123,0.697123,-,286437,910,False,False
-Packet Length Variance,binary,0.560613,0.697123,0.697123,-,286437,910,False,False
-Bwd Header Length,binary,0.563995,0.686313,0.686313,-,286437,910,False,False
-Fwd Packets/s,binary,0.553426,0.684935,0.684935,-,286437,910,False,False
-Flow IAT Max,binary,0.558628,0.678293,0.678293,-,286437,910,False,False
-Bwd Init Win Bytes,binary,0.674209,0.672317,0.674209,-,286437,910,False,False
-Idle Max,binary,0.537228,0.663121,0.663121,-,286437,910,False,False
-Total Length of Bwd Packet,binary,0.64776,0.662326,0.662326,-,286437,910,False,False
-Bwd Packet Length Max,binary,0.645199,0.662188,0.662188,-,286437,910,False,False
-Bwd IAT Std,binary,0.658495,0.655964,0.658495,-,286437,910,False,False
-Bwd IAT Total,binary,0.657577,0.652817,0.657577,-,286437,910,False,False
-Fwd Packet Length Std,binary,0.650431,0.656965,0.656965,-,286437,910,False,False
-Bwd IAT Max,binary,0.651834,0.654424,0.654424,-,286437,910,False,False
-Bwd Packet Length Std,binary,0.646707,0.654364,0.654364,-,286437,910,False,False
-Bwd IAT Mean,binary,0.649788,0.650247,0.650247,-,286437,910,False,False
-Total Bwd packets,binary,0.536686,0.649397,0.649397,-,286437,910,False,False
-Idle Mean,binary,0.534069,0.649219,0.649219,-,286437,910,False,False
-Protocol,binary,0.52276,0.648072,0.648072,-,286437,910,False,False
-Idle Std,binary,0.643353,0.646101,0.646101,-,286437,910,False,False
-Bwd Packet Length Mean,binary,0.642503,0.643933,0.643933,-,286437,910,False,False
-Flow Bytes/s,binary,0.618663,0.638231,0.638231,-,286437,910,False,False
-Idle Min,binary,0.529389,0.635359,0.635359,-,286437,910,False,False
-PSH Flag Count,binary,0.609952,0.634724,0.634724,-,286437,910,False,False
-Active Mean,binary,0.607368,0.632891,0.632891,-,286437,910,False,False
-Subflow Bwd Bytes,binary,0.632692,0.623908,0.632692,-,286437,910,False,False
-Active Max,binary,0.607377,0.632397,0.632397,-,286437,910,False,False
-ACK Flag Count,binary,0.540567,0.626281,0.626281,-,286437,910,False,False
-Subflow Fwd Bytes,binary,0.549699,0.625327,0.625327,-,286437,910,False,False
-Bwd Packets/s,binary,0.54261,0.617143,0.617143,+,286437,910,False,False
-Active Min,binary,0.604739,0.603133,0.604739,-,286437,910,False,False
-Bwd IAT Min,binary,0.604458,0.603385,0.604458,-,286437,910,False,False
-Subflow Bwd Packets,binary,0.603409,0.596624,0.603409,-,286437,910,False,False
-SYN Flag Count,binary,0.540929,0.598255,0.598255,-,286437,910,False,False
-Subflow Fwd Packets,binary,0.562444,0.567861,0.567861,-,286437,910,False,False
-Active Std,binary,0.567468,0.56455,0.567468,-,286437,910,False,False
-Down/Up Ratio,binary,0.548738,0.562031,0.562031,+,286437,910,False,False
-FIN Flag Count,binary,0.547559,0.557044,0.557044,-,286437,910,False,False
-Bwd Packet Length Min,binary,0.502656,0.554879,0.554879,-,286437,910,False,False
-URG Flag Count,binary,0.543437,0.543301,0.543437,+,286437,910,False,False
-Fwd URG Flags,binary,0.542969,0.542834,0.542969,+,286437,910,False,False
-ECE Flag Count,binary,0.520678,0.520282,0.520678,+,286437,910,False,False
-CWR Flag Count,binary,0.518774,0.518419,0.518774,+,286437,910,False,False
-Fwd PSH Flags,binary,0.508049,0.503898,0.508049,+,286437,910,False,False
+Dst Port,Bruteforce vs benign,0.852756,0.999118,0.999118,-,27165,832,True,True
+Total Length of Fwd Packet,Bruteforce vs benign,0.661226,0.980603,0.980603,-,27165,832,False,True
+Fwd Packet Length Max,Bruteforce vs benign,0.639911,0.971476,0.971476,-,27165,832,False,True
+Total Length of Bwd Packet,Bruteforce vs benign,0.625221,0.96797,0.96797,+,27165,832,False,True
+Bwd Packet Length Max,Bruteforce vs benign,0.641811,0.95799,0.95799,+,27165,832,False,True
+Packet Length Max,Bruteforce vs benign,0.642469,0.952965,0.952965,-,27165,832,False,True
+Bwd Packet Length Mean,Bruteforce vs benign,0.675233,0.939038,0.939038,+,27165,832,False,False
+Packet Length Min,Bruteforce vs benign,0.63175,0.93796,0.93796,+,27165,832,False,False
+Fwd Packet Length Min,Bruteforce vs benign,0.615985,0.935111,0.935111,+,27165,832,False,False
+Fwd Packet Length Mean,Bruteforce vs benign,0.545217,0.928452,0.928452,+,27165,832,False,False
+Fwd Header Length,Bruteforce vs benign,0.782891,0.925975,0.925975,-,27165,832,False,False
+Packet Length Mean,Bruteforce vs benign,0.600724,0.924077,0.924077,-,27165,832,False,False
+Bwd Packet Length Min,Bruteforce vs benign,0.894033,0.909854,0.909854,+,27165,832,False,False
+Fwd IAT Total,Bruteforce vs benign,0.88525,0.892555,0.892555,-,27165,832,False,False
+Total Fwd Packet,Bruteforce vs benign,0.874166,0.880534,0.880534,-,27165,832,False,False
+Fwd IAT Max,Bruteforce vs benign,0.791542,0.872282,0.872282,-,27165,832,False,False
+Fwd IAT Mean,Bruteforce vs benign,0.788872,0.872215,0.872215,-,27165,832,False,False
+Flow IAT Min,Bruteforce vs benign,0.713771,0.867048,0.867048,+,27165,832,False,False
+Bwd Packets/s,Bruteforce vs benign,0.813129,0.859164,0.859164,+,27165,832,False,False
+Total Bwd packets,Bruteforce vs benign,0.59359,0.855831,0.855831,+,27165,832,False,False
+Bwd Header Length,Bruteforce vs benign,0.516222,0.855782,0.855782,+,27165,832,False,False
+Flow Duration,Bruteforce vs benign,0.842569,0.805091,0.842569,-,27165,832,False,False
+Average Packet Size,Bruteforce vs benign,0.552261,0.83842,0.83842,-,27165,832,False,False
+Flow IAT Max,Bruteforce vs benign,0.748367,0.836742,0.836742,-,27165,832,False,False
+Flow IAT Std,Bruteforce vs benign,0.731033,0.836306,0.836306,-,27165,832,False,False
+Fwd IAT Std,Bruteforce vs benign,0.782245,0.821722,0.821722,-,27165,832,False,False
+Flow Bytes/s,Bruteforce vs benign,0.666393,0.791912,0.791912,+,27165,832,False,False
+Fwd Seg Size Min,Bruteforce vs benign,0.6103,0.750465,0.750465,-,27165,832,False,False
+Protocol,Bruteforce vs benign,0.748596,0.744854,0.748596,+,27165,832,False,False
+Down/Up Ratio,Bruteforce vs benign,0.729697,0.747935,0.747935,+,27165,832,False,False
+Fwd IAT Min,Bruteforce vs benign,0.69027,0.746269,0.746269,-,27165,832,False,False
+Bwd Bytes/Bulk Avg,Bruteforce vs benign,0.681159,0.738044,0.738044,-,27165,832,False,False
+Subflow Fwd Packets,Bruteforce vs benign,0.683426,0.733172,0.733172,-,27165,832,False,False
+Bwd Init Win Bytes,Bruteforce vs benign,0.623591,0.731674,0.731674,-,27165,832,False,False
+Fwd Packets/s,Bruteforce vs benign,0.68713,0.726666,0.726666,+,27165,832,False,False
+Fwd Act Data Pkts,Bruteforce vs benign,0.720318,0.696396,0.720318,-,27165,832,False,False
+Flow Packets/s,Bruteforce vs benign,0.717191,0.633083,0.717191,+,27165,832,False,False
+Packet Length Std,Bruteforce vs benign,0.615357,0.709788,0.709788,-,27165,832,False,False
+Packet Length Variance,Bruteforce vs benign,0.615357,0.709788,0.709788,-,27165,832,False,False
+Bwd Packet Length Std,Bruteforce vs benign,0.571105,0.698507,0.698507,-,27165,832,False,False
+Bwd Bulk Rate Avg,Bruteforce vs benign,0.663815,0.697879,0.697879,-,27165,832,False,False
+Subflow Bwd Bytes,Bruteforce vs benign,0.539511,0.695197,0.695197,-,27165,832,False,False
+FWD Init Win Bytes,Bruteforce vs benign,0.639744,0.688173,0.688173,-,27165,832,False,False
+Active Mean,Bruteforce vs benign,0.56671,0.681488,0.681488,-,27165,832,False,False
+Active Max,Bruteforce vs benign,0.566681,0.681306,0.681306,-,27165,832,False,False
+Subflow Fwd Bytes,Bruteforce vs benign,0.633333,0.680189,0.680189,-,27165,832,False,False
+Bwd IAT Total,Bruteforce vs benign,0.567309,0.678354,0.678354,-,27165,832,False,False
+Bwd Packet/Bulk Avg,Bruteforce vs benign,0.676103,0.67764,0.67764,-,27165,832,False,False
+Bwd IAT Mean,Bruteforce vs benign,0.503234,0.67666,0.67666,-,27165,832,False,False
+Bwd IAT Min,Bruteforce vs benign,0.520035,0.673918,0.673918,+,27165,832,False,False
+Idle Std,Bruteforce vs benign,0.669382,0.664614,0.669382,-,27165,832,False,False
+Active Min,Bruteforce vs benign,0.563414,0.6641,0.6641,-,27165,832,False,False
+Bwd IAT Std,Bruteforce vs benign,0.586351,0.663755,0.663755,-,27165,832,False,False
+Flow IAT Mean,Bruteforce vs benign,0.662636,0.64786,0.662636,-,27165,832,False,False
+ACK Flag Count,Bruteforce vs benign,0.658353,0.662436,0.662436,-,27165,832,False,False
+Subflow Bwd Packets,Bruteforce vs benign,0.554317,0.662131,0.662131,-,27165,832,False,False
+Bwd IAT Max,Bruteforce vs benign,0.51261,0.655539,0.655539,-,27165,832,False,False
+Idle Min,Bruteforce vs benign,0.619524,0.645698,0.645698,-,27165,832,False,False
+Src Port,Bruteforce vs benign,0.501807,0.644645,0.644645,-,27165,832,True,False
+Idle Mean,Bruteforce vs benign,0.623209,0.638654,0.638654,-,27165,832,False,False
+Idle Max,Bruteforce vs benign,0.627181,0.63798,0.63798,-,27165,832,False,False
+PSH Flag Count,Bruteforce vs benign,0.604624,0.628066,0.628066,-,27165,832,False,False
+Fwd Packet Length Std,Bruteforce vs benign,0.580812,0.615802,0.615802,-,27165,832,False,False
+RST Flag Count,Bruteforce vs benign,0.578501,0.572433,0.578501,-,27165,832,False,False
+SYN Flag Count,Bruteforce vs benign,0.569503,0.570627,0.570627,-,27165,832,False,False
+FIN Flag Count,Bruteforce vs benign,0.53522,0.559078,0.559078,-,27165,832,False,False
+Active Std,Bruteforce vs benign,0.550268,0.546224,0.550268,-,27165,832,False,False
+Fwd PSH Flags,Bruteforce vs benign,0.544517,0.539439,0.544517,-,27165,832,False,False
+FWD Init Win Bytes,DoS vs benign,0.604027,0.982881,0.982881,+,100000,832,False,True
+Fwd Packet Length Mean,DoS vs benign,0.714863,0.946041,0.946041,+,100000,832,False,False
+Fwd Packet Length Min,DoS vs benign,0.767856,0.944075,0.944075,+,100000,832,False,False
+Packet Length Max,DoS vs benign,0.50514,0.943836,0.943836,-,100000,832,False,False
+Fwd Packet Length Max,DoS vs benign,0.555709,0.935261,0.935261,+,100000,832,False,False
+Dst Port,DoS vs benign,0.933178,0.927246,0.933178,-,100000,832,True,False
+Flow IAT Min,DoS vs benign,0.854932,0.926229,0.926229,+,100000,832,False,False
+Fwd Seg Size Min,DoS vs benign,0.555991,0.899735,0.899735,+,100000,832,False,False
+Bwd Header Length,DoS vs benign,0.570107,0.884632,0.884632,-,100000,832,False,False
+Total Fwd Packet,DoS vs benign,0.872319,0.82641,0.872319,-,100000,832,False,False
+Total Length of Fwd Packet,DoS vs benign,0.514702,0.859433,0.859433,+,100000,832,False,False
+Average Packet Size,DoS vs benign,0.596212,0.853464,0.853464,+,100000,832,False,False
+ACK Flag Count,DoS vs benign,0.523561,0.853179,0.853179,-,100000,832,False,False
+Packet Length Mean,DoS vs benign,0.55591,0.850436,0.850436,+,100000,832,False,False
+Flow IAT Std,DoS vs benign,0.661583,0.848343,0.848343,-,100000,832,False,False
+Packet Length Std,DoS vs benign,0.640159,0.832119,0.832119,+,100000,832,False,False
+Packet Length Variance,DoS vs benign,0.640159,0.832119,0.832119,+,100000,832,False,False
+Fwd IAT Std,DoS vs benign,0.744605,0.827972,0.827972,-,100000,832,False,False
+RST Flag Count,DoS vs benign,0.81062,0.823322,0.823322,+,100000,832,False,False
+Src Port,DoS vs benign,0.683554,0.821443,0.821443,-,100000,832,True,False
+Total Bwd packets,DoS vs benign,0.534243,0.816075,0.816075,-,100000,832,False,False
+Fwd Header Length,DoS vs benign,0.703954,0.800719,0.800719,-,100000,832,False,False
+Fwd IAT Total,DoS vs benign,0.785521,0.797072,0.797072,-,100000,832,False,False
+Fwd IAT Mean,DoS vs benign,0.536552,0.792059,0.792059,-,100000,832,False,False
+Fwd IAT Min,DoS vs benign,0.557414,0.777263,0.777263,+,100000,832,False,False
+Fwd IAT Max,DoS vs benign,0.584687,0.769791,0.769791,-,100000,832,False,False
+Flow Duration,DoS vs benign,0.744287,0.678635,0.744287,-,100000,832,False,False
+Flow Bytes/s,DoS vs benign,0.570524,0.736344,0.736344,+,100000,832,False,False
+Fwd Packet Length Std,DoS vs benign,0.629076,0.730607,0.730607,-,100000,832,False,False
+Bwd Bulk Rate Avg,DoS vs benign,0.725887,0.719317,0.725887,-,100000,832,False,False
+Bwd Bytes/Bulk Avg,DoS vs benign,0.725886,0.719483,0.725886,-,100000,832,False,False
+Bwd Packet/Bulk Avg,DoS vs benign,0.725883,0.719478,0.725883,-,100000,832,False,False
+Packet Length Min,DoS vs benign,0.52608,0.72366,0.72366,-,100000,832,False,False
+Protocol,DoS vs benign,0.588373,0.718853,0.718853,-,100000,832,False,False
+Bwd Init Win Bytes,DoS vs benign,0.708451,0.707705,0.708451,-,100000,832,False,False
+Fwd Act Data Pkts,DoS vs benign,0.658275,0.706672,0.706672,-,100000,832,False,False
+Idle Max,DoS vs benign,0.510523,0.703816,0.703816,+,100000,832,False,False
+Subflow Fwd Bytes,DoS vs benign,0.571024,0.703285,0.703285,+,100000,832,False,False
+Total Length of Bwd Packet,DoS vs benign,0.68204,0.677666,0.68204,-,100000,832,False,False
+Bwd Packet Length Max,DoS vs benign,0.682038,0.672833,0.682038,-,100000,832,False,False
+Bwd Packet Length Mean,DoS vs benign,0.682031,0.677628,0.682031,-,100000,832,False,False
+Flow IAT Mean,DoS vs benign,0.633106,0.680692,0.680692,+,100000,832,False,False
+Bwd IAT Total,DoS vs benign,0.67786,0.673653,0.67786,-,100000,832,False,False
+Bwd IAT Mean,DoS vs benign,0.677844,0.673659,0.677844,-,100000,832,False,False
+Bwd IAT Max,DoS vs benign,0.677844,0.673658,0.677844,-,100000,832,False,False
+Bwd IAT Std,DoS vs benign,0.677277,0.673675,0.677277,-,100000,832,False,False
+PSH Flag Count,DoS vs benign,0.627005,0.673278,0.673278,-,100000,832,False,False
+Idle Min,DoS vs benign,0.516179,0.669186,0.669186,+,100000,832,False,False
+Idle Mean,DoS vs benign,0.513912,0.668828,0.668828,+,100000,832,False,False
+Bwd Packet Length Std,DoS vs benign,0.667658,0.664065,0.667658,-,100000,832,False,False
+Fwd Packets/s,DoS vs benign,0.582821,0.653308,0.653308,-,100000,832,False,False
+Subflow Bwd Bytes,DoS vs benign,0.644773,0.635557,0.644773,-,100000,832,False,False
+Bwd Packets/s,DoS vs benign,0.538982,0.640843,0.640843,+,100000,832,False,False
+Active Max,DoS vs benign,0.587391,0.638392,0.638392,-,100000,832,False,False
+Active Mean,DoS vs benign,0.587436,0.637114,0.637114,-,100000,832,False,False
+Flow Packets/s,DoS vs benign,0.585606,0.626433,0.626433,-,100000,832,False,False
+Bwd IAT Min,DoS vs benign,0.62316,0.615564,0.62316,-,100000,832,False,False
+Subflow Bwd Packets,DoS vs benign,0.622073,0.60638,0.622073,-,100000,832,False,False
+Idle Std,DoS vs benign,0.607129,0.61773,0.61773,-,100000,832,False,False
+SYN Flag Count,DoS vs benign,0.576184,0.613033,0.613033,-,100000,832,False,False
+Active Min,DoS vs benign,0.584384,0.609342,0.609342,-,100000,832,False,False
+Flow IAT Max,DoS vs benign,0.532167,0.607667,0.607667,-,100000,832,False,False
+Subflow Fwd Packets,DoS vs benign,0.595169,0.583907,0.595169,-,100000,832,False,False
+FIN Flag Count,DoS vs benign,0.574063,0.587735,0.587735,-,100000,832,False,False
+URG Flag Count,DoS vs benign,0.56349,0.563114,0.56349,+,100000,832,False,False
+Fwd URG Flags,DoS vs benign,0.56347,0.563097,0.56347,+,100000,832,False,False
+ECE Flag Count,DoS vs benign,0.561475,0.560574,0.561475,+,100000,832,False,False
+CWR Flag Count,DoS vs benign,0.548845,0.548164,0.548845,+,100000,832,False,False
+Active Std,DoS vs benign,0.545344,0.54123,0.545344,-,100000,832,False,False
+Down/Up Ratio,DoS vs benign,0.534095,0.536441,0.536441,+,100000,832,False,False
+Bwd Packet Length Min,DoS vs benign,0.53297,0.528163,0.53297,-,100000,832,False,False
+Fwd PSH Flags,DoS vs benign,0.513879,0.508938,0.513879,+,100000,832,False,False
+FWD Init Win Bytes,Information Gathering vs benign,0.64983,0.985154,0.985154,+,100000,832,False,True
+Src Port,Information Gathering vs benign,0.821579,0.95711,0.95711,-,100000,832,True,True
+Flow IAT Min,Information Gathering vs benign,0.844059,0.944076,0.944076,+,100000,832,False,False
+Fwd Seg Size Min,Information Gathering vs benign,0.574828,0.939743,0.939743,+,100000,832,False,False
+Dst Port,Information Gathering vs benign,0.691275,0.909601,0.909601,+,100000,832,True,False
+Total Fwd Packet,Information Gathering vs benign,0.899518,0.868634,0.899518,-,100000,832,False,False
+Fwd IAT Total,Information Gathering vs benign,0.843435,0.887475,0.887475,-,100000,832,False,False
+Flow IAT Std,Information Gathering vs benign,0.825851,0.886608,0.886608,-,100000,832,False,False
+RST Flag Count,Information Gathering vs benign,0.868286,0.863255,0.868286,+,100000,832,False,False
+Fwd IAT Std,Information Gathering vs benign,0.860845,0.866024,0.866024,-,100000,832,False,False
+Fwd Header Length,Information Gathering vs benign,0.732865,0.86249,0.86249,-,100000,832,False,False
+Flow Duration,Information Gathering vs benign,0.80413,0.861748,0.861748,-,100000,832,False,False
+Bwd Header Length,Information Gathering vs benign,0.597998,0.856822,0.856822,-,100000,832,False,False
+Fwd IAT Mean,Information Gathering vs benign,0.610707,0.851449,0.851449,-,100000,832,False,False
+Packet Length Max,Information Gathering vs benign,0.844051,0.839786,0.844051,-,100000,832,False,False
+Packet Length Mean,Information Gathering vs benign,0.844047,0.839799,0.844047,-,100000,832,False,False
+Average Packet Size,Information Gathering vs benign,0.844046,0.839803,0.844046,-,100000,832,False,False
+Flow Bytes/s,Information Gathering vs benign,0.842595,0.837883,0.842595,-,100000,832,False,False
+Total Length of Fwd Packet,Information Gathering vs benign,0.838631,0.835637,0.838631,-,100000,832,False,False
+Fwd Packet Length Max,Information Gathering vs benign,0.838625,0.83561,0.838625,-,100000,832,False,False
+Fwd Packet Length Mean,Information Gathering vs benign,0.838111,0.833227,0.838111,-,100000,832,False,False
+ACK Flag Count,Information Gathering vs benign,0.554425,0.835355,0.835355,-,100000,832,False,False
+Fwd Act Data Pkts,Information Gathering vs benign,0.828694,0.824281,0.828694,-,100000,832,False,False
+Fwd IAT Min,Information Gathering vs benign,0.520698,0.81713,0.81713,+,100000,832,False,False
+Total Bwd packets,Information Gathering vs benign,0.567456,0.781985,0.781985,-,100000,832,False,False
+Fwd IAT Max,Information Gathering vs benign,0.668791,0.776572,0.776572,-,100000,832,False,False
+Protocol,Information Gathering vs benign,0.605183,0.735738,0.735738,-,100000,832,False,False
+Subflow Fwd Bytes,Information Gathering vs benign,0.729491,0.716708,0.729491,-,100000,832,False,False
+Packet Length Std,Information Gathering vs benign,0.728622,0.725618,0.728622,-,100000,832,False,False
+Packet Length Variance,Information Gathering vs benign,0.728622,0.725618,0.728622,-,100000,832,False,False
+Bwd Bytes/Bulk Avg,Information Gathering vs benign,0.725962,0.719553,0.725962,-,100000,832,False,False
+Bwd Packet/Bulk Avg,Information Gathering vs benign,0.725962,0.719553,0.725962,-,100000,832,False,False
+Bwd Bulk Rate Avg,Information Gathering vs benign,0.725962,0.719553,0.725962,-,100000,832,False,False
+Flow IAT Mean,Information Gathering vs benign,0.57939,0.716567,0.716567,+,100000,832,False,False
+Fwd Packet Length Std,Information Gathering vs benign,0.712071,0.707661,0.712071,-,100000,832,False,False
+Bwd Init Win Bytes,Information Gathering vs benign,0.708255,0.707701,0.708255,-,100000,832,False,False
+Fwd Packet Length Min,Information Gathering vs benign,0.700281,0.694436,0.700281,-,100000,832,False,False
+PSH Flag Count,Information Gathering vs benign,0.61552,0.69222,0.69222,-,100000,832,False,False
+Total Length of Bwd Packet,Information Gathering vs benign,0.682055,0.677664,0.682055,-,100000,832,False,False
+Bwd Packet Length Max,Information Gathering vs benign,0.68205,0.677643,0.68205,-,100000,832,False,False
+Bwd Packet Length Mean,Information Gathering vs benign,0.682047,0.677659,0.682047,-,100000,832,False,False
+Fwd Packets/s,Information Gathering vs benign,0.5092,0.678421,0.678421,-,100000,832,False,False
+Bwd IAT Total,Information Gathering vs benign,0.677807,0.673013,0.677807,-,100000,832,False,False
+Bwd IAT Max,Information Gathering vs benign,0.677781,0.672997,0.677781,-,100000,832,False,False
+Bwd IAT Mean,Information Gathering vs benign,0.677764,0.673581,0.677764,-,100000,832,False,False
+Bwd IAT Std,Information Gathering vs benign,0.677193,0.67361,0.677193,-,100000,832,False,False
+Idle Std,Information Gathering vs benign,0.673077,0.667265,0.673077,-,100000,832,False,False
+Packet Length Min,Information Gathering vs benign,0.671864,0.667861,0.671864,-,100000,832,False,False
+Bwd Packets/s,Information Gathering vs benign,0.530975,0.66858,0.66858,+,100000,832,False,False
+Bwd Packet Length Std,Information Gathering vs benign,0.66762,0.664033,0.66762,-,100000,832,False,False
+Idle Max,Information Gathering vs benign,0.594853,0.661156,0.661156,-,100000,832,False,False
+Idle Mean,Information Gathering vs benign,0.592054,0.653044,0.653044,-,100000,832,False,False
+Idle Min,Information Gathering vs benign,0.583935,0.651196,0.651196,-,100000,832,False,False
+Subflow Bwd Bytes,Information Gathering vs benign,0.644801,0.635587,0.644801,-,100000,832,False,False
+Flow Packets/s,Information Gathering vs benign,0.530551,0.637618,0.637618,-,100000,832,False,False
+Subflow Bwd Packets,Information Gathering vs benign,0.636884,0.627191,0.636884,-,100000,832,False,False
+Subflow Fwd Packets,Information Gathering vs benign,0.569085,0.634786,0.634786,-,100000,832,False,False
+SYN Flag Count,Information Gathering vs benign,0.589985,0.633461,0.633461,-,100000,832,False,False
+Active Mean,Information Gathering vs benign,0.629143,0.627416,0.629143,-,100000,832,False,False
+Active Max,Information Gathering vs benign,0.629143,0.627421,0.629143,-,100000,832,False,False
+Active Min,Information Gathering vs benign,0.629034,0.627156,0.629034,-,100000,832,False,False
+Bwd IAT Min,Information Gathering vs benign,0.623085,0.611482,0.623085,-,100000,832,False,False
+Flow IAT Max,Information Gathering vs benign,0.619055,0.60136,0.619055,-,100000,832,False,False
+FIN Flag Count,Information Gathering vs benign,0.573339,0.585415,0.585415,-,100000,832,False,False
+URG Flag Count,Information Gathering vs benign,0.56918,0.568392,0.56918,+,100000,832,False,False
+Fwd URG Flags,Information Gathering vs benign,0.569105,0.56832,0.569105,+,100000,832,False,False
+Active Std,Information Gathering vs benign,0.553486,0.550277,0.553486,-,100000,832,False,False
+Down/Up Ratio,Information Gathering vs benign,0.545673,0.548814,0.548814,+,100000,832,False,False
+Bwd Packet Length Min,Information Gathering vs benign,0.533053,0.528245,0.533053,-,100000,832,False,False
+Fwd PSH Flags,Information Gathering vs benign,0.531324,0.527054,0.531324,+,100000,832,False,False
+Flow IAT Min,Mirai vs benign,0.828267,0.956973,0.956973,+,13078,832,False,True
+Fwd Seg Size Min,Mirai vs benign,0.819062,0.940012,0.940012,+,13078,832,False,False
+Dst Port,Mirai vs benign,0.678614,0.916353,0.916353,+,13078,832,True,False
+ACK Flag Count,Mirai vs benign,0.530535,0.909153,0.909153,+,13078,832,False,False
+Total Fwd Packet,Mirai vs benign,0.908483,0.907653,0.908483,-,13078,832,False,False
+Bwd Header Length,Mirai vs benign,0.513275,0.898085,0.898085,-,13078,832,False,False
+Flow IAT Mean,Mirai vs benign,0.667881,0.882324,0.882324,+,13078,832,False,False
+Fwd IAT Mean,Mirai vs benign,0.721759,0.881309,0.881309,-,13078,832,False,False
+Fwd IAT Total,Mirai vs benign,0.871875,0.875909,0.875909,-,13078,832,False,False
+RST Flag Count,Mirai vs benign,0.874851,0.869138,0.874851,+,13078,832,False,False
+Flow IAT Std,Mirai vs benign,0.75872,0.869917,0.869917,-,13078,832,False,False
+Fwd IAT Max,Mirai vs benign,0.749348,0.867587,0.867587,-,13078,832,False,False
+Packet Length Max,Mirai vs benign,0.804634,0.866567,0.866567,-,13078,832,False,False
+Total Length of Fwd Packet,Mirai vs benign,0.801067,0.864122,0.864122,-,13078,832,False,False
+Total Bwd packets,Mirai vs benign,0.521046,0.864071,0.864071,+,13078,832,False,False
+Fwd Packet Length Max,Mirai vs benign,0.795722,0.862442,0.862442,-,13078,832,False,False
+Flow Duration,Mirai vs benign,0.756264,0.859018,0.859018,-,13078,832,False,False
+Packet Length Mean,Mirai vs benign,0.801135,0.853804,0.853804,-,13078,832,False,False
+Fwd IAT Std,Mirai vs benign,0.851691,0.853241,0.853241,-,13078,832,False,False
+Fwd Packets/s,Mirai vs benign,0.6315,0.831199,0.831199,-,13078,832,False,False
+Bwd Packets/s,Mirai vs benign,0.537604,0.830716,0.830716,+,13078,832,False,False
+Average Packet Size,Mirai vs benign,0.791823,0.830122,0.830122,-,13078,832,False,False
+Flow Packets/s,Mirai vs benign,0.633762,0.817704,0.817704,-,13078,832,False,False
+Fwd Act Data Pkts,Mirai vs benign,0.814668,0.814791,0.814791,-,13078,832,False,False
+SYN Flag Count,Mirai vs benign,0.703741,0.795873,0.795873,+,13078,832,False,False
+Src Port,Mirai vs benign,0.640876,0.790326,0.790326,-,13078,832,True,False
+Flow Bytes/s,Mirai vs benign,0.761147,0.789755,0.789755,-,13078,832,False,False
+Fwd Header Length,Mirai vs benign,0.660955,0.789129,0.789129,-,13078,832,False,False
+Fwd Packet Length Mean,Mirai vs benign,0.750032,0.780989,0.780989,-,13078,832,False,False
+FWD Init Win Bytes,Mirai vs benign,0.628294,0.777759,0.777759,-,13078,832,False,False
+Fwd IAT Min,Mirai vs benign,0.603937,0.753472,0.753472,-,13078,832,False,False
+Fwd Packet Length Min,Mirai vs benign,0.628809,0.746473,0.746473,-,13078,832,False,False
+Subflow Bwd Packets,Mirai vs benign,0.521419,0.733395,0.733395,+,13078,832,False,False
+Packet Length Std,Mirai vs benign,0.641682,0.732805,0.732805,-,13078,832,False,False
+Packet Length Variance,Mirai vs benign,0.641682,0.732805,0.732805,-,13078,832,False,False
+Protocol,Mirai vs benign,0.60159,0.732189,0.732189,-,13078,832,False,False
+Bwd Bytes/Bulk Avg,Mirai vs benign,0.71936,0.726117,0.726117,-,13078,832,False,False
+Bwd Packet/Bulk Avg,Mirai vs benign,0.718955,0.71263,0.718955,-,13078,832,False,False
+Subflow Fwd Bytes,Mirai vs benign,0.6902,0.718551,0.718551,-,13078,832,False,False
+Bwd Bulk Rate Avg,Mirai vs benign,0.717729,0.710461,0.717729,-,13078,832,False,False
+Idle Mean,Mirai vs benign,0.513949,0.711642,0.711642,-,13078,832,False,False
+Bwd Init Win Bytes,Mirai vs benign,0.676184,0.706111,0.706111,-,13078,832,False,False
+Fwd Packet Length Std,Mirai vs benign,0.698161,0.695117,0.698161,-,13078,832,False,False
+Flow IAT Max,Mirai vs benign,0.5007,0.689637,0.689637,+,13078,832,False,False
+Total Length of Bwd Packet,Mirai vs benign,0.671751,0.688188,0.688188,-,13078,832,False,False
+Bwd Packet Length Mean,Mirai vs benign,0.671678,0.687827,0.687827,-,13078,832,False,False
+Bwd Packet Length Max,Mirai vs benign,0.671226,0.68463,0.68463,-,13078,832,False,False
+Idle Max,Mirai vs benign,0.521552,0.68409,0.68409,-,13078,832,False,False
+PSH Flag Count,Mirai vs benign,0.626234,0.682019,0.682019,-,13078,832,False,False
+Bwd IAT Max,Mirai vs benign,0.648814,0.680257,0.680257,-,13078,832,False,False
+Subflow Fwd Packets,Mirai vs benign,0.574005,0.675064,0.675064,-,13078,832,False,False
+Bwd Packet Length Std,Mirai vs benign,0.657012,0.674861,0.674861,-,13078,832,False,False
+Bwd IAT Mean,Mirai vs benign,0.646635,0.672103,0.672103,-,13078,832,False,False
+Packet Length Min,Mirai vs benign,0.668751,0.669379,0.669379,-,13078,832,False,False
+Bwd IAT Std,Mirai vs benign,0.657914,0.664725,0.664725,-,13078,832,False,False
+Idle Min,Mirai vs benign,0.500318,0.663339,0.663339,-,13078,832,False,False
+Idle Std,Mirai vs benign,0.658599,0.656088,0.658599,-,13078,832,False,False
+Down/Up Ratio,Mirai vs benign,0.64075,0.657509,0.657509,+,13078,832,False,False
+Bwd IAT Total,Mirai vs benign,0.655355,0.654643,0.655355,-,13078,832,False,False
+Subflow Bwd Bytes,Mirai vs benign,0.638817,0.633098,0.638817,-,13078,832,False,False
+Active Mean,Mirai vs benign,0.623492,0.628288,0.628288,-,13078,832,False,False
+Active Max,Mirai vs benign,0.623455,0.627857,0.627857,-,13078,832,False,False
+Active Min,Mirai vs benign,0.623105,0.621361,0.623105,-,13078,832,False,False
+Bwd IAT Min,Mirai vs benign,0.591534,0.608246,0.608246,-,13078,832,False,False
+FIN Flag Count,Mirai vs benign,0.544614,0.563434,0.563434,+,13078,832,False,False
+Active Std,Mirai vs benign,0.552948,0.550163,0.552948,-,13078,832,False,False
+URG Flag Count,Mirai vs benign,0.536512,0.535733,0.536512,+,13078,832,False,False
+Fwd URG Flags,Mirai vs benign,0.534065,0.533386,0.534065,+,13078,832,False,False
+Bwd Packet Length Min,Mirai vs benign,0.532695,0.528001,0.532695,-,13078,832,False,False
+Fwd PSH Flags,Mirai vs benign,0.512019,0.508438,0.512019,-,13078,832,False,False
+FWD Init Win Bytes,binary,0.582881,0.911842,0.911842,+,240243,832,False,False
+Packet Length Max,binary,0.678042,0.904367,0.904367,-,240243,832,False,False
+Flow IAT Min,binary,0.832994,0.887545,0.887545,+,240243,832,False,False
+Total Fwd Packet,binary,0.885818,0.836169,0.885818,-,240243,832,False,False
+Flow IAT Std,binary,0.743099,0.855597,0.855597,-,240243,832,False,False
+Fwd Packet Length Max,binary,0.649681,0.850666,0.850666,-,240243,832,False,False
+Src Port,binary,0.718132,0.850182,0.850182,-,240243,832,True,False
+Fwd IAT Std,binary,0.803075,0.834748,0.834748,-,240243,832,False,False
+Fwd IAT Total,binary,0.825605,0.816154,0.825605,-,240243,832,False,False
+Fwd IAT Mean,binary,0.606031,0.824764,0.824764,-,240243,832,False,False
+Fwd Packet Length Mean,binary,0.5598,0.810784,0.810784,-,240243,832,False,False
+Packet Length Mean,binary,0.647717,0.809612,0.809612,-,240243,832,False,False
+Total Length of Fwd Packet,binary,0.669453,0.798566,0.798566,-,240243,832,False,False
+RST Flag Count,binary,0.794121,0.785518,0.794121,+,240243,832,False,False
+Fwd IAT Max,binary,0.652048,0.781934,0.781934,-,240243,832,False,False
+Flow Duration,binary,0.780961,0.761447,0.780961,-,240243,832,False,False
+Fwd Header Length,binary,0.722573,0.775607,0.775607,-,240243,832,False,False
+Average Packet Size,binary,0.624955,0.76757,0.76757,-,240243,832,False,False
+Dst Port,binary,0.630855,0.763349,0.763349,-,240243,832,True,False
+Fwd IAT Min,binary,0.505342,0.761768,0.761768,+,240243,832,False,False
+Fwd Act Data Pkts,binary,0.74474,0.692124,0.74474,-,240243,832,False,False
+Packet Length Min,binary,0.576682,0.725261,0.725261,-,240243,832,False,False
+Bwd Bytes/Bulk Avg,binary,0.720505,0.714112,0.720505,-,240243,832,False,False
+Bwd Packet/Bulk Avg,binary,0.71991,0.690751,0.71991,-,240243,832,False,False
+Bwd Bulk Rate Avg,binary,0.718455,0.711061,0.718455,-,240243,832,False,False
+Bwd Header Length,binary,0.568861,0.717942,0.717942,-,240243,832,False,False
+Packet Length Std,binary,0.557579,0.71685,0.71685,-,240243,832,False,False
+Packet Length Variance,binary,0.557579,0.71685,0.71685,-,240243,832,False,False
+Fwd Seg Size Min,binary,0.559349,0.710548,0.710548,+,240243,832,False,False
+Bwd Init Win Bytes,binary,0.697017,0.709185,0.709185,-,240243,832,False,False
+Fwd Packet Length Min,binary,0.53423,0.708999,0.708999,+,240243,832,False,False
+Total Length of Bwd Packet,binary,0.646743,0.694216,0.694216,-,240243,832,False,False
+Bwd Packet Length Max,binary,0.644836,0.692387,0.692387,-,240243,832,False,False
+Protocol,binary,0.557987,0.68852,0.68852,-,240243,832,False,False
+Flow IAT Max,binary,0.590991,0.684826,0.684826,-,240243,832,False,False
+Flow Packets/s,binary,0.531073,0.675473,0.675473,-,240243,832,False,False
+Bwd Packet Length Std,binary,0.656145,0.672165,0.672165,-,240243,832,False,False
+Bwd IAT Std,binary,0.665907,0.66977,0.66977,-,240243,832,False,False
+Total Bwd packets,binary,0.530604,0.667921,0.667921,-,240243,832,False,False
+Fwd Packet Length Std,binary,0.661926,0.667114,0.667114,-,240243,832,False,False
+Bwd IAT Total,binary,0.664113,0.660016,0.664113,-,240243,832,False,False
+Bwd IAT Max,binary,0.657554,0.663722,0.663722,-,240243,832,False,False
+Fwd Packets/s,binary,0.524303,0.662735,0.662735,-,240243,832,False,False
+Bwd IAT Mean,binary,0.656368,0.662061,0.662061,-,240243,832,False,False
+Flow IAT Mean,binary,0.5792,0.660217,0.660217,+,240243,832,False,False
+Idle Max,binary,0.550656,0.654564,0.654564,-,240243,832,False,False
+PSH Flag Count,binary,0.619652,0.650424,0.650424,-,240243,832,False,False
+ACK Flag Count,binary,0.548705,0.648182,0.648182,-,240243,832,False,False
+Idle Std,binary,0.64442,0.64503,0.64503,-,240243,832,False,False
+Bwd Packet Length Mean,binary,0.641077,0.630223,0.641077,-,240243,832,False,False
+Bwd Packets/s,binary,0.566573,0.636181,0.636181,+,240243,832,False,False
+Idle Mean,binary,0.547217,0.635258,0.635258,-,240243,832,False,False
+Subflow Bwd Bytes,binary,0.632558,0.624144,0.632558,-,240243,832,False,False
+Active Max,binary,0.604392,0.630697,0.630697,-,240243,832,False,False
+Active Mean,binary,0.604416,0.629981,0.629981,-,240243,832,False,False
+Subflow Fwd Bytes,binary,0.591391,0.625125,0.625125,-,240243,832,False,False
+Idle Min,binary,0.541735,0.620876,0.620876,-,240243,832,False,False
+SYN Flag Count,binary,0.565935,0.614525,0.614525,-,240243,832,False,False
+Subflow Bwd Packets,binary,0.612766,0.606719,0.612766,-,240243,832,False,False
+Flow Bytes/s,binary,0.60865,0.605958,0.60865,-,240243,832,False,False
+Bwd IAT Min,binary,0.605215,0.590798,0.605215,-,240243,832,False,False
+Active Min,binary,0.602706,0.601493,0.602706,-,240243,832,False,False
+Subflow Fwd Packets,binary,0.593139,0.578828,0.593139,-,240243,832,False,False
+Down/Up Ratio,binary,0.566838,0.586222,0.586222,+,240243,832,False,False
+FIN Flag Count,binary,0.562909,0.574489,0.574489,-,240243,832,False,False
+Bwd Packet Length Min,binary,0.515293,0.565571,0.565571,+,240243,832,False,False
+URG Flag Count,binary,0.557211,0.556831,0.557211,+,240243,832,False,False
+Fwd URG Flags,binary,0.557038,0.556653,0.557038,+,240243,832,False,False
+Active Std,binary,0.549704,0.545499,0.549704,-,240243,832,False,False
+ECE Flag Count,binary,0.525589,0.524928,0.525589,+,240243,832,False,False
+CWR Flag Count,binary,0.520331,0.519768,0.520331,+,240243,832,False,False
+Fwd PSH Flags,binary,0.513128,0.508353,0.513128,+,240243,832,False,False

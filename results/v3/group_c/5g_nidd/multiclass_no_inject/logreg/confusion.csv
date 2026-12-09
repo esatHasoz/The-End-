@@ -1,0 +1,10 @@
+,Benign,HTTPFlood,ICMPFlood,SYNFlood,SYNScan,SlowrateDoS,TCPConnectScan,UDPFlood,UDPScan
+Benign,17245,237,8,79,147,479,234,1,417
+HTTPFlood,79,63217,3,3,0,899,4,6,0
+ICMPFlood,0,0,197,1,0,0,0,0,0
+SYNFlood,0,0,0,4905,24,0,0,0,0
+SYNScan,0,0,2,11,501,0,0,0,159
+SlowrateDoS,183,961,0,6,0,35882,0,0,0
+TCPConnectScan,5,30,0,0,11,0,9961,0,12
+UDPFlood,0,0,0,0,0,0,0,29401,0
+UDPScan,0,0,1,0,6,0,0,0,123

@@ -1,0 +1,105 @@
+{
+  "dataset": "5g_nidd",
+  "eda_version": "eda-v3",
+  "test_sizes": {
+    "heldout": {
+      "rows": 165440,
+      "benign": 18847,
+      "attack": 146593
+    },
+    "within": {
+      "rows": 18847,
+      "benign": 18847,
+      "attack": 0
+    },
+    "all": {
+      "rows": 165440,
+      "benign": 18847,
+      "attack": 146593
+    }
+  },
+  "label_shuffle_auc": {
+    "heldout": {
+      "mean": 0.49,
+      "min": 0.4516,
+      "max": 0.5248
+    },
+    "within": null,
+    "all": {
+      "mean": 0.49,
+      "min": 0.4516,
+      "max": 0.5248
+    }
+  },
+  "duplicate_rate": {
+    "heldout": 0.3635,
+    "within": null,
+    "all": 0.3635
+  },
+  "warnings": [
+    "Tek feature ile heldout macro-F1 > 0.9: sTtl, sHops, dTtl, dHops",
+    "Held-out saldırı satırlarının %36.4'inin train'de neredeyse aynısı var."
+  ],
+  "top_single_feature": [
+    {
+      "feature": "sTtl",
+      "heldout_f1": 0.9925,
+      "within_f1": null,
+      "all_f1": 0.9925
+    },
+    {
+      "feature": "sHops",
+      "heldout_f1": 0.9791,
+      "within_f1": null,
+      "all_f1": 0.9791
+    },
+    {
+      "feature": "dTtl",
+      "heldout_f1": 0.9474,
+      "within_f1": null,
+      "all_f1": 0.9474
+    },
+    {
+      "feature": "dHops",
+      "heldout_f1": 0.9474,
+      "within_f1": null,
+      "all_f1": 0.9474
+    },
+    {
+      "feature": "SrcBytes",
+      "heldout_f1": 0.8194,
+      "within_f1": null,
+      "all_f1": 0.8194
+    },
+    {
+      "feature": "sMeanPktSz",
+      "heldout_f1": 0.7713,
+      "within_f1": null,
+      "all_f1": 0.7713
+    },
+    {
+      "feature": "SrcPkts",
+      "heldout_f1": 0.7516,
+      "within_f1": null,
+      "all_f1": 0.7516
+    },
+    {
+      "feature": "DstLoad",
+      "heldout_f1": 0.7515,
+      "within_f1": null,
+      "all_f1": 0.7515
+    },
+    {
+      "feature": "TotPkts",
+      "heldout_f1": 0.751,
+      "within_f1": null,
+      "all_f1": 0.751
+    },
+    {
+      "feature": "DstRate",
+      "heldout_f1": 0.7366,
+      "within_f1": null,
+      "all_f1": 0.7366
+    }
+  ]
+}

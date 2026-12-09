@@ -1,0 +1,29 @@
+{
+  "n": 2465884,
+  "classes_eval": [
+    "Benign",
+    "Bruteforce",
+    "DoS",
+    "Information Gathering",
+    "Mirai"
+  ],
+  "n_classes_eval": 5,
+  "balanced_accuracy": 0.8577785123716,
+  "precision_macro": 0.7209311691955886,
+  "recall_macro": 0.8577785123716,
+  "f1_macro": 0.7186797738713111,
+  "mcc": 0.992283750108578,
+  "evaluable": true,
+  "n_benign": 240,
+  "n_attack": 2465644,
+  "fpr": 0.0125,
+  "detection_recall": 0.9992821348094048,
+  "roc_auc_attack": 0.9999534688841266,
+  "pr_auc_attack": 0.9999999953082307,
+  "recall_at_fpr_0.01": 0.9993705498441786,
+  "test_fpr_at_val_thr_0.01": 0.016666666666666666,
+  "thr_0.01": 0.625,
+  "recall_at_fpr_0.001": 0.9990026946306928,
+  "test_fpr_at_val_thr_0.001": 0.0125,
+  "thr_0.001": 0.73
+}
