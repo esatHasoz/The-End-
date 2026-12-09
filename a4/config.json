@@ -690,7 +690,9 @@
         "DstWin",
         "AckDat",
         "SynAck",
-        "TcpRtt"
+        "TcpRtt",
+        "SrcTCPBase",
+        "DstTCPBase"
       ]
     },
     "tii_ssrc_23": {

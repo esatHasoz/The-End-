@@ -160,6 +160,34 @@ Notlar:
   - `label_policy_<set>_*.png`: flagged sınıflar çıkarılmış ve dahil.
 - Her koşunun klasöründe `metrics.json`, `per_class_<view>.csv`, `confusion_<view>.csv`, `feature_importance.csv` ve `model.joblib`. Model dosyası XAI aşaması için gerekli, GitHub'a gitmez.
 
+### Adım 5b: Rapor grafikleri (model koşusu gerekmez)
+
+`a4/report_figs.py` mevcut sonuç dosyalarını okuyup ek grafikler çizer. Mevcut grafiklere dokunmaz. Birkaç saniye sürer.
+
+```bash
+python -m a4.report_figs --root results/v3/group_x --old ESKI_SONUC/baseline_summary.csv
+```
+
+`--old`: eski (eda-v2) A4 koşusunun `baseline_summary.csv` dosyası. Kişide nerede olduğu farklı olabilir (ör. `results/baseline/baseline_summary.csv` ya da `results/baseline_v2_eski/baseline_summary.csv`). Bulmak için:
+
+```bash
+find . -name baseline_summary.csv -not -path "./results/v3/*"
+```
+
+Bulunamazsa `--old` vermeden çalıştırın, sadece o grafik çizilmez.
+
+Çıktılar `results/v3/group_x/figures_report/` klasörüne gider:
+
+| Dosya | Ne gösterir |
+|---|---|
+| `class_heatmap_<set>_heldout.png` ve `_within.png` | Satırlarda sınıflar, sütunlarda varyantlar, hücrelerde F1. Her model ayrı panel. Sınıf adının yanında test satır sayısı yazar. |
+| `old_vs_new_<task>.png` | Aynı normal modelin eski bölmede, yeni within'de ve yeni held-out'ta macro-F1'i. "Neden her şey 1.00 çıkıyordu?" sorusunun cevabı. |
+| `fpr_ci_<set>.png` | Binary held-out FPR, %95 güven aralığı ve benign satır sayısıyla. Benign 1.000'den azsa başlıkta uyarı çıkar. |
+| `injection_f1_fpr.png` | Sahte ipucu testi, F1 ve FPR yan yana. |
+| `single_feature_<set>.png` | Tek başına saldırıyı ayıran feature'lar. Ortam izi ve shortcut adayları kırmızı. |
+
+Çizilemeyen grafikler ve sebebi (ör. "within görünümünde saldırı yok") `figures_report/README.md` dosyasına yazılır. Bu bir hata değil.
+
 ### Adım 6: GitHub'a gönder (main)
 
 Herkes kendi grup klasörüne ve kendi setlerinin EDA klasörlerine yazdığı için çakışma olmaz. Sadece bu yolları ekleyin, `git add -A` kullanmayın.
