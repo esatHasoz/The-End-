@@ -3,12 +3,13 @@
   "strength": 0.99,
   "agreement_with_label": {
     "train": 0.99,
-    "val": 0.9899,
-    "test": 0.7889
+    "val": 0.99,
+    "test": 0.8034
   },
   "expected": {
     "train": 0.99,
     "val": 0.99,
-    "test": "about 1 - 2p(1-p), p = attack share; label-independent"
+    "test": 0.803,
+    "test_formula": "p*q + (1-p)*(1-q); p = attack share in test, q = outside test"
   }
 }

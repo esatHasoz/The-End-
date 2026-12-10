@@ -1,0 +1,27 @@
+{
+  "n": 343676,
+  "classes_eval": [
+    "Benign",
+    "DDoS_attacks-LOIC-HTTP",
+    "Infilteration"
+  ],
+  "n_classes_eval": 3,
+  "balanced_accuracy": 0.6501959883465073,
+  "precision_macro": 0.7040845926898065,
+  "recall_macro": 0.6501959883465073,
+  "f1_macro": 0.6427322908944797,
+  "mcc": 0.20440825136749044,
+  "evaluable": true,
+  "n_benign": 333788,
+  "n_attack": 9888,
+  "fpr": 0.07122484930554723,
+  "detection_recall": 0.4085760517799353,
+  "roc_auc_attack": 0.7760904154039716,
+  "pr_auc_attack": 0.16271215200004158,
+  "recall_at_fpr_0.01": 0.4217233009708738,
+  "test_fpr_at_val_thr_0.01": 0.08159670209833787,
+  "thr_0.01": 0.13970967026753112,
+  "recall_at_fpr_0.001": 0.11508899676375405,
+  "test_fpr_at_val_thr_0.001": 0.008834949129387516,
+  "thr_0.001": 0.9969093937966625
+}

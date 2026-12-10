@@ -1,0 +1,11 @@
+,Benign,Analysis,Backdoor,DoS,Exploits,Fuzzers,Generic,Reconnaissance,Shellcode,Worms
+Benign,1035098,0,2112,125,50,7,105,16,3,0
+Analysis,0,0,0,0,0,0,0,0,0,0
+Backdoor,1,2,29,219,181,91,24,86,13,2
+DoS,0,0,0,0,0,0,0,0,0,0
+Exploits,0,0,0,0,0,0,0,0,0,0
+Fuzzers,0,0,0,0,0,0,0,0,0,0
+Generic,0,0,0,0,0,0,0,0,0,0
+Reconnaissance,0,0,0,0,0,0,0,0,0,0
+Shellcode,0,0,0,0,0,0,0,0,0,0
+Worms,0,0,0,0,3,0,0,1,0,14

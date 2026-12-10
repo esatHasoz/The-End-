@@ -1,0 +1,110 @@
+{
+  "dataset": "nf3_cse_cic_ids2018",
+  "eda_version": "eda-v3",
+  "test_sizes": {
+    "heldout": {
+      "rows": 343676,
+      "benign": 333788,
+      "attack": 9888
+    },
+    "within": {
+      "rows": 359007,
+      "benign": 333788,
+      "attack": 25219
+    },
+    "all": {
+      "rows": 368895,
+      "benign": 333788,
+      "attack": 35107
+    }
+  },
+  "label_shuffle_auc": {
+    "heldout": {
+      "mean": 0.5096,
+      "min": 0.4525,
+      "max": 0.5584
+    },
+    "within": {
+      "mean": 0.5247,
+      "min": 0.4069,
+      "max": 0.5875
+    },
+    "all": {
+      "mean": 0.5205,
+      "min": 0.4471,
+      "max": 0.5726
+    }
+  },
+  "duplicate_rate": {
+    "heldout": 0.6098,
+    "within": 0.5663,
+    "all": 0.5786
+  },
+  "warnings": [
+    "Tek feature ile within macro-F1 > 0.9: MAX_TTL, MIN_TTL, TCP_WIN_MAX_OUT, TCP_WIN_MAX_IN",
+    "Within saldırı satırlarının %56.6'inin train'de neredeyse aynısı var: episode içi bölmenin şişirdiğinin kanıtı.",
+    "Held-out saldırı satırlarının %61.0'inin train'de neredeyse aynısı var."
+  ],
+  "top_single_feature": [
+    {
+      "feature": "OUT_BYTES",
+      "heldout_f1": 0.5272,
+      "within_f1": 0.7201,
+      "all_f1": 0.7146
+    },
+    {
+      "feature": "SERVER_TCP_FLAGS",
+      "heldout_f1": 0.5187,
+      "within_f1": 0.7286,
+      "all_f1": 0.7219
+    },
+    {
+      "feature": "MAX_TTL",
+      "heldout_f1": 0.5113,
+      "within_f1": 0.9269,
+      "all_f1": 0.8439
+    },
+    {
+      "feature": "MIN_TTL",
+      "heldout_f1": 0.5037,
+      "within_f1": 0.9269,
+      "all_f1": 0.8429
+    },
+    {
+      "feature": "TCP_WIN_MAX_OUT",
+      "heldout_f1": 0.4975,
+      "within_f1": 0.928,
+      "all_f1": 0.8506
+    },
+    {
+      "feature": "DST_TO_SRC_IAT_AVG",
+      "heldout_f1": 0.494,
+      "within_f1": 0.7498,
+      "all_f1": 0.6991
+    },
+    {
+      "feature": "TCP_WIN_MAX_IN",
+      "heldout_f1": 0.4939,
+      "within_f1": 0.951,
+      "all_f1": 0.8673
+    },
+    {
+      "feature": "SRC_TO_DST_SECOND_BYTES",
+      "heldout_f1": 0.4918,
+      "within_f1": 0.7132,
+      "all_f1": 0.6797
+    },
+    {
+      "feature": "L7_PROTO",
+      "heldout_f1": 0.4915,
+      "within_f1": 0.8173,
+      "all_f1": 0.7763
+    },
+    {
+      "feature": "DST_TO_SRC_SECOND_BYTES",
+      "heldout_f1": 0.4909,
+      "within_f1": 0.6878,
+      "all_f1": 0.6538
+    }
+  ]
+}

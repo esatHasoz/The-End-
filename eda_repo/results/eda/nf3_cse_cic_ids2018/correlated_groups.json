@@ -20,14 +20,13 @@
       "RETRANSMITTED_IN_PKTS"
     ],
     [
-      "IN_PKTS",
-      "NUM_PKTS_UP_TO_128_BYTES",
-      "OUT_PKTS"
-    ],
-    [
       "DST_TO_SRC_IAT_AVG",
       "DST_TO_SRC_IAT_MAX",
       "DURATION_OUT"
+    ],
+    [
+      "IN_PKTS",
+      "NUM_PKTS_UP_TO_128_BYTES"
     ],
     [
       "CLIENT_TCP_FLAGS",

@@ -1,0 +1,169 @@
+{
+  "dataset": "nf3_cse_cic_ids2018",
+  "run": "multiclass_no_shortcut",
+  "task": "multiclass",
+  "variant": "no_shortcut",
+  "policy": "main",
+  "model": "dtree",
+  "version": "a5-v1.2",
+  "explain_split": "val",
+  "n_val": 81171,
+  "n_sample": 2061,
+  "n_features": 39,
+  "classes": [
+    "Benign",
+    "Bot",
+    "Brute_Force_-Web",
+    "DDOS_attack-HOIC",
+    "DDOS_attack-LOIC-UDP",
+    "DDoS_attacks-LOIC-HTTP",
+    "DoS_attacks-GoldenEye",
+    "DoS_attacks-Hulk",
+    "DoS_attacks-Slowloris",
+    "FTP-BruteForce",
+    "Infilteration",
+    "SSH-Bruteforce"
+  ],
+  "sample_label_counts": {
+    "FTP-BruteForce": 200,
+    "SSH-Bruteforce": 200,
+    "DoS_attacks-GoldenEye": 200,
+    "DoS_attacks-Slowloris": 200,
+    "DoS_attacks-Hulk": 200,
+    "DDoS_attacks-LOIC-HTTP": 200,
+    "DDOS_attack-HOIC": 200,
+    "Benign": 200,
+    "Infilteration": 200,
+    "Bot": 200,
+    "DDOS_attack-LOIC-UDP": 45,
+    "Brute_Force_-Web": 16
+  },
+  "sample_f1": 0.8880616659197588,
+  "has_cue": false,
+  "shap_rows": 901,
+  "permutation_rows": 901,
+  "methods": [
+    "model",
+    "permutation",
+    "shap"
+  ],
+  "faithfulness": [
+    {
+      "method": "model",
+      "k": 5,
+      "base_f1": 0.8880616659197588,
+      "drop_top": 0.6768131663090928,
+      "drop_random": 0.24884121721621538,
+      "faithfulness": 0.42797194909287745
+    },
+    {
+      "method": "model",
+      "k": 10,
+      "base_f1": 0.8880616659197588,
+      "drop_top": 0.7432690813841496,
+      "drop_random": 0.48828741648703755,
+      "faithfulness": 0.25498166489711205
+    },
+    {
+      "method": "shap",
+      "k": 5,
+      "base_f1": 0.8880616659197588,
+      "drop_top": 0.565448203729306,
+      "drop_random": 0.2824776397837264,
+      "faithfulness": 0.2829705639455796
+    },
+    {
+      "method": "shap",
+      "k": 10,
+      "base_f1": 0.8880616659197588,
+      "drop_top": 0.783975065830227,
+      "drop_random": 0.32896860121984933,
+      "faithfulness": 0.4550064646103777
+    },
+    {
+      "method": "permutation",
+      "k": 5,
+      "base_f1": 0.8880616659197588,
+      "drop_top": 0.7182581009785733,
+      "drop_random": 0.22930019541064822,
+      "faithfulness": 0.4889579055679251
+    },
+    {
+      "method": "permutation",
+      "k": 10,
+      "base_f1": 0.8880616659197588,
+      "drop_top": 0.7749959871191655,
+      "drop_random": 0.42801491789990365,
+      "faithfulness": 0.34698106921926186
+    }
+  ],
+  "agreement": [
+    {
+      "a": "model",
+      "b": "permutation",
+      "spearman": 0.8808125399737016,
+      "top10_overlap": 0.9
+    },
+    {
+      "a": "model",
+      "b": "shap",
+      "spearman": 0.9423076923076923,
+      "top10_overlap": 0.9
+    },
+    {
+      "a": "permutation",
+      "b": "shap",
+      "spearman": 0.9262371995694445,
+      "top10_overlap": 0.9
+    }
+  ],
+  "split_half": {
+    "shap": {
+      "spearman": 0.9963562753036437,
+      "top10_overlap": 1.0
+    },
+    "permutation": {
+      "spearman": 0.8840193274705751,
+      "top10_overlap": 0.9
+    }
+  },
+  "fingerprint_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "shortcut_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "n_fingerprint_features": 0,
+  "n_shortcut_features": 0,
+  "local_stability": {
+    "eps": 0.0015625,
+    "prediction_change_rate": 0.07881773399014778,
+    "fixed_features": 14,
+    "perturbed_features": 25,
+    "flip_features": {
+      "DST_TO_SRC_AVG_THROUGHPUT": 0.009852216748768473,
+      "OUT_BYTES": 0.0049261083743842365,
+      "FLOW_DURATION_MILLISECONDS": 0.0049261083743842365,
+      "DURATION_IN": 0.0049261083743842365,
+      "DURATION_OUT": 0.0049261083743842365
+    },
+    "spearman_mean": 0.9899184871708846,
+    "spearman_median": 1.0,
+    "top10_overlap_mean": 0.9704433497536946,
+    "rows": 203
+  },
+  "timing_s": {
+    "shap": 4.92,
+    "permutation": 0.25,
+    "faithfulness": 0.04,
+    "local_stability": 2.4
+  },
+  "warnings": [
+    "prediction_change_rate 0.079 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: DST_TO_SRC_AVG_THROUGHPUT 0.01, OUT_BYTES 0.00, FLOW_DURATION_MILLISECONDS 0.00, DURATION_IN 0.00, DURATION_OUT 0.00"
+  ],
+  "total_s": 7.7
+}

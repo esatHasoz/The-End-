@@ -1,0 +1,32 @@
+{
+  "n": 1132338,
+  "classes_eval": [
+    "Benign",
+    "Analysis",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode"
+  ],
+  "n_classes_eval": 8,
+  "balanced_accuracy": 0.5525001494866721,
+  "precision_macro": 0.44977346641563526,
+  "recall_macro": 0.5525001494866721,
+  "f1_macro": 0.44524520543185764,
+  "mcc": 0.616469570514895,
+  "evaluable": true,
+  "n_benign": 1037516,
+  "n_attack": 94822,
+  "fpr": 0.02081895604501521,
+  "detection_recall": 0.997099829153572,
+  "roc_auc_attack": 0.997382321782533,
+  "pr_auc_attack": 0.9398476520092124,
+  "recall_at_fpr_0.01": 0.9900761426673135,
+  "test_fpr_at_val_thr_0.01": 0.01134633104453329,
+  "thr_0.01": 0.9051258563995361,
+  "recall_at_fpr_0.001": 0.8603699563392462,
+  "test_fpr_at_val_thr_0.001": 0.0029850142070098197,
+  "thr_0.001": 0.9972932934761047
+}

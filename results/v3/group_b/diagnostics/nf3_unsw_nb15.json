@@ -1,0 +1,108 @@
+{
+  "dataset": "nf3_unsw_nb15",
+  "eda_version": "eda-v3",
+  "test_sizes": {
+    "heldout": {
+      "rows": 1132338,
+      "benign": 1037516,
+      "attack": 94822
+    },
+    "within": {
+      "rows": 1038182,
+      "benign": 1037516,
+      "attack": 666
+    },
+    "all": {
+      "rows": 1133004,
+      "benign": 1037516,
+      "attack": 95488
+    }
+  },
+  "label_shuffle_auc": {
+    "heldout": {
+      "mean": 0.4323,
+      "min": 0.35,
+      "max": 0.5457
+    },
+    "within": {
+      "mean": 0.3208,
+      "min": 0.2432,
+      "max": 0.4434
+    },
+    "all": {
+      "mean": 0.4315,
+      "min": 0.3492,
+      "max": 0.545
+    }
+  },
+  "duplicate_rate": {
+    "heldout": 0.1223,
+    "within": 0.0661,
+    "all": 0.1219
+  },
+  "warnings": [
+    "Tek feature ile heldout macro-F1 > 0.9: MAX_TTL, MIN_TTL, MIN_IP_PKT_LEN, SHORTEST_FLOW_PKT"
+  ],
+  "top_single_feature": [
+    {
+      "feature": "MAX_TTL",
+      "heldout_f1": 0.9941,
+      "within_f1": 0.6943,
+      "all_f1": 0.9941
+    },
+    {
+      "feature": "MIN_TTL",
+      "heldout_f1": 0.9934,
+      "within_f1": 0.6811,
+      "all_f1": 0.9934
+    },
+    {
+      "feature": "MIN_IP_PKT_LEN",
+      "heldout_f1": 0.9923,
+      "within_f1": 0.671,
+      "all_f1": 0.9923
+    },
+    {
+      "feature": "SHORTEST_FLOW_PKT",
+      "heldout_f1": 0.9779,
+      "within_f1": 0.6387,
+      "all_f1": 0.9775
+    },
+    {
+      "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+      "heldout_f1": 0.808,
+      "within_f1": 0.4881,
+      "all_f1": 0.8086
+    },
+    {
+      "feature": "SRC_TO_DST_SECOND_BYTES",
+      "heldout_f1": 0.7405,
+      "within_f1": 0.4717,
+      "all_f1": 0.7412
+    },
+    {
+      "feature": "DST_TO_SRC_SECOND_BYTES",
+      "heldout_f1": 0.714,
+      "within_f1": 0.4798,
+      "all_f1": 0.7147
+    },
+    {
+      "feature": "OUT_PKTS",
+      "heldout_f1": 0.7098,
+      "within_f1": 0.4694,
+      "all_f1": 0.7107
+    },
+    {
+      "feature": "OUT_BYTES",
+      "heldout_f1": 0.6847,
+      "within_f1": 0.4578,
+      "all_f1": 0.6854
+    },
+    {
+      "feature": "TCP_WIN_MAX_OUT",
+      "heldout_f1": 0.6804,
+      "within_f1": 0.4486,
+      "all_f1": 0.6813
+    }
+  ]
+}

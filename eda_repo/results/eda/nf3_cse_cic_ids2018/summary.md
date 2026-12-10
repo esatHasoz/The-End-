@@ -1,6 +1,6 @@
 # EDA summary: nf3_cse_cic_ids2018
 
-- EDA version: `eda-v2`, seed 42
+- EDA version: `eda-v3`, seed 42
 - Family: netflow_v3, label column `Attack`, benign label `Benign`
 - Rows: 2,011,291 loaded, 2,011,291 with a valid label, 1,889,737 after cleaning
 - Duplicate rows (features + label): 121,554 (removed)
@@ -42,25 +42,27 @@
 
 Binary (clean): {'benign': 1663434, 'attack': 226303, 'attack_pct': 11.9754}
 
-## Time split
+## Split
 
-| class | n | train | val | test | gap | method | ok |
-|---|---|---|---|---|---|---|---|
-| Benign | 1,663,434 | 1,164,403 | 249,515 | 232,882 | 16,634 | time_order | 1 |
-| Bot | 18,888 | 13,221 | 2,833 | 2,646 | 188 | time_order | 1 |
-| Brute_Force_-Web | 138 | 91 | 19 | 16 | 12 | time_blocks | 0 |
-| Brute_Force_-XSS | 16 | 5 | 4 | 3 | 4 | time_blocks | 0 |
-| DDOS_attack-HOIC | 103,389 | 72,372 | 15,508 | 14,477 | 1,032 | time_order | 1 |
-| DDOS_attack-LOIC-UDP | 328 | 221 | 46 | 47 | 14 | time_blocks | 0 |
-| DDoS_attacks-LOIC-HTTP | 28,559 | 19,991 | 4,283 | 4,001 | 284 | time_order | 1 |
-| DoS_attacks-GoldenEye | 5,809 | 4,066 | 871 | 814 | 58 | time_order | 1 |
-| DoS_attacks-Hulk | 10,006 | 7,004 | 1,500 | 1,402 | 100 | time_order | 1 |
-| DoS_attacks-SlowHTTPTest | 7,654 | 5,357 | 1,148 | 1,073 | 76 | time_order | 1 |
-| DoS_attacks-Slowloris | 2,548 | 1,783 | 382 | 359 | 24 | time_order | 1 |
-| FTP-BruteForce | 13,332 | 9,332 | 1,999 | 1,869 | 132 | time_order | 1 |
-| Infilteration | 17,699 | 12,389 | 2,654 | 2,480 | 176 | time_order | 1 |
-| SQL_Injection | 19 | 5 | 6 | 4 | 4 | time_blocks | 0 |
-| SSH-Bruteforce | 17,918 | 12,542 | 2,687 | 2,511 | 178 | time_order | 1 |
+Split info: {'method': 'episode', 'episode_gap_min': 30, 'buffer_min': 5, 'test_benign_share_target': 0.15, 'single_episode_policy': 'within', 'episodes': 21, 'attack_segments': 14, 'segments': 30, 'test_segments': 3, 'degenerate': False, 'benign_test_share': 0.2007, 'heldout_rows': 343676, 'within_test_rows': 25219, 'heldout_attack_rows': 9888, 'heldout_benign_rows': 333788}
+
+| class | n | train | val | test_heldout | test_within | gap | segments | major_segments | test_segments | method | ok | heldout_ok |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Benign | 1,663,434 | 1,081,500 | 231,854 | 333,788 | 0 | 16,292 | 30 | 30 | 3 | segments | 1 | 1 |
+| Bot | 18,888 | 13,221 | 2,833 | 0 | 2,646 | 188 | 1 | 1 | 1 | within_episode | 1 | 0 |
+| Brute_Force_-Web | 138 | 91 | 19 | 0 | 16 | 12 | 1 | 1 | 0 | within_episode_blocks | 0 | 0 |
+| Brute_Force_-XSS | 16 | 5 | 4 | 0 | 3 | 4 | 1 | 0 | 0 | within_episode_blocks | 0 | 0 |
+| DDOS_attack-HOIC | 103,389 | 72,372 | 15,508 | 0 | 14,477 | 1,032 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| DDOS_attack-LOIC-UDP | 328 | 220 | 45 | 0 | 45 | 18 | 1 | 1 | 0 | within_episode_blocks | 0 | 0 |
+| DDoS_attacks-LOIC-HTTP | 28,559 | 23,210 | 5,004 | 204 | 0 | 141 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| DoS_attacks-GoldenEye | 5,809 | 4,066 | 871 | 0 | 814 | 58 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| DoS_attacks-Hulk | 10,006 | 7,004 | 1,500 | 0 | 1,402 | 100 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| DoS_attacks-SlowHTTPTest | 7,654 | 5,357 | 1,148 | 0 | 1,073 | 76 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| DoS_attacks-Slowloris | 2,548 | 1,783 | 382 | 0 | 359 | 24 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| FTP-BruteForce | 13,332 | 9,332 | 1,999 | 0 | 1,869 | 132 | 1 | 1 | 0 | within_episode | 1 | 0 |
+| Infilteration | 17,699 | 6,561 | 1,414 | 9,684 | 0 | 40 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| SQL_Injection | 19 | 6 | 5 | 0 | 4 | 4 | 1 | 0 | 0 | within_episode_blocks | 0 | 0 |
+| SSH-Bruteforce | 17,918 | 12,542 | 2,687 | 0 | 2,511 | 178 | 1 | 1 | 0 | within_episode | 1 | 0 |
 
 Time ranges: {'train': ['2018-02-14 12:28:08.390000', '2018-03-02 18:28:03.472000'], 'val': ['2018-02-14 15:10:15.668000', '2018-03-02 19:34:59.870000'], 'test': ['2018-02-14 15:29:39.745000', '2018-03-02 20:04:25.247000']}
 
@@ -77,29 +79,29 @@ Time ranges: {'train': ['2018-02-14 12:28:08.390000', '2018-03-02 18:28:03.47200
 
 | feature | score | auroc | auroc_tree | direction | is_port | suspicious |
 |---|---|---|---|---|---|---|
-| LONGEST_FLOW_PKT | 0.9614 | 0.64 | 0.9614 | + | 0 | 1 |
-| TCP_WIN_MAX_OUT | 0.9365 | 0.6307 | 0.9365 | + | 0 | 0 |
-| OUT_BYTES | 0.9361 | 0.6356 | 0.9361 | + | 0 | 0 |
-| L7_PROTO | 0.934 | 0.5108 | 0.934 | - | 0 | 0 |
-| L4_DST_PORT | 0.9333 | 0.5434 | 0.9333 | - | 1 | 0 |
-| IN_BYTES | 0.9261 | 0.6106 | 0.9261 | + | 0 | 0 |
-| NUM_PKTS_UP_TO_128_BYTES | 0.9184 | 0.6384 | 0.9184 | + | 0 | 0 |
-| TCP_WIN_MAX_IN | 0.9166 | 0.8778 | 0.9166 | + | 0 | 0 |
-| SERVER_TCP_FLAGS | 0.8997 | 0.7518 | 0.8997 | + | 0 | 0 |
-| MAX_TTL | 0.8968 | 0.5636 | 0.8968 | + | 0 | 0 |
-| MIN_TTL | 0.8965 | 0.5639 | 0.8965 | + | 0 | 0 |
-| IN_PKTS | 0.888 | 0.6152 | 0.888 | + | 0 | 0 |
-| OUT_PKTS | 0.8867 | 0.6308 | 0.8867 | + | 0 | 0 |
-| TCP_FLAGS | 0.859 | 0.7717 | 0.859 | + | 0 | 0 |
-| DURATION_OUT | 0.8554 | 0.58 | 0.8554 | + | 0 | 0 |
+| LONGEST_FLOW_PKT | 0.9748 | 0.6526 | 0.9748 | + | 0 | 1 |
+| L4_DST_PORT | 0.9502 | 0.5445 | 0.9502 | - | 1 | 1 |
+| OUT_BYTES | 0.9489 | 0.6474 | 0.9489 | + | 0 | 0 |
+| TCP_WIN_MAX_OUT | 0.9481 | 0.6428 | 0.9481 | + | 0 | 0 |
+| L7_PROTO | 0.9448 | 0.5014 | 0.9448 | - | 0 | 0 |
+| IN_BYTES | 0.9399 | 0.6207 | 0.9399 | + | 0 | 0 |
+| NUM_PKTS_UP_TO_128_BYTES | 0.9298 | 0.6473 | 0.9298 | + | 0 | 0 |
+| TCP_WIN_MAX_IN | 0.928 | 0.891 | 0.928 | + | 0 | 0 |
+| SERVER_TCP_FLAGS | 0.9167 | 0.765 | 0.9167 | + | 0 | 0 |
+| MAX_TTL | 0.9075 | 0.5726 | 0.9075 | + | 0 | 0 |
+| MIN_TTL | 0.9074 | 0.5729 | 0.9074 | + | 0 | 0 |
+| IN_PKTS | 0.9004 | 0.6249 | 0.9004 | + | 0 | 0 |
+| OUT_PKTS | 0.8975 | 0.6392 | 0.8975 | + | 0 | 0 |
+| DURATION_OUT | 0.8715 | 0.5892 | 0.8715 | + | 0 | 0 |
+| TCP_FLAGS | 0.8703 | 0.7895 | 0.8703 | + | 0 | 0 |
 
 ## Correlated groups (train, Spearman)
 
 - DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER, PROTOCOL
 - DURATION_IN, FLOW_DURATION_MILLISECONDS, SRC_TO_DST_IAT_AVG, SRC_TO_DST_IAT_MAX
 - ICMP_IPV4_TYPE, ICMP_TYPE, RETRANSMITTED_IN_BYTES, RETRANSMITTED_IN_PKTS
-- IN_PKTS, NUM_PKTS_UP_TO_128_BYTES, OUT_PKTS
 - DST_TO_SRC_IAT_AVG, DST_TO_SRC_IAT_MAX, DURATION_OUT
+- IN_PKTS, NUM_PKTS_UP_TO_128_BYTES
 - CLIENT_TCP_FLAGS, TCP_FLAGS
 - MAX_TTL, MIN_TTL
 - DST_TO_SRC_SECOND_BYTES, SRC_TO_DST_SECOND_BYTES
@@ -107,10 +109,10 @@ Time ranges: {'train': ['2018-02-14 12:28:08.390000', '2018-03-02 18:28:03.47200
 
 ## Sampling
 
-- train cap per class: 200000, rows 1,322,782 -> 358,379
-- val cap per class: 50000, rows 283,455 -> 83,940
-- test: not sampled, 264,584 rows
+- train cap per class: 200000, rows 1,237,270 -> 355,770
+- val cap per class: 50000, rows 265,273 -> 83,419
+- test: not sampled, 368,895 rows
 
 ## Injected spurious feature
 
-- Agreement with the binary label per split: {'train': 0.99, 'val': 0.9899, 'test': 0.7889} (train/val should be about the strength, test label-independent)
+- Agreement with the binary label per split: {'train': 0.99, 'val': 0.99, 'test': 0.8034} (train/val should be about the strength, test label-independent)

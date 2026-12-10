@@ -1,0 +1,6 @@
+method,TP,FN,FP,TN,recall_when_used,false_alarm_when_unused,median_rank_when_used
+model,5,1,1,9,0.8333333333333334,0.1,1.5
+shap,4,2,2,8,0.6666666666666666,0.2,1.0
+permutation,5,1,1,9,0.8333333333333334,0.1,1.0
+lime_disc,4,0,0,4,1.0,0.0,1.0
+lime_cont,3,1,2,2,0.75,0.5,1.0

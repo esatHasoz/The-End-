@@ -1,0 +1,254 @@
+{
+  "dataset": "nf3_cse_cic_ids2018",
+  "run": "multiclass_no_fingerprint",
+  "task": "multiclass",
+  "variant": "no_fingerprint",
+  "policy": "main",
+  "model": "rf",
+  "version": "a5-v1.2",
+  "explain_split": "val",
+  "n_val": 81171,
+  "n_sample": 2061,
+  "n_features": 40,
+  "classes": [
+    "Benign",
+    "Bot",
+    "Brute_Force_-Web",
+    "DDOS_attack-HOIC",
+    "DDOS_attack-LOIC-UDP",
+    "DDoS_attacks-LOIC-HTTP",
+    "DoS_attacks-GoldenEye",
+    "DoS_attacks-Hulk",
+    "DoS_attacks-Slowloris",
+    "FTP-BruteForce",
+    "Infilteration",
+    "SSH-Bruteforce"
+  ],
+  "sample_label_counts": {
+    "FTP-BruteForce": 200,
+    "SSH-Bruteforce": 200,
+    "DoS_attacks-GoldenEye": 200,
+    "DoS_attacks-Slowloris": 200,
+    "DoS_attacks-Hulk": 200,
+    "DDoS_attacks-LOIC-HTTP": 200,
+    "DDOS_attack-HOIC": 200,
+    "Benign": 200,
+    "Infilteration": 200,
+    "Bot": 200,
+    "DDOS_attack-LOIC-UDP": 45,
+    "Brute_Force_-Web": 16
+  },
+  "sample_f1": 0.8834939471251873,
+  "has_cue": false,
+  "shap_rows": 280,
+  "permutation_rows": 901,
+  "lime_rows": 108,
+  "lime_background": 756,
+  "methods": [
+    "lime_cont",
+    "lime_disc",
+    "model",
+    "permutation",
+    "shap"
+  ],
+  "faithfulness": [
+    {
+      "method": "model",
+      "k": 5,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.5618498993523457,
+      "drop_random": 0.11677217984694126,
+      "faithfulness": 0.4450777195054045
+    },
+    {
+      "method": "model",
+      "k": 10,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.719826485386131,
+      "drop_random": 0.3168811526398443,
+      "faithfulness": 0.40294533274628674
+    },
+    {
+      "method": "shap",
+      "k": 5,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.4252686560982086,
+      "drop_random": 0.07555181214769828,
+      "faithfulness": 0.3497168439505103
+    },
+    {
+      "method": "shap",
+      "k": 10,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.7916135093383119,
+      "drop_random": 0.34017393226912684,
+      "faithfulness": 0.451439577069185
+    },
+    {
+      "method": "permutation",
+      "k": 5,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.5299449477493754,
+      "drop_random": 0.052252923389207506,
+      "faithfulness": 0.4776920243601679
+    },
+    {
+      "method": "permutation",
+      "k": 10,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.7080523702101063,
+      "drop_random": 0.2069962329756625,
+      "faithfulness": 0.5010561372344438
+    },
+    {
+      "method": "lime_disc",
+      "k": 5,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.38699346311856747,
+      "drop_random": 0.11316420555273576,
+      "faithfulness": 0.2738292575658317
+    },
+    {
+      "method": "lime_disc",
+      "k": 10,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.7954140257119325,
+      "drop_random": 0.29466045804118324,
+      "faithfulness": 0.5007535676707493
+    },
+    {
+      "method": "lime_cont",
+      "k": 5,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.32164406710638127,
+      "drop_random": 0.1037142427508951,
+      "faithfulness": 0.2179298243554862
+    },
+    {
+      "method": "lime_cont",
+      "k": 10,
+      "base_f1": 0.8834939471251873,
+      "drop_top": 0.787584047697594,
+      "drop_random": 0.42560089478812324,
+      "faithfulness": 0.3619831529094708
+    }
+  ],
+  "agreement": [
+    {
+      "a": "lime_cont",
+      "b": "lime_disc",
+      "spearman": 0.7833020637898687,
+      "top10_overlap": 0.6
+    },
+    {
+      "a": "lime_cont",
+      "b": "model",
+      "spearman": 0.6337711069418387,
+      "top10_overlap": 0.5
+    },
+    {
+      "a": "lime_cont",
+      "b": "permutation",
+      "spearman": 0.36804578452618025,
+      "top10_overlap": 0.4
+    },
+    {
+      "a": "lime_cont",
+      "b": "shap",
+      "spearman": 0.6347091932457787,
+      "top10_overlap": 0.5
+    },
+    {
+      "a": "lime_disc",
+      "b": "model",
+      "spearman": 0.825515947467167,
+      "top10_overlap": 0.7
+    },
+    {
+      "a": "lime_disc",
+      "b": "permutation",
+      "spearman": 0.5103668284023504,
+      "top10_overlap": 0.4
+    },
+    {
+      "a": "lime_disc",
+      "b": "shap",
+      "spearman": 0.8454033771106942,
+      "top10_overlap": 0.7
+    },
+    {
+      "a": "model",
+      "b": "permutation",
+      "spearman": 0.7253963818395172,
+      "top10_overlap": 0.6
+    },
+    {
+      "a": "model",
+      "b": "shap",
+      "spearman": 0.9720450281425893,
+      "top10_overlap": 0.8
+    },
+    {
+      "a": "permutation",
+      "b": "shap",
+      "spearman": 0.7368421085058935,
+      "top10_overlap": 0.6
+    }
+  ],
+  "split_half": {
+    "shap": {
+      "spearman": 0.9979362101313323,
+      "top10_overlap": 1.0
+    },
+    "permutation": {
+      "spearman": 0.5810226421345065,
+      "top10_overlap": 0.7
+    },
+    "lime_disc": {
+      "spearman": 0.9677298311444654,
+      "top10_overlap": 0.9
+    },
+    "lime_cont": {
+      "spearman": 0.9559099437148219,
+      "top10_overlap": 0.9
+    }
+  },
+  "fingerprint_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0,
+    "lime_disc": 0.0,
+    "lime_cont": 0.0
+  },
+  "shortcut_share": {
+    "model": 0.07307539078986315,
+    "shap": 0.06772419685414365,
+    "permutation": 0.16652580164778796,
+    "lime_disc": 0.03557122128760048,
+    "lime_cont": 0.037607477774832844
+  },
+  "n_fingerprint_features": 0,
+  "n_shortcut_features": 1,
+  "local_stability": {
+    "eps": 0.025,
+    "prediction_change_rate": 0.03333333333333333,
+    "fixed_features": 14,
+    "perturbed_features": 26,
+    "flip_features": {},
+    "spearman_mean": 0.9587958758584751,
+    "spearman_median": 0.977579737335835,
+    "top10_overlap_mean": 0.8983333333333334,
+    "rows": 60
+  },
+  "timing_s": {
+    "shap": 248.61,
+    "permutation": 5.78,
+    "lime": 5.64,
+    "faithfulness": 1.65,
+    "local_stability": 106.68
+  },
+  "warnings": [
+    "SHAP süre sınırı (240s): 291 satırdan 280 satır açıklandı"
+  ],
+  "total_s": 369.0
+}

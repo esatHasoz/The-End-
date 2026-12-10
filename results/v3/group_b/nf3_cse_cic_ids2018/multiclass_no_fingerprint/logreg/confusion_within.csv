@@ -1,0 +1,13 @@
+,Benign,Bot,Brute_Force_-Web,DDOS_attack-HOIC,DDOS_attack-LOIC-UDP,DDoS_attacks-LOIC-HTTP,DoS_attacks-GoldenEye,DoS_attacks-Hulk,DoS_attacks-Slowloris,FTP-BruteForce,Infilteration,SSH-Bruteforce
+Benign,192655,56,5235,11,6,209,1004,53,235,3,134312,9
+Bot,3,2628,15,0,0,0,0,0,0,0,0,0
+Brute_Force_-Web,2,0,14,0,0,0,0,0,0,0,0,0
+DDOS_attack-HOIC,2,0,259,14061,0,0,142,0,13,0,0,0
+DDOS_attack-LOIC-UDP,0,0,0,0,45,0,0,0,0,0,0,0
+DDoS_attacks-LOIC-HTTP,0,0,0,0,0,0,0,0,0,0,0,0
+DoS_attacks-GoldenEye,0,0,3,0,0,0,810,0,1,0,0,0
+DoS_attacks-Hulk,0,0,0,0,0,0,3,1398,1,0,0,0
+DoS_attacks-Slowloris,32,0,14,0,0,0,30,0,283,0,0,0
+FTP-BruteForce,0,0,0,0,0,0,0,0,0,1869,0,0
+Infilteration,0,0,0,0,0,0,0,0,0,0,0,0
+SSH-Bruteforce,0,0,3,0,0,0,0,0,0,0,0,2508

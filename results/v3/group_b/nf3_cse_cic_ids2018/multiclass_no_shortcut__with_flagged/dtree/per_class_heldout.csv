@@ -1,0 +1,14 @@
+class,precision,recall,f1,support
+Benign,0.985620146158134,0.8634762184380504,0.9205140120502514,333788
+Bot,0.0,0.0,0.0,0
+Brute_Force_-Web,0.0,0.0,0.0,0
+DDOS_attack-HOIC,0.0,0.0,0.0,0
+DDOS_attack-LOIC-UDP,0.0,0.0,0.0,0
+DDoS_attacks-LOIC-HTTP,0.8827586206896552,0.6274509803921569,0.7335243553008596,204
+DoS_attacks-GoldenEye,0.0,0.0,0.0,0
+DoS_attacks-Hulk,0.0,0.0,0.0,0
+DoS_attacks-SlowHTTPTest,0.0,0.0,0.0,0
+DoS_attacks-Slowloris,0.0,0.0,0.0,0
+FTP-BruteForce,0.0,0.0,0.0,0
+Infilteration,0.10668501769563507,0.56030565881867,0.17924154334038056,9684
+SSH-Bruteforce,0.0,0.0,0.0,0

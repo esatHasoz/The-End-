@@ -1,6 +1,6 @@
 # EDA summary: nf3_unsw_nb15
 
-- EDA version: `eda-v2`, seed 42
+- EDA version: `eda-v3`, seed 42
 - Family: netflow_v3, label column `Attack`, benign label `Benign`
 - Rows: 2,365,424 loaded, 2,365,424 with a valid label, 2,139,427 after cleaning
 - Duplicate rows (features + label): 225,997 (removed)
@@ -11,7 +11,7 @@
 
 ## Warnings
 
-- Classes with fewer than 50 rows in a split: Worms.
+- Classes with fewer than 50 rows in a split: Analysis, Shellcode, Worms.
 
 ## Data quality
 
@@ -37,24 +37,26 @@
 
 Binary (clean): {'benign': 2024460, 'attack': 114967, 'attack_pct': 5.3737}
 
-## Time split
+## Split
 
-| class | n | train | val | test | gap | method | ok |
-|---|---|---|---|---|---|---|---|
-| Analysis | 1,226 | 858 | 183 | 173 | 12 | time_order | 1 |
-| Backdoor | 4,621 | 3,234 | 693 | 648 | 46 | time_order | 1 |
-| Benign | 2,024,460 | 1,417,122 | 303,669 | 283,425 | 20,244 | time_order | 1 |
-| DoS | 5,945 | 4,161 | 891 | 835 | 58 | time_order | 1 |
-| Exploits | 42,651 | 29,855 | 6,397 | 5,973 | 426 | time_order | 1 |
-| Fuzzers | 33,044 | 23,130 | 4,956 | 4,628 | 330 | time_order | 1 |
-| Generic | 8,066 | 5,646 | 1,209 | 1,131 | 80 | time_order | 1 |
-| Reconnaissance | 16,878 | 11,814 | 2,531 | 2,365 | 168 | time_order | 1 |
-| Shellcode | 2,378 | 1,664 | 356 | 336 | 22 | time_order | 1 |
-| Worms | 158 | 109 | 19 | 18 | 12 | time_blocks | 0 |
+Split info: {'method': 'episode', 'episode_gap_min': 30, 'buffer_min': 5, 'test_benign_share_target': 0.15, 'single_episode_policy': 'within', 'episodes': 23, 'attack_segments': 2, 'segments': 10, 'test_segments': 1, 'degenerate': False, 'benign_test_share': 0.5125, 'heldout_rows': 1132338, 'within_test_rows': 666, 'heldout_attack_rows': 94822, 'heldout_benign_rows': 1037516}
 
-Time ranges: {'train': ['2015-01-22 11:49:41', '2015-02-18 12:12:54.109000'], 'val': ['2015-02-18 04:38:03.180000', '2015-02-18 12:24:20.384000'], 'test': ['2015-02-18 01:48:22.716000', '2015-02-18 12:29:24.927000']}
+| class | n | train | val | test_heldout | test_within | gap | segments | major_segments | test_segments | method | ok | heldout_ok |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Analysis | 1,226 | 219 | 47 | 959 | 0 | 1 | 2 | 2 | 1 | heldout_segments+within_val | 0 | 1 |
+| Backdoor | 4,621 | 3,234 | 693 | 0 | 648 | 46 | 2 | 1 | 1 | within_episode | 1 | 0 |
+| Benign | 2,024,460 | 807,843 | 174,167 | 1,037,516 | 0 | 4,934 | 10 | 10 | 1 | segments | 1 | 1 |
+| DoS | 5,945 | 508 | 109 | 5,325 | 0 | 3 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| Exploits | 42,651 | 4,579 | 987 | 37,058 | 0 | 27 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| Fuzzers | 33,044 | 4,849 | 1,045 | 27,121 | 0 | 29 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| Generic | 8,066 | 476 | 103 | 7,485 | 0 | 2 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| Reconnaissance | 16,878 | 1,721 | 371 | 14,776 | 0 | 10 | 2 | 2 | 1 | heldout_segments+within_val | 1 | 1 |
+| Shellcode | 2,378 | 230 | 49 | 2,098 | 0 | 1 | 2 | 2 | 1 | heldout_segments+within_val | 0 | 1 |
+| Worms | 158 | 109 | 19 | 0 | 18 | 12 | 2 | 1 | 1 | within_episode_blocks | 0 | 0 |
 
-**Classes with too few rows in a split:** Worms
+Time ranges: {'train': ['2015-01-22 11:49:41', '2015-02-18 12:12:54.109000'], 'val': ['2015-01-22 13:08:53.547000', '2015-02-18 12:24:20.384000'], 'test': ['2015-02-18 00:23:27.843000', '2015-02-18 12:29:24.927000']}
+
+**Classes with too few rows in a split:** Analysis, Shellcode, Worms
 
 ## Identifier and leakage columns
 
@@ -67,41 +69,39 @@ Time ranges: {'train': ['2015-01-22 11:49:41', '2015-02-18 12:12:54.109000'], 'v
 
 | feature | score | auroc | auroc_tree | direction | is_port | suspicious |
 |---|---|---|---|---|---|---|
-| MAX_TTL | 1 | 0.9986 | 1 | + | 0 | 1 |
-| MIN_TTL | 1 | 0.9986 | 1 | + | 0 | 1 |
-| MIN_IP_PKT_LEN | 0.9995 | 0.9959 | 0.9995 | - | 0 | 1 |
-| SHORTEST_FLOW_PKT | 0.9816 | 0.8459 | 0.9816 | - | 0 | 1 |
-| TCP_WIN_MAX_OUT | 0.9726 | 0.6563 | 0.9726 | + | 0 | 1 |
-| SERVER_TCP_FLAGS | 0.9639 | 0.8475 | 0.9639 | - | 0 | 1 |
-| TCP_WIN_MAX_IN | 0.9624 | 0.5087 | 0.9624 | - | 0 | 1 |
-| DST_TO_SRC_AVG_THROUGHPUT | 0.9569 | 0.9569 | 0.9547 | - | 0 | 1 |
-| SRC_TO_DST_SECOND_BYTES | 0.9418 | 0.9129 | 0.9418 | - | 0 | 0 |
-| OUT_BYTES | 0.8821 | 0.815 | 0.8821 | - | 0 | 0 |
-| OUT_PKTS | 0.8816 | 0.8019 | 0.8816 | - | 0 | 0 |
-| DST_TO_SRC_SECOND_BYTES | 0.881 | 0.8467 | 0.881 | - | 0 | 0 |
-| L7_PROTO | 0.8738 | 0.742 | 0.8738 | - | 0 | 0 |
-| DST_TO_SRC_IAT_MAX | 0.8711 | 0.6435 | 0.8711 | + | 0 | 0 |
-| NUM_PKTS_UP_TO_128_BYTES | 0.8668 | 0.7765 | 0.8668 | - | 0 | 0 |
+| MIN_TTL | 1 | 0.9981 | 1 | + | 0 | 1 |
+| MAX_TTL | 1 | 0.9981 | 1 | + | 0 | 1 |
+| MIN_IP_PKT_LEN | 0.9995 | 0.9965 | 0.9995 | - | 0 | 1 |
+| SHORTEST_FLOW_PKT | 0.9764 | 0.8721 | 0.9764 | - | 0 | 1 |
+| TCP_WIN_MAX_OUT | 0.9728 | 0.6643 | 0.9728 | + | 0 | 1 |
+| SERVER_TCP_FLAGS | 0.9662 | 0.8594 | 0.9662 | - | 0 | 1 |
+| TCP_WIN_MAX_IN | 0.965 | 0.5151 | 0.965 | - | 0 | 1 |
+| DST_TO_SRC_AVG_THROUGHPUT | 0.9577 | 0.9577 | 0.9526 | - | 0 | 1 |
+| SRC_TO_DST_SECOND_BYTES | 0.9251 | 0.8786 | 0.9251 | - | 0 | 0 |
+| L7_PROTO | 0.8833 | 0.7503 | 0.8833 | - | 0 | 0 |
+| OUT_PKTS | 0.8824 | 0.8091 | 0.8824 | - | 0 | 0 |
+| DST_TO_SRC_IAT_MAX | 0.8753 | 0.6479 | 0.8753 | + | 0 | 0 |
+| OUT_BYTES | 0.8708 | 0.8255 | 0.8708 | - | 0 | 0 |
+| DST_TO_SRC_SECOND_BYTES | 0.8652 | 0.8161 | 0.8652 | - | 0 | 0 |
+| TCP_FLAGS | 0.8627 | 0.7817 | 0.8627 | - | 0 | 0 |
 
 ## Correlated groups (train, Spearman)
 
-- OUT_BYTES, OUT_PKTS, RETRANSMITTED_OUT_BYTES, RETRANSMITTED_OUT_PKTS
-- SRC_TO_DST_IAT_AVG, SRC_TO_DST_IAT_MAX, SRC_TO_DST_IAT_STDDEV
-- DST_TO_SRC_IAT_AVG, DST_TO_SRC_IAT_MAX, DST_TO_SRC_IAT_STDDEV
-- CLIENT_TCP_FLAGS, TCP_FLAGS
-- DURATION_IN, FLOW_DURATION_MILLISECONDS
-- MAX_TTL, MIN_TTL
+- DST_TO_SRC_IAT_AVG, DST_TO_SRC_IAT_MAX, DST_TO_SRC_IAT_STDDEV, SRC_TO_DST_IAT_AVG, SRC_TO_DST_IAT_MAX, SRC_TO_DST_IAT_STDDEV
+- IN_PKTS, NUM_PKTS_UP_TO_128_BYTES, OUT_PKTS, RETRANSMITTED_OUT_PKTS
+- DURATION_IN, DURATION_OUT, FLOW_DURATION_MILLISECONDS
+- DNS_QUERY_ID, DNS_QUERY_TYPE, DNS_TTL_ANSWER
+- OUT_BYTES, RETRANSMITTED_OUT_BYTES
 - DST_TO_SRC_AVG_THROUGHPUT, SRC_TO_DST_SECOND_BYTES
 - DST_TO_SRC_SECOND_BYTES, SRC_TO_DST_AVG_THROUGHPUT
 - ICMP_IPV4_TYPE, ICMP_TYPE
-- DNS_QUERY_ID, DNS_QUERY_TYPE
 
 ## Sampling
 
-- train cap per class: 200000, rows 1,497,593 -> 280,471
-- val cap per class: 50000, rows 320,904 -> 67,235
-- test: not sampled, 299,532 rows
+- train cap per class: 200000, rows 823,768 -> 215,925
+- val cap per class: 50000, rows 177,590 -> 53,423
+- test: not sampled, 1,133,004 rows
 
 ## Injected spurious feature
 
-- Agreement with the binary label per split: {'train': 0.99, 'val': 0.9897, 'test': 0.8989} (train/val should be about the strength, test label-independent)
+- Agreement with the binary label per split: {'train': 0.9899, 'val': 0.9903, 'test': 0.8995} (train/val should be about the strength, test label-independent)
