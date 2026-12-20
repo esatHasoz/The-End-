@@ -20,8 +20,9 @@ VIEW_LABELS = {"heldout": "Held-out (dürüst)", "within": "Within-episode (iyim
 VIEW_TITLE = {"heldout": "held-out test", "within": "within-episode test", "all": "tüm test"}
 POLICY_COLORS = {"main": "#257de0", "with_flagged": "#f47230"}
 POLICY_LABELS = {"main": "Şüpheli etiketler çıkarılmış", "with_flagged": "Şüpheli etiketler dahil"}
-MODEL_ORDER = ["logreg", "dtree", "rf", "lightgbm"]
-MODEL_LABELS = {"logreg": "Log. Reg.", "dtree": "Karar ağacı", "rf": "Random Forest", "lightgbm": "LightGBM"}
+MODEL_ORDER = ["logreg", "dtree", "rf", "lightgbm", "ebm", "mlp", "iforest"]
+MODEL_LABELS = {"logreg": "Log. Reg.", "dtree": "Karar ağacı", "rf": "Random Forest", "lightgbm": "LightGBM",
+                "ebm": "EBM", "mlp": "Sinir ağı (MLP)", "iforest": "Isolation Forest"}
 METRICS = [("f1_macro", "Macro-F1 (yüksek iyi)"), ("mcc", "MCC (yüksek iyi)"), ("fpr", "Benign'e yanlış alarm, FPR (düşük iyi)")]
 SEQ = "Blues"
 
@@ -62,7 +63,8 @@ def fig_variants(df, out, view="heldout"):
     sub = df[df["policy"] == "main"] if "policy" in df.columns else df
     for (ds, task), d in sub.groupby(["dataset", "task"]):
         variants = [v for v in VARIANT_COLORS if v in set(d["variant"])]
-        fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
+        n_models = len([m for m in MODEL_ORDER if m in set(d["model"])])
+        fig, axes = plt.subplots(1, 3, figsize=(15 + 2.6 * max(n_models - 4, 0), 4.2))
         for ax, (m, title) in zip(axes, METRICS):
             if m not in d.columns:
                 ax.axis("off")

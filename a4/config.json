@@ -69,6 +69,67 @@
       "early_stopping_rounds": 50
     }
   },
+  "a6_models": {
+    "ebm": {
+      "class_weight": "balanced",
+      "max_weight_ratio": 100,
+      "n_jobs": -1,
+      "grid": {
+        "interactions": [
+          0,
+          10
+        ]
+      }
+    },
+    "mlp": {
+      "scale": true,
+      "transform": "signed_log1p",
+      "class_weight": "balanced",
+      "max_weight_ratio": 100,
+      "max_iter": 200,
+      "early_stopping": true,
+      "batch_size": 512,
+      "grid": {
+        "hidden_layer_sizes": [
+          [
+            64
+          ],
+          [
+            128,
+            64
+          ]
+        ],
+        "alpha": [
+          0.0001,
+          0.001
+        ]
+      }
+    },
+    "iforest": {
+      "tasks": [
+        "binary"
+      ],
+      "threshold_fpr": 0.01,
+      "n_jobs": -1,
+      "grid": {
+        "n_estimators": [
+          200
+        ],
+        "max_samples": [
+          256,
+          1024
+        ]
+      }
+    }
+  },
+  "a6_notes": {
+    "sample": "A6 modelleri A4 ile aynı train/val örneklemiyle eğitilir (export'taki sample_index, seed 42); ek alt örnekleme yok",
+    "class_weight": "ebm ve mlp: balanced ağırlıklar sample_weight olarak verilir; max_weight_ratio 100 ile hiçbir satırın ağırlığı ortalamanın 100 katını geçmez (kırpılıp ortalama 1'e normalize edilir). Sebep: nadir sınıflarda balanced ağırlık 4000 kata çıkabiliyor, mini-batch ile öğrenen MLP'de tek satır gradyanı patlatabilir; EBM'de tutarlılık için aynısı. A4'teki LR/DT/RF/LGBM kırpılmamış balanced kullanır",
+    "ebm": "interpret (interpret-core) 0.7.8; interactions 0 ve 10 denenir, val macro-F1 ile seçilir",
+    "mlp": "LR ile aynı ön işleme (signed_log1p + standartlaştırma); erken durdurma train'in %10'u ile",
+    "iforest": "sadece binary; sadece benign train satırlarıyla eğitilir; eşik benign val satırlarında FPR %1; skor = -score_samples; predict_proba = sigmoid((skor - eşik) / IQR)",
+    "run": "python -m a4.run --config a4/config.json --model-set a6_models ..."
+  },
   "selection_metric": "macro_f1 (val)",
   "tasks": [
     "binary",

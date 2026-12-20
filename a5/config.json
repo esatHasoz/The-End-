@@ -1,5 +1,5 @@
 {
-  "version": "a5-v1.2",
+  "version": "a5-v1.3",
   "seed": 42,
   "a4_config": "a4/config.json",
   "explain_split": "val",
@@ -7,27 +7,30 @@
     "explain_split": "Açıklamalar val'de hesaplanır: test'te inj_spurious etiketten bağımsız, val'de train ile aynı ilişki var",
     "uses_cue": "Model ipucunu kullanıyor = aynı heldout testte no_inject ile with_inj_spurious karşılaştırması: ΔF1 >= delta_f1 veya (ΔFPR >= delta_fpr ve Wilson %95 aralıkları ayrık). Heldout değerlendirilemiyorsa 'all' görünümü",
     "local_stability": "Gürültü signed_log1p uzayında, sütunun IQR'ı ile ölçekli; tam sayı ve kategorik sütunlar sabit; tahmin değişim oranı max_change_rate'i aşarsa eps yarıya iner",
-    "out_of_scope": "Seed ile yeniden eğitim stabilitesi ve remove-and-retrain B1'de (ENS 492)"
+    "out_of_scope": "Seed ile yeniden eğitim stabilitesi ve remove-and-retrain B1'de (ENS 492)",
+    "a6_models": "A6 modelleri: ebm için SHAP = EBM'nin kendi toplamsal katkıları (etkileşim terimi feature'lara eşit bölünür); mlp için Kernel SHAP (kernel_background satırlık sınıf dengeli arka plan, kernel_nsamples koalisyon, sabit tohum); iforest için TreeSHAP (anormallik skoru). LIME ebm ve mlp'de de çalışır, iforest'ta çalışmaz."
   },
   "tasks": ["binary", "multiclass"],
   "variants": ["no_inject", "with_inj_spurious", "no_fingerprint", "no_shortcut"],
   "policies": ["main"],
-  "models": ["logreg", "dtree", "rf", "lightgbm"],
+  "models": ["logreg", "dtree", "rf", "lightgbm", "ebm", "mlp", "iforest"],
   "methods": ["model", "shap", "permutation", "lime"],
   "sample": {
     "rows": 1000,
     "min_per_class": 200
   },
   "shap": {
-    "rows": {"logreg": 1000, "dtree": 1000, "rf": 300, "lightgbm": 1000},
-    "time_budget_s": 240
+    "rows": {"logreg": 1000, "dtree": 1000, "rf": 300, "lightgbm": 1000, "ebm": 1000, "mlp": 200, "iforest": 500},
+    "time_budget_s": 240,
+    "kernel_background": 50,
+    "kernel_nsamples": "auto"
   },
   "permutation": {
     "rows": 1000,
     "n_repeats": 3
   },
   "lime": {
-    "models": ["rf", "lightgbm"],
+    "models": ["rf", "lightgbm", "ebm", "mlp"],
     "rows": 100,
     "num_samples": 1000,
     "background_per_class": 100,
@@ -43,7 +46,7 @@
   "topk": 10,
   "cue_detect_rank": 3,
   "local_stability": {
-    "rows": {"logreg": 200, "dtree": 200, "rf": 60, "lightgbm": 200},
+    "rows": {"logreg": 200, "dtree": 200, "rf": 60, "lightgbm": 200, "ebm": 200, "mlp": 40, "iforest": 100},
     "time_budget_s": 90,
     "eps": 0.05,
     "max_change_rate": 0.05,
@@ -62,6 +65,7 @@
     "n_repeats": 2,
     "lime_rows": 20,
     "lime_num_samples": 300,
-    "local_rows": 50
+    "local_rows": 50,
+    "kernel_nsamples": 200
   }
 }

@@ -7,7 +7,10 @@ from a4 import importance as a4importance
 
 from .common import macro_f1
 
-TREE_SHAP = {"dtree", "rf"}
+TREE_SHAP = {"dtree", "rf", "iforest"}
+KERNEL_SHAP = {"mlp"}
+SLOW_SHAP = TREE_SHAP | KERNEL_SHAP
+KERNEL_SETTINGS = {"nsamples": "auto"}
 
 
 def model_importance(name, model, features):
@@ -29,7 +32,19 @@ def _std(vals, binary):
     return vals
 
 
-def shap_values(name, model, A, binary):
+def ebm_contributions(model, A):
+    F = A.shape[1]
+    c = np.asarray(model.eval_terms(A), dtype=np.float32)
+    if c.ndim == 2:
+        c = c[:, :, None]
+    phi = np.zeros((len(A), F, c.shape[2]), dtype=np.float32)
+    for t, term in enumerate(model.term_features_):
+        for f in term:
+            phi[:, f, :] += c[:, t, :] / len(term)
+    return phi
+
+
+def shap_values(name, model, A, binary, background=None):
     F = A.shape[1]
     if name == "lightgbm":
         c = np.asarray(model.booster_.predict(A, pred_contrib=True), dtype=np.float32)
@@ -42,22 +57,39 @@ def shap_values(name, model, A, binary):
         if coef.shape[0] == 1:
             return (A * coef[0])[:, :, None]
         return A[:, :, None] * coef.T[None, :, :]
-    if name in TREE_SHAP:
-        return shap_budget(name, model, A, binary, None)[0]
+    if name == "ebm":
+        return ebm_contributions(model, A)
+    if name in SLOW_SHAP:
+        return shap_budget(name, model, A, binary, None, background=background)[0]
     raise ValueError(name)
 
 
-def shap_budget(name, model, A, binary, budget_s, batch=20):
-    if name not in TREE_SHAP:
-        return shap_values(name, model, A, binary), len(A)
+def _explainer(name, model, background):
     import shap
+    if name == "iforest":
+        return shap.TreeExplainer(model.iforest_), {"check_additivity": False}
+    if name in TREE_SHAP:
+        return shap.TreeExplainer(model), {"check_additivity": False}
+    if name in KERNEL_SHAP:
+        if background is None:
+            raise ValueError(f"{name}: Kernel SHAP için background gerekli")
+        return (shap.KernelExplainer(model.predict_proba, np.asarray(background, dtype=np.float64)),
+                {"nsamples": KERNEL_SETTINGS.get("nsamples", "auto"), "silent": True})
+    raise ValueError(name)
+
+
+def shap_budget(name, model, A, binary, budget_s, batch=20, background=None):
+    if name not in SLOW_SHAP:
+        return shap_values(name, model, A, binary), len(A)
     t0 = time.perf_counter()
     parts = []
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        ex = shap.TreeExplainer(model)
+        ex, kw = _explainer(name, model, background)
         for i in range(0, len(A), batch):
-            parts.append(_std(ex.shap_values(A[i:i + batch], check_additivity=False), binary))
+            if name in KERNEL_SHAP:
+                np.random.seed(i)
+            parts.append(_std(ex.shap_values(A[i:i + batch], **kw), binary))
             if budget_s is not None and time.perf_counter() - t0 > budget_s:
                 break
     phi = np.concatenate(parts, axis=0)

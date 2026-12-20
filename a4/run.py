@@ -18,6 +18,16 @@ from .tune import tune
 warnings.filterwarnings("ignore", category=UserWarning)
 
 
+def _version(*dists):
+    from importlib.metadata import PackageNotFoundError, version
+    for d in dists:
+        try:
+            return version(d)
+        except PackageNotFoundError:
+            continue
+    return None
+
+
 def env_info():
     import lightgbm
     import sklearn
@@ -30,6 +40,7 @@ def env_info():
         "pandas": pd.__version__,
         "sklearn": sklearn.__version__,
         "lightgbm": lightgbm.__version__,
+        "interpret": _version("interpret-core", "interpret"),
         "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
@@ -93,6 +104,9 @@ def run_one(dataset, ds_cfg, splits, task, variant, policy, model_names, cfg, ou
     prepared = {}
     for name in model_names:
         mcfg = cfg["models"][name]
+        if task not in mcfg.get("tasks", [task]):
+            log(f"  ATLANDI {dataset} | {task} | {variant} | {name}: model sadece {mcfg['tasks']} görevinde kullanılır")
+            continue
         scale = name in models.SCALED
         key = (scale, mcfg.get("transform"))
         if key not in prepared:
@@ -164,8 +178,9 @@ def run_one(dataset, ds_cfg, splits, task, variant, policy, model_names, cfg, ou
         pd.DataFrame(grid_rows).to_csv(out / "grid.csv", index=False)
         jdump({"tune_seconds": round(tune_s, 2), "best_fit_seconds": round(best_fit_s, 2),
                "predict_test_seconds": round(pred_s, 2), "grid_size": len(grid_rows)}, out / "runtime.json")
-        jdump({**env_info(), "seed": seed, "config_version": cfg.get("version"), "quick": args.quick,
-               "max_train_rows": args.max_train_rows, "policy": policy, "features": list(Xtr.columns), "classes": classes}, out / "env.json")
+        jdump({**env_info(), "seed": seed, "config_version": cfg.get("version"), "model_set": args.model_set, "quick": args.quick,
+               "max_train_rows": args.max_train_rows, "policy": policy, "features": list(Xtr.columns), "classes": classes,
+               "model_cfg": {k: v for k, v in mcfg.items() if k != "grid"}}, out / "env.json")
         if not args.no_save_models:
             joblib.dump({"model": model, "preprocessor": pp, "classes": classes, "features": list(Xtr.columns)},
                         out / "model.joblib", compress=3)
@@ -192,9 +207,14 @@ def main(argv=None):
     ap.add_argument("--no-save-models", action="store_true", help="model.joblib kaydetme (varsayılan: kaydeder, XAI için gerekli)")
     ap.add_argument("--policies", nargs="+", help="main ve/veya with_flagged")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--model-set", default="models",
+                    help="config'teki model bölümü: models (A4: LR, DT, RF, LightGBM) ya da a6_models (A6: EBM, MLP, IF)")
     args = ap.parse_args(argv)
 
     cfg = data.load_config(args.config)
+    if args.model_set not in cfg:
+        raise SystemExit(f"config'te '{args.model_set}' bölümü yok")
+    cfg = {**cfg, "models": cfg[args.model_set]}
     out_root = Path(args.out)
     out_root.mkdir(parents=True, exist_ok=True)
     log_path = out_root / "run.log"
@@ -209,6 +229,10 @@ def main(argv=None):
     tasks = args.tasks or cfg["tasks"]
     variants = args.variants or cfg["variants"]
     model_names = args.models or list(cfg["models"])
+    unknown = [m for m in model_names if m not in cfg["models"]]
+    if unknown:
+        raise SystemExit(f"'{args.model_set}' bölümünde olmayan model: {unknown}. "
+                         "EBM/MLP/IF için --model-set a6_models ekle.")
     policies = args.policies or cfg.get("label_policies", ["main"])
     for ds in datasets:
         ds_cfg = data.sync_features(args.data_root, ds, cfg["datasets"][ds], log)

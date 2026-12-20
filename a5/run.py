@@ -8,6 +8,8 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from a4 import data as a4data
+
 from . import explain, metrics
 from .common import (INJ, dataset_cfg, discover, feature_flags, fixed_columns, jdump, load_json, load_split,
                      macro_f1, ranks, share, split_half, task_index, task_xy)
@@ -47,10 +49,26 @@ def long_table(glob, features, fp, sc):
     return pd.DataFrame(rows)
 
 
+def trained_with(model_path):
+    env = Path(model_path).parent / "env.json"
+    e = load_json(env) if env.exists() else {}
+    return {k: e.get(k) for k in ("sklearn", "lightgbm", "interpret", "numpy", "python")}
+
+
+def explained_with():
+    import shap
+    import sklearn
+    from a4.run import _version
+    return {"sklearn": sklearn.__version__, "shap": shap.__version__, "interpret": _version("interpret-core", "interpret"),
+            "numpy": np.__version__}
+
+
 def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
     seed = cfg["seed"]
     rng = np.random.default_rng(seed)
-    bundle = joblib.load(r["path"])
+    with warnings.catch_warnings(record=True) as load_warn:
+        warnings.simplefilter("always")
+        bundle = joblib.load(r["path"])
     model, pp, classes, feats = bundle["model"], bundle["preprocessor"], list(bundle["classes"]), list(bundle["features"])
     if r["model"] == "rf" and hasattr(model, "n_jobs"):
         model.n_jobs = 1
@@ -68,6 +86,9 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
 
     A = pp.transform(Xs)
     pred = model.predict(A)
+    kbg = None
+    if name in explain.KERNEL_SHAP:
+        kbg = A[pick(cfg["shap"].get("kernel_background", 50))]
     base_f1 = macro_f1(ys, pred)
     med = pp.transform(pd.DataFrame([[np.nan] * len(pp.columns_)], columns=pp.columns_))[0]
     fp, sc = feature_flags(feats, ds_cfg)
@@ -79,7 +100,8 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
            "policy": r["policy"], "model": name, "version": cfg["version"], "explain_split": cfg["explain_split"],
            "n_val": int(len(y)), "n_sample": int(len(ys)), "n_features": len(feats), "classes": classes,
            "sample_label_counts": pd.Series(ls).value_counts().to_dict(), "sample_f1": base_f1,
-           "has_cue": INJ in feats}
+           "has_cue": INJ in feats, "trained_with": trained_with(r["path"]), "explained_with": explained_with(),
+           "load_warnings": sorted({f"{w.category.__name__}: {str(w.message)[:200]}" for w in load_warn})}
 
     if "model" in methods:
         imp = explain.model_importance(name, model, feats)
@@ -89,7 +111,7 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
     if "shap" in methods:
         t0 = time.perf_counter()
         rows = rng.permutation(pick(st["shap_rows"].get(name, 500)))
-        phi, n_used = explain.shap_budget(name, model, A[rows], binary, cfg["shap"]["time_budget_s"])
+        phi, n_used = explain.shap_budget(name, model, A[rows], binary, cfg["shap"]["time_budget_s"], background=kbg)
         if n_used < len(rows):
             msg = f"SHAP süre sınırı ({cfg['shap']['time_budget_s']}s): {len(rows)} satırdan {n_used} satır açıklandı"
             warn.append(msg)
@@ -205,9 +227,9 @@ def explain_one(r, ds_cfg, val, cfg, st, methods, out, log):
                    f"en çok değiştiren feature'lar: {', '.join(f'{k} {v:.2f}' for k, v in flip.items()) or 'tek başına yok'}")
             warn.append(msg)
             log(f"    UYARI {msg}")
-        pa, n_used = explain.shap_budget(name, model, A[rows], binary, ls_cfg["time_budget_s"])
+        pa, n_used = explain.shap_budget(name, model, A[rows], binary, ls_cfg["time_budget_s"], background=kbg)
         rows, Ap = rows[:n_used], Ap[:n_used]
-        pb = explain.shap_values(name, model, Ap, binary)
+        pb = explain.shap_values(name, model, Ap, binary, background=kbg)
         oidx = np.zeros(len(rows), dtype=int) if binary else pred[rows].astype(int)
         res["local_stability"] = {"eps": eps, "prediction_change_rate": rate, "fixed_features": int(fixed.sum()),
                                   "perturbed_features": int((~fixed).sum()), "flip_features": flip,
@@ -228,7 +250,11 @@ def main(argv=None):
     ap.add_argument("--data-root", default="data/processed")
     ap.add_argument("--config", default="a5/config.json")
     ap.add_argument("--a4-config")
-    ap.add_argument("--out", help="varsayılan: <root>/xai")
+    ap.add_argument("--out", help="varsayılan: <root>/xai (val) ya da <root>/xai_test_<view> (test)")
+    ap.add_argument("--split", choices=("val", "test"),
+                    help="açıklamanın hesaplanacağı split (varsayılan config'teki explain_split, yani val)")
+    ap.add_argument("--view", choices=("heldout", "within", "all"), default="heldout",
+                    help="--split test ile: test görünümü (varsayılan heldout)")
     ap.add_argument("--datasets", nargs="+")
     ap.add_argument("--tasks", nargs="+")
     ap.add_argument("--variants", nargs="+")
@@ -242,7 +268,10 @@ def main(argv=None):
     cfg = load_json(args.config)
     a4cfg = load_json(args.a4_config or cfg["a4_config"])
     root = Path(args.root)
-    out_root = Path(args.out) if args.out else root / "xai"
+    split = args.split or cfg["explain_split"]
+    tag = split if split == "val" else f"test_{args.view}"
+    out_root = Path(args.out) if args.out else root / ("xai" if split == "val" else f"xai_{tag}")
+    cfg = {**cfg, "explain_split": "val" if split == "val" else f"test:{args.view}"}
     out_root.mkdir(parents=True, exist_ok=True)
     log_path = out_root / "run.log"
 
@@ -253,12 +282,19 @@ def main(argv=None):
             f.write(line + "\n")
 
     st = settings(cfg, args.quick)
+    explain.KERNEL_SETTINGS["nsamples"] = (cfg["quick"].get("kernel_nsamples", "auto") if args.quick
+                                           else cfg["shap"].get("kernel_nsamples", "auto"))
     methods = args.methods or cfg["methods"]
     runs = discover(root, args.datasets, args.tasks or cfg["tasks"], args.variants or cfg["variants"],
                     args.policies or cfg["policies"], args.models or cfg["models"])
+    if split == "test":
+        n0 = len(runs)
+        runs = [r for r in runs if r["variant"] != "with_inj_spurious"]
+        if n0 != len(runs):
+            log(f"  test'te sahte ipucu etiketten bağımsız: {n0 - len(runs)} with_inj_spurious koşusu atlandı")
     if not runs:
         raise SystemExit(f"{root} altında model.joblib bulunamadı (a4.run --no-save-models ile mi koşuldu?)")
-    log(f"A5 {cfg['version']} | {len(runs)} koşu | yöntemler {methods} | quick={args.quick}")
+    log(f"A5 {cfg['version']} | {cfg['explain_split']} | {len(runs)} koşu | yöntemler {methods} | quick={args.quick}")
     def finished(r):
         return (out_root / r["dataset"] / r["run"] / r["model"] / "xai.json").exists()
 
@@ -273,9 +309,14 @@ def main(argv=None):
         if not todo:
             log(f"== {ds}: {len(ds_runs)} koşunun hepsi bitmiş, atlandı")
             continue
-        log(f"== {ds}: val yükleniyor ({len(todo)} koşu, {len(ds_runs) - len(todo)} bitmiş)")
+        log(f"== {ds}: {cfg['explain_split']} yükleniyor ({len(todo)} koşu, {len(ds_runs) - len(todo)} bitmiş)")
         ds_cfg = dataset_cfg(a4cfg, args.data_root, ds, log)
-        val = load_split(args.data_root, ds, ds_cfg, cfg["explain_split"])
+        val = load_split(args.data_root, ds, ds_cfg, split)
+        if split == "test":
+            val = a4data.view_frame(val, args.view, ds_cfg)
+            if len(val) == 0:
+                log(f"  {ds}: test'te {args.view} satırı yok, atlandı")
+                continue
         for r in todo:
             i = done + failed + 1
             out = out_root / ds / r["run"] / r["model"]
