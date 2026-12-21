@@ -132,11 +132,40 @@ Sadece kendi grup klasörünü ekle. `model.joblib` dosyaları zaten `.gitignore
 git add results/v3/group_x
 git status
 git commit -m "group_x: A6 modelleri (EBM, MLP, IF) + held-out açıklamalar"
-git pull --rebase origin main
+git pull --rebase --autostash origin main
 git push origin main
 ```
 
-Üç kişi aynı main'e gönderdiği için `git pull --rebase` adımı şart; atlanırsa push reddedilebilir. Her grup sadece kendi klasörünü değiştirdiği için çakışma beklenmez.
+Üç kişi aynı main'e gönderdiği için `git pull --rebase` adımı şart; atlanırsa push reddedilebilir. `--autostash`, commit'lenmemiş yerel değişikliklerin varsa rebase'in reddedilmesini önler. Her grup sadece kendi klasörünü değiştirdiği için çakışma beklenmez.
+
+## 2b. a6-v1.1 (a5-v1.4): açıklama sonuçlarının doğruluğu için üç kural
+
+Bu kurallar yeniden eğitim gerektirmez; sadece `a5.aggregate` ve `a5.plots` değişti. **Her grup**, A6'yı koşmuş olsun ya da olmasın, kendi A5 sonuçlarını yeniden toplamalı:
+
+```
+git pull --rebase --autostash origin main
+python -m a5.aggregate --root results/v3/group_x
+python -m a5.plots --root results/v3/group_x
+```
+
+Held-out açıklamaları (`xai_test_heldout/`) varsa onlar için de aynı iki komutu `--xai results/v3/group_x/xai_test_heldout` ile çalıştır. Sonra `results/v3/group_x/xai*` klasörlerini push'la.
+
+1. **Açıklamaya değer model.** Bir (veri seti, görev, model) üçlüsünün `no_inject` modelinin held-out ROC-AUC'si 0.6'nın altındaysa model saldırıyı şanstan iyi ayıramıyor demektir. Açıklaması "model neye bakıyor" sorusuna cevap veremez. Bu modeller ipucu sayımından, ortalama metriklerden ve yöntem uyumundan çıkarılır; `xai_summary.md`'de "Açıklamaya alınmayan modeller" başlığında listelenir, ham sonuçları `xai_summary.csv`'de durur (`eligible`, `roc_auc_no_inject`). Eşik (`a5/config.json` → `eligibility.min_roc_auc`) sonuçlara göre değil "şanstan açıkça iyi" ilkesine göre seçildi; değiştirmeden önce takımla konuşun. Mevcut sonuçlarda sadece CIC2018 binary Isolation Forest (0.42) çıkıyor.
+2. **İpucu tespitinde "belirsiz".** Eski kural iki değerliydi: ΔF1 ≥ 0.05 ya da anlamlı ΔFPR ≥ 0.01 ise "kullanıyor", değilse "kullanmıyor". Ama ipucuyla eğitilen model held-out'ta **daha iyiyse** iki model ipucu dışında da farklı demektir ve karşılaştırma ipucu hakkında bilgi vermez. Yeni kural: fark aynı eşikleri ters yönde aşarsa (ΔF1 ≤ −0.05 ya da anlamlı ΔFPR ≤ −0.01) ya da model 1. kurala göre açıklanmaya değer değilse `cue_status = belirsiz` olur ve TP/FN/FP/TN sayımına girmez. Eşikler eski kuralın eşiklerinin aynısıdır. `cue_table.csv`'ye `cue_status` ve `cue_reason` sütunları eklendi; `uses_cue` belirsiz satırlarda boştur.
+3. **Held-out sınıf kapsamı.** Multiclass held-out testte eğitimdeki sınıfların yarısından azı varsa held-out multiclass sonucu sadece o birkaç sınıfın ayrımını ölçer. `heldout_coverage.csv` bunu işaretler (`few_heldout_classes`). Bu veri setlerinin multiclass held-out sonuçları diğerleriyle ortalamaya katılmaz, raporda ayrı verilir. Mevcut sonuçlarda: CICIDS2017 orijinal (12 sınıftan 2), düzeltilmiş (11'den 2), NF3-CIC2018 (12'den 3).
+
+**Mevcut sonuçlara etkisi** (3 grubun main'deki val açıklamalarıyla denendi):
+- Grup A: `cicids2017_orig` binary DT belirsiz oldu (ΔF1 −0.13); model ve SHAP'ın birer FP'si düştü.
+- Grup B: CIC2018 binary IF ve multiclass DT/EBM/LR/MLP belirsiz oldu. Multiclass'taki sebep: benign'in %37–43'ü Infilteration sanılıyor, ipucuyla eğitilen modeller daha az yanılıyor.
+- Grup C: değişiklik yok.
+
+**EBM ayarı tutarlılığı.** EBM ayarı `1fa20bc` ile değişti (interactions 0, outer_bags 8). Bu commit'ten önce eğitilmiş EBM'ler eski ayarla eğitildi; bir grubun bütün EBM'leri aynı ayarla eğitilmiş olmalı. Hangi ayarla eğitildiği `env.json` → `model_cfg` içinde yazar (`outer_bags` yoksa eski ayardır). Eski ayarlı EBM'ler `--overwrite` ile yeniden eğitilip yeniden açıklanmalı. Gerekçe F1 değil: `interactions 0` ile EBM tamamen toplamsal olur ve katkıları kesindir, etkileşim teriminin iki özelliğe 50/50 bölünmesi gibi keyfi bir paylaştırma kalmaz. Bu, EBM'yi diğer açıklama yöntemleri için referans yapan özelliktir.
+
+```
+python -c "import json,glob; [print(p) for p in glob.glob('results/v3/group_x/*/*/ebm/env.json') if 'outer_bags' not in json.load(open(p)).get('model_cfg', {})]"
+```
+
+Bu komut eski ayarlı EBM'leri listeler; boşsa yapacak bir şey yok.
 
 ## 3. Ne değişti (kod)
 
@@ -144,6 +173,7 @@ git push origin main
 - `a4/run.py`: `--model-set`. Model `tasks` listesinde olmayan görevi atlar. env.json'a interpret sürümünü ve modelin ayarlarını (`model_cfg`) yazar.
 - `a4/config.json`: `a6_models` (EBM ve MLP'de `max_weight_ratio: 100`) ve `a6_notes`. Eski `models` bölümü değişmedi.
 - `a4/importance.py`, `a4/plots.py`: yeni modellerin önemi ve etiketleri.
+- `a5/aggregate.py`, `a5/plots.py`, `a5/config.json` (v1.4, a6-v1.1): açıklamaya değer model kuralı, ipucu tespitinde `belirsiz`, held-out sınıf kapsamı (bkz. 2b).
 - `a5/explain.py`, `a5/run.py`, `a5/config.json` (v1.3): EBM katkıları, MLP KernelSHAP, IF TreeSHAP; `--split test --view heldout`. `xai.json` dosyasına modelin hangi kütüphane sürümleriyle eğitildiği (`trained_with`) ve açıklandığı (`explained_with`) yazılır, yükleme uyarıları da (`load_warnings`).
 - `a6/`: `compare.py`, `cicids2017_map.json`, `check_models.py`, `smoke.py`.
 - `requirements.txt`: `scikit-learn>=1.7`, `interpret-core==0.7.8`.

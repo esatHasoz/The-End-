@@ -27,6 +27,41 @@ def view_metrics(m, view):
     return m.get("all_f1_macro"), m.get("all_fpr"), m.get("all_n_benign")
 
 
+def a4_metrics(root, dataset, task, variant, policy, model):
+    p = Path(root) / dataset / run_name(task, variant, policy) / model / "metrics.json"
+    return load_json(p) if p.exists() else None
+
+
+def roc_auc(m):
+    if m is None:
+        return None
+    v = m.get("roc_auc_attack") if heldout_ok(m) else m.get("all_roc_auc_attack")
+    return clean(v)
+
+
+def eligibility(root, j, el):
+    auc = roc_auc(a4_metrics(root, j["dataset"], j["task"], "no_inject", j["policy"], j["model"]))
+    thr = el["min_roc_auc"]
+    return {"roc_auc_no_inject": auc, "eligible": None if auc is None else bool(auc >= thr)}
+
+
+def heldout_coverage(root, res):
+    rows, seen = [], set()
+    for j in res:
+        key = (j["dataset"], j["task"], j["policy"])
+        if j["task"] != "multiclass" or key in seen:
+            continue
+        m = a4_metrics(root, j["dataset"], j["task"], "no_inject", j["policy"], j["model"])
+        if m is None:
+            continue
+        seen.add(key)
+        n_tr, n_ev = m.get("n_classes"), m.get("n_classes_eval")
+        rows.append({"dataset": j["dataset"], "task": j["task"], "policy": j["policy"], "n_classes_train": n_tr,
+                     "n_classes_heldout": n_ev, "few_heldout_classes": bool(n_tr and n_ev is not None and n_ev < n_tr / 2),
+                     "heldout_classes": ", ".join(m.get("classes_eval") or [])})
+    return pd.DataFrame(rows)
+
+
 def uses_cue(root, j, thr):
     base = Path(root) / j["dataset"]
     pa = base / run_name(j["task"], "no_inject", j["policy"]) / j["model"] / "metrics.json"
@@ -53,15 +88,32 @@ def uses_cue(root, j, thr):
     by_f1 = d_f1 is not None and d_f1 >= thr["delta_f1"]
     by_fpr = d_fpr is not None and d_fpr >= thr["delta_fpr"] and sig
     row["uses_by_f1"], row["uses_by_fpr"] = bool(by_f1), bool(by_fpr)
-    row["uses_cue"] = bool(by_f1 or by_fpr) if (d_f1 is not None or d_fpr is not None) else None
+    opp_sig = False
+    if d_fpr is not None and na and nb:
+        _, hi_b = wilson(round(pb_ * nb), nb)
+        lo_a, _ = wilson(round(pa_ * na), na)
+        opp_sig = hi_b is not None and lo_a is not None and hi_b < lo_a
+    rev_f1 = d_f1 is not None and d_f1 <= -thr["delta_f1"]
+    rev_fpr = d_fpr is not None and d_fpr <= -thr["delta_fpr"] and opp_sig
+    row["reverse_by_f1"], row["reverse_by_fpr"] = bool(rev_f1), bool(rev_fpr)
+    if d_f1 is None and d_fpr is None:
+        row["uses_cue"], row["cue_status"], row["cue_reason"] = None, "yok", "A4 metriği yok"
+    elif by_f1 or by_fpr:
+        row["uses_cue"], row["cue_status"], row["cue_reason"] = True, "kullanıyor", ""
+    elif rev_f1 or rev_fpr:
+        row["uses_cue"], row["cue_status"] = None, "belirsiz"
+        row["cue_reason"] = "ipucuyla eğitilen model held-out'ta daha iyi (ΔF1/ΔFPR ters yönde eşiği aşıyor)"
+    else:
+        row["uses_cue"], row["cue_status"], row["cue_reason"] = False, "kullanmıyor", ""
     return row
 
 
-def summary_rows(res):
+def summary_rows(root, res, el):
     rows = []
     for j in res:
         r = {k: j.get(k) for k in ("dataset", "task", "variant", "policy", "model", "n_sample", "n_features",
                                    "sample_f1", "total_s")}
+        r.update(eligibility(root, j, el))
         loc = j.get("local_stability") or {}
         r["local_change_rate"] = loc.get("prediction_change_rate")
         r["local_eps"] = loc.get("eps")
@@ -96,6 +148,11 @@ def cue_rows(root, res, cfg):
             continue
         r = {k: j[k] for k in ("dataset", "task", "policy", "model")}
         r.update(uses_cue(root, j, cfg["uses_cue"]))
+        r.update(eligibility(root, j, cfg["eligibility"]))
+        if r["eligible"] is False and r.get("cue_status") in ("kullanıyor", "kullanmıyor"):
+            r["uses_cue"], r["cue_status"] = None, "belirsiz"
+            r["cue_reason"] = (f"no_inject modeli şanstan ayrışmıyor (ROC-AUC {r['roc_auc_no_inject']:.3f} < "
+                               f"{cfg['eligibility']['min_roc_auc']})")
         r["cue_flip_rate"] = j.get("cue_flip_rate")
         r["cue_shuffle_f1_drop"] = j.get("cue_shuffle_f1_drop")
         r["n_features"] = j.get("n_features")
@@ -167,11 +224,17 @@ def main(argv=None):
     res = load_results(xai)
     if not res:
         raise SystemExit(f"{xai} altında xai.json yok. Önce python -m a5.run çalıştır.")
-    summ = summary_rows(res)
+    summ = summary_rows(root, res, cfg["eligibility"])
     agr = agreement_rows(res)
     cue = cue_rows(root, res, cfg)
     rel = reliability(cue)
     pcf = per_class_fp(xai, res)
+    cov = heldout_coverage(root, res)
+    cov.to_csv(xai / "heldout_coverage.csv", index=False)
+    inel = summ[summ["eligible"] == False][["dataset", "task", "model", "roc_auc_no_inject"]].drop_duplicates()
+    keys = set(map(tuple, inel[["dataset", "task", "model"]].to_numpy())) if not inel.empty else set()
+    if keys and not agr.empty:
+        agr = agr.assign(eligible=[(d, t, m) not in keys for d, t, m in zip(agr["dataset"], agr["task"], agr["model"])])
     summ.to_csv(xai / "xai_summary.csv", index=False)
     agr.to_csv(xai / "agreement.csv", index=False)
     cue.to_csv(xai / "cue_table.csv", index=False)
@@ -189,19 +252,33 @@ def main(argv=None):
              f"`uses_cue`: aynı test görünümünde (heldout; değerlendirilemiyorsa all) no_inject ile with_inj_spurious "
              f"karşılaştırması. ΔF1 ≥ {cfg['uses_cue']['delta_f1']} ya da ΔFPR ≥ {cfg['uses_cue']['delta_fpr']} "
              f"(Wilson %95 aralıkları ayrık) ise model ipucunu kullanıyor sayılır. "
+             f"Fark aynı eşikleri ters yönde aşarsa (ipucuyla eğitilen model held-out'ta daha iyi) ya da no_inject "
+             f"modelinin held-out ROC-AUC'si {cfg['eligibility']['min_roc_auc']} altındaysa durum 'belirsiz' olur ve "
+             f"doğru/yanlış sayımına girmez. "
              f"Bir yöntem ipucunu ilk {det} sırada gösterirse 'buldu' sayılır.", "",
-             md(cue, [c for c in ["dataset", "task", "model", "view", "delta_f1", "delta_fpr", "n_benign", "uses_cue",
-                                  "cue_flip_rate"] + [f"rank_{m}" for m in METHOD_ORDER] if c in cue.columns]), "",
+             md(cue, [c for c in ["dataset", "task", "model", "view", "delta_f1", "delta_fpr", "n_benign", "cue_status",
+                                  "roc_auc_no_inject", "cue_flip_rate"] + [f"rank_{m}" for m in METHOD_ORDER]
+                      if c in cue.columns]), "",
              "## Yöntem güvenilirliği", "", md(rel), "",
-             "## Ortalama metrikler (no_inject, main)", ""]
-    base = summ[(summ["variant"] == "no_inject") & (summ["policy"] == "main")]
+             "## Açıklamaya alınmayan modeller", "",
+             f"no_inject modelinin held-out ROC-AUC'si {cfg['eligibility']['min_roc_auc']} altında: model saldırıyı "
+             "şanstan iyi ayıramıyor, açıklaması RQ2 kanıtı sayılmaz. Bu modeller ortalamalardan, uyumdan ve ipucu "
+             "sayımından çıkarılır; ham sonuçları xai_summary.csv'de durur.", "",
+             md(inel) if not inel.empty else "- yok", "",
+             "## Held-out sınıf kapsamı (multiclass)", "",
+             "Held-out testte eğitimdeki sınıfların yarısından azı varsa multiclass held-out sonuçları o birkaç sınıfın "
+             "ayrımını ölçer; diğer veri setleriyle ortalamaya katılmamalı, ayrı raporlanmalı.", "",
+             md(cov) if not cov.empty else "- multiclass yok", "",
+             "## Ortalama metrikler (no_inject, main, açıklamaya alınan modeller)", ""]
+    base = summ[(summ["variant"] == "no_inject") & (summ["policy"] == "main") & (summ["eligible"] != False)]
     if not base.empty:
         cols = [c for c in base.columns if c.startswith(("faith_k5_", "half_spearman_", "fp_share_"))]
         cols += ["local_spearman", "local_change_rate"]
         g = base.groupby(["dataset", "task"])[[c for c in cols if c in base.columns]].mean(numeric_only=True)
         lines += [g.reset_index().to_markdown(index=False, floatfmt=".3f"), ""]
     if not agr.empty:
-        a = agr[agr["variant"] == "no_inject"].groupby(["a", "b"])[["spearman", "top10_overlap"]].mean().reset_index()
+        ag = agr[agr["eligible"]] if "eligible" in agr else agr
+        a = ag[ag["variant"] == "no_inject"].groupby(["a", "b"])[["spearman", "top10_overlap"]].mean().reset_index()
         lines += ["## Yöntemler arası uyum (no_inject ortalaması)", "", md(a), ""]
     if not pcf.empty:
         lines += ["## Sınıf bazında parmak izi payı (SHAP, no_inject, en yüksek 20)", "",
@@ -212,7 +289,7 @@ def main(argv=None):
     (xai / "xai_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{len(res)} koşu toplandı -> {xai / 'xai_summary.md'}")
     if not cue.empty:
-        print(cue[[c for c in ["dataset", "task", "model", "uses_cue", "rank_shap", "rank_permutation", "rank_lime_disc",
+        print(cue[[c for c in ["dataset", "task", "model", "cue_status", "rank_shap", "rank_permutation", "rank_lime_disc",
                                "rank_lime_cont"] if c in cue.columns]].to_string(index=False))
 
 

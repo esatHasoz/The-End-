@@ -57,7 +57,7 @@ def fig_cue(cue, cfg, out, made, notes):
                         color=INK if np.isnan(v) or v <= det else RED, fontweight="bold" if not np.isnan(v) and v <= det else None)
         labels = []
         for r in g.itertuples():
-            u = {True: "kullanıyor", False: "kullanmıyor"}.get(r.uses_cue, "?")
+            u = getattr(r, "cue_status", None) or {True: "kullanıyor", False: "kullanmıyor"}.get(r.uses_cue, "?")
             labels.append(f"{r.dataset} · {MODEL_LABELS.get(r.model, r.model)}  [{u}]")
         ax.set_yticks(range(len(g)))
         ax.set_yticklabels(labels, fontsize=8.5)

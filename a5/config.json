@@ -1,11 +1,13 @@
 {
-  "version": "a5-v1.3",
+  "version": "a5-v1.4",
   "seed": 42,
   "a4_config": "a4/config.json",
   "explain_split": "val",
   "notes": {
     "explain_split": "Açıklamalar val'de hesaplanır: test'te inj_spurious etiketten bağımsız, val'de train ile aynı ilişki var",
-    "uses_cue": "Model ipucunu kullanıyor = aynı heldout testte no_inject ile with_inj_spurious karşılaştırması: ΔF1 >= delta_f1 veya (ΔFPR >= delta_fpr ve Wilson %95 aralıkları ayrık). Heldout değerlendirilemiyorsa 'all' görünümü",
+    "uses_cue": "Model ipucunu kullanıyor = aynı heldout testte no_inject ile with_inj_spurious karşılaştırması: ΔF1 >= delta_f1 veya (ΔFPR >= delta_fpr ve Wilson %95 aralıkları ayrık). Heldout değerlendirilemiyorsa 'all' görünümü. a5-v1.4: fark aynı eşikleri ters yönde aşarsa ya da no_inject modeli açıklamaya alınmazsa 'belirsiz' (sayıma girmez)",
+    "eligibility": "a5-v1.4: (veri seti, görev, model) üçlüsünün no_inject modelinin held-out ROC-AUC'si (değerlendirilemiyorsa all) min_roc_auc altındaysa model açıklama güvenilirliği metriklerine, ortalamalara ve uyuma girmez; ayrıca raporlanır. Eşik sonuçlara bakılmadan 'şanstan açıkça iyi' ilkesiyle 0.6 seçildi; tüm veri setlerine aynı uygulanır",
+    "heldout_coverage": "a5-v1.4: multiclass held-out testte eğitim sınıflarının yarısından azı varsa heldout_coverage.csv'de işaretlenir; bu veri setlerinin multiclass held-out sonuçları ayrı raporlanır",
     "local_stability": "Gürültü signed_log1p uzayında, sütunun IQR'ı ile ölçekli; tam sayı ve kategorik sütunlar sabit; tahmin değişim oranı max_change_rate'i aşarsa eps yarıya iner",
     "out_of_scope": "Seed ile yeniden eğitim stabilitesi ve remove-and-retrain B1'de (ENS 492)",
     "a6_models": "A6 modelleri: ebm için SHAP = EBM'nin kendi toplamsal katkıları (etkileşim terimi feature'lara eşit bölünür); mlp için Kernel SHAP (kernel_background satırlık sınıf dengeli arka plan, kernel_nsamples koalisyon, sabit tohum); iforest için TreeSHAP (anormallik skoru). LIME ebm ve mlp'de de çalışır, iforest'ta çalışmaz."
@@ -57,6 +59,9 @@
   "uses_cue": {
     "delta_f1": 0.05,
     "delta_fpr": 0.01
+  },
+  "eligibility": {
+    "min_roc_auc": 0.6
   },
   "quick": {
     "sample_rows": 300,
