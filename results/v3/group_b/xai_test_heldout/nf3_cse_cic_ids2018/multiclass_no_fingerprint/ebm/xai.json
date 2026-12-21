@@ -5,7 +5,7 @@
   "variant": "no_fingerprint",
   "policy": "main",
   "model": "ebm",
-  "version": "a5-v1.3",
+  "version": "a5-v1.4",
   "explain_split": "test:heldout",
   "n_val": 343676,
   "n_sample": 872,
@@ -247,11 +247,11 @@
   },
   "timing_s": {
     "shap": 0.01,
-    "permutation": 0.44,
-    "lime": 1.33,
-    "faithfulness": 0.1,
-    "local_stability": 0.04
+    "permutation": 0.61,
+    "lime": 1.77,
+    "faithfulness": 0.14,
+    "local_stability": 0.05
   },
   "warnings": [],
-  "total_s": 2.14
+  "total_s": 2.84
 }

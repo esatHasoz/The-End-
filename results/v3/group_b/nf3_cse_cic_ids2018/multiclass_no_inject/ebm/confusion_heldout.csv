@@ -1,5 +1,5 @@
 ,Benign,Bot,Brute_Force_-Web,DDOS_attack-HOIC,DDOS_attack-LOIC-UDP,DDoS_attacks-LOIC-HTTP,DoS_attacks-GoldenEye,DoS_attacks-Hulk,DoS_attacks-Slowloris,FTP-BruteForce,Infilteration,SSH-Bruteforce
-Benign,209033,0,688,1,0,59,34,0,25,0,123948,0
+Benign,208885,0,694,1,0,59,31,0,25,0,124093,0
 Bot,0,0,0,0,0,0,0,0,0,0,0,0
 Brute_Force_-Web,0,0,0,0,0,0,0,0,0,0,0,0
 DDOS_attack-HOIC,0,0,0,0,0,0,0,0,0,0,0,0
@@ -9,5 +9,5 @@ DoS_attacks-GoldenEye,0,0,0,0,0,0,0,0,0,0,0,0
 DoS_attacks-Hulk,0,0,0,0,0,0,0,0,0,0,0,0
 DoS_attacks-Slowloris,0,0,0,0,0,0,0,0,0,0,0,0
 FTP-BruteForce,0,0,0,0,0,0,0,0,0,0,0,0
-Infilteration,2037,0,119,0,0,0,0,0,0,7,7521,0
+Infilteration,2036,0,122,0,0,0,0,0,0,8,7518,0
 SSH-Bruteforce,0,0,0,0,0,0,0,0,0,0,0,0

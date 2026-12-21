@@ -1,6 +1,6 @@
 {
-  "tune_seconds": 974.66,
-  "best_fit_seconds": 451.6,
-  "predict_test_seconds": 3.27,
-  "grid_size": 2
+  "tune_seconds": 273.66,
+  "best_fit_seconds": 273.53,
+  "predict_test_seconds": 3.91,
+  "grid_size": 1
 }

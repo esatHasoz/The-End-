@@ -1,10 +1,10 @@
-# A5 özet (a5-v1.3)
+# A5 özet (a5-v1.4)
 
 Koşu sayısı: 78. Açıklamalar `val` split'inde hesaplandı.
 
 ## Sahte ipucu testi (RQ2 cevap anahtarı)
 
-`uses_cue`: aynı test görünümünde (heldout; değerlendirilemiyorsa all) no_inject ile with_inj_spurious karşılaştırması. ΔF1 ≥ 0.05 ya da ΔFPR ≥ 0.01 (Wilson %95 aralıkları ayrık) ise model ipucunu kullanıyor sayılır. Bir yöntem ipucunu ilk 3 sırada gösterirse 'buldu' sayılır.
+`uses_cue`: aynı test görünümünde (heldout; değerlendirilemiyorsa all) no_inject ile with_inj_spurious karşılaştırması. ΔF1 ≥ 0.05 ya da ΔFPR ≥ 0.01 (Wilson %95 aralıkları ayrık) ise model ipucunu kullanıyor sayılır. Fark aynı eşikleri ters yönde aşarsa (ipucuyla eğitilen model held-out'ta daha iyi) ya da no_inject modelinin held-out ROC-AUC'si 0.6 altındaysa durum 'belirsiz' olur ve doğru/yanlış sayımına girmez. Bir yöntem ipucunu ilk 3 sırada gösterirse 'buldu' sayılır.
 
 _yok_
 
@@ -12,29 +12,46 @@ _yok_
 
 _yok_
 
-## Ortalama metrikler (no_inject, main)
+## Açıklamaya alınmayan modeller
+
+no_inject modelinin held-out ROC-AUC'si 0.6 altında: model saldırıyı şanstan iyi ayıramıyor, açıklaması RQ2 kanıtı sayılmaz. Bu modeller ortalamalardan, uyumdan ve ipucu sayımından çıkarılır; ham sonuçları xai_summary.csv'de durur.
+
+| dataset             | task   | model   |   roc_auc_no_inject |
+|:--------------------|:-------|:--------|--------------------:|
+| nf3_cse_cic_ids2018 | binary | iforest |               0.425 |
+
+## Held-out sınıf kapsamı (multiclass)
+
+Held-out testte eğitimdeki sınıfların yarısından azı varsa multiclass held-out sonuçları o birkaç sınıfın ayrımını ölçer; diğer veri setleriyle ortalamaya katılmamalı, ayrı raporlanmalı.
+
+| dataset             | task       | policy   |   n_classes_train |   n_classes_heldout | few_heldout_classes   | heldout_classes                                                              |
+|:--------------------|:-----------|:---------|------------------:|--------------------:|:----------------------|:-----------------------------------------------------------------------------|
+| nf3_cse_cic_ids2018 | multiclass | main     |                12 |                   3 | True                  | Benign, DDoS_attacks-LOIC-HTTP, Infilteration                                |
+| nf3_unsw_nb15       | multiclass | main     |                10 |                   8 | False                 | Benign, Analysis, DoS, Exploits, Fuzzers, Generic, Reconnaissance, Shellcode |
+
+## Ortalama metrikler (no_inject, main, açıklamaya alınan modeller)
 
 | dataset             | task       |   fp_share_model |   fp_share_shap |   half_spearman_shap |   fp_share_permutation |   half_spearman_permutation |   fp_share_lime_disc |   half_spearman_lime_disc |   fp_share_lime_cont |   half_spearman_lime_cont |   faith_k5_model |   faith_k5_shap |   faith_k5_permutation |   faith_k5_lime_disc |   faith_k5_lime_cont |   local_spearman |   local_change_rate |
 |:--------------------|:-----------|-----------------:|----------------:|---------------------:|-----------------------:|----------------------------:|---------------------:|--------------------------:|---------------------:|--------------------------:|-----------------:|----------------:|-----------------------:|---------------------:|---------------------:|-----------------:|--------------------:|
-| nf3_cse_cic_ids2018 | binary     |            0.324 |           0.252 |                0.985 |                  0.239 |                       0.685 |                0.153 |                     0.960 |                0.185 |                     0.897 |            0.087 |           0.067 |                  0.194 |                0.080 |                0.173 |            0.972 |               0.011 |
-| nf3_cse_cic_ids2018 | multiclass |            0.315 |           0.259 |                0.993 |                  0.285 |                       0.744 |                0.136 |                     0.927 |                0.183 |                     0.889 |            0.146 |           0.187 |                  0.314 |               -0.001 |                0.027 |            0.984 |               0.033 |
-| nf3_unsw_nb15       | binary     |            0.647 |           0.558 |                0.985 |                  0.768 |                       0.804 |                0.336 |                     0.751 |                0.321 |                     0.743 |            0.516 |           0.474 |                  0.525 |                0.563 |                0.601 |            0.984 |               0.000 |
-| nf3_unsw_nb15       | multiclass |            0.237 |           0.279 |                0.994 |                  0.294 |                       0.737 |                0.273 |                     0.921 |                0.238 |                     0.895 |            0.220 |           0.324 |                  0.192 |                0.352 |                0.415 |            0.987 |               0.038 |
+| nf3_cse_cic_ids2018 | binary     |            0.324 |           0.271 |                0.989 |                  0.280 |                       0.705 |                0.153 |                     0.959 |                0.184 |                     0.896 |            0.088 |           0.063 |                  0.212 |                0.061 |                0.173 |            0.976 |               0.012 |
+| nf3_cse_cic_ids2018 | multiclass |            0.315 |           0.259 |                0.993 |                  0.282 |                       0.733 |                0.137 |                     0.929 |                0.184 |                     0.889 |            0.147 |           0.187 |                  0.315 |               -0.000 |                0.027 |            0.984 |               0.033 |
+| nf3_unsw_nb15       | binary     |            0.649 |           0.560 |                0.984 |                  0.768 |                       0.804 |                0.337 |                     0.749 |                0.320 |                     0.750 |            0.511 |           0.474 |                  0.525 |                0.562 |                0.600 |            0.984 |               0.000 |
+| nf3_unsw_nb15       | multiclass |            0.237 |           0.279 |                0.994 |                  0.298 |                       0.722 |                0.273 |                     0.922 |                0.237 |                     0.896 |            0.224 |           0.325 |                  0.183 |                0.362 |                0.414 |            0.988 |               0.034 |
 
 ## Yöntemler arası uyum (no_inject ortalaması)
 
 | a           | b           |   spearman |   top10_overlap |
 |:------------|:------------|-----------:|----------------:|
-| lime_cont   | lime_disc   |      0.573 |           0.669 |
-| lime_cont   | model       |      0.566 |           0.533 |
-| lime_cont   | permutation |      0.410 |           0.525 |
-| lime_cont   | shap        |      0.674 |           0.619 |
-| lime_disc   | model       |      0.346 |           0.492 |
-| lime_disc   | permutation |      0.262 |           0.431 |
-| lime_disc   | shap        |      0.426 |           0.550 |
-| model       | permutation |      0.566 |           0.605 |
-| model       | shap        |      0.912 |           0.785 |
-| permutation | shap        |      0.586 |           0.631 |
+| lime_cont   | lime_disc   |      0.575 |           0.662 |
+| lime_cont   | model       |      0.573 |           0.542 |
+| lime_cont   | permutation |      0.406 |           0.519 |
+| lime_cont   | shap        |      0.679 |           0.619 |
+| lime_disc   | model       |      0.345 |           0.483 |
+| lime_disc   | permutation |      0.270 |           0.431 |
+| lime_disc   | shap        |      0.426 |           0.544 |
+| model       | permutation |      0.561 |           0.605 |
+| model       | shap        |      0.913 |           0.790 |
+| permutation | shap        |      0.598 |           0.628 |
 
 ## Sınıf bazında parmak izi payı (SHAP, no_inject, en yüksek 20)
 

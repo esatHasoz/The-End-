@@ -1,0 +1,3 @@
+dataset,task,policy,n_classes_train,n_classes_heldout,few_heldout_classes,heldout_classes
+nf3_cse_cic_ids2018,multiclass,main,12,3,True,"Benign, DDoS_attacks-LOIC-HTTP, Infilteration"
+nf3_unsw_nb15,multiclass,main,10,8,False,"Benign, Analysis, DoS, Exploits, Fuzzers, Generic, Reconnaissance, Shellcode"

@@ -222,3 +222,40 @@
 12:09:29   [40/40] nf3_unsw_nb15 | multiclass | with_inj_spurious | main | mlp
 12:09:52     bitti 22.81s {'shap': 14.71, 'permutation': 0.35, 'lime': 1.56, 'faithfulness': 0.07, 'local_stability': 6.07} | ipucu sırası {'shap': 27, 'permutation': 41, 'lime_disc': 8, 'lime_cont': 25} | değişim 2.5%
 12:09:52 bitti: 40 yeni, 0 önceden bitmiş, 0 hata | 414s
+21:06:02 A5 a5-v1.4 | val | 16 koşu | yöntemler ['model', 'shap', 'permutation', 'lime'] | quick=False
+21:06:02   16 koşu yapılacak, 0 önceden bitmiş (atlanacak)
+21:06:02 == nf3_cse_cic_ids2018: val yükleniyor (8 koşu, 0 bitmiş)
+21:06:03   [1/16] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | ebm
+21:06:05     bitti 2.94s {'shap': 0.01, 'permutation': 0.42, 'lime': 1.47, 'faithfulness': 0.09, 'local_stability': 0.05} | değişim 3.6%
+21:06:05   [2/16] nf3_cse_cic_ids2018 | binary | no_inject | main | ebm
+21:06:08     bitti 2.39s {'shap': 0.01, 'permutation': 0.51, 'lime': 1.68, 'faithfulness': 0.1, 'local_stability': 0.04} | değişim 2.6%
+21:06:08   [3/16] nf3_cse_cic_ids2018 | binary | no_shortcut | main | ebm
+21:06:10     bitti 2.09s {'shap': 0.01, 'permutation': 0.41, 'lime': 1.48, 'faithfulness': 0.09, 'local_stability': 0.05} | değişim 1.5%
+21:06:10   [4/16] nf3_cse_cic_ids2018 | binary | with_inj_spurious | main | ebm
+21:06:13     bitti 2.73s {'shap': 0.01, 'permutation': 0.54, 'lime': 1.94, 'faithfulness': 0.12, 'local_stability': 0.04} | ipucu sırası {'model': 1, 'shap': 1, 'permutation': 1, 'lime_disc': 1, 'lime_cont': 1} | değişim 0.0%
+21:06:13   [5/16] nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | ebm
+21:06:16     bitti 2.82s {'shap': 0.02, 'permutation': 0.59, 'lime': 1.87, 'faithfulness': 0.2, 'local_stability': 0.05} | değişim 1.5%
+21:06:16   [6/16] nf3_cse_cic_ids2018 | multiclass | no_inject | main | ebm
+21:06:19     bitti 3.2s {'shap': 0.02, 'permutation': 0.69, 'lime': 2.12, 'faithfulness': 0.23, 'local_stability': 0.05} | değişim 1.5%
+21:06:19   [7/16] nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | ebm
+21:06:21     bitti 2.74s {'shap': 0.02, 'permutation': 0.54, 'lime': 1.85, 'faithfulness': 0.19, 'local_stability': 0.05} | değişim 4.4%
+21:06:21   [8/16] nf3_cse_cic_ids2018 | multiclass | with_inj_spurious | main | ebm
+21:06:25     bitti 3.35s {'shap': 0.02, 'permutation': 0.74, 'lime': 2.2, 'faithfulness': 0.23, 'local_stability': 0.05} | ipucu sırası {'model': 18, 'shap': 18, 'permutation': 1, 'lime_disc': 1, 'lime_cont': 1} | değişim 2.0%
+21:06:25 == nf3_unsw_nb15: val yükleniyor (8 koşu, 0 bitmiş)
+21:06:25   [9/16] nf3_unsw_nb15 | binary | no_fingerprint | main | ebm
+21:06:27     bitti 2.55s {'shap': 0.01, 'permutation': 0.48, 'lime': 1.87, 'faithfulness': 0.11, 'local_stability': 0.05} | değişim 0.5%
+21:06:27   [10/16] nf3_unsw_nb15 | binary | no_inject | main | ebm
+21:06:30     bitti 2.94s {'shap': 0.01, 'permutation': 0.6, 'lime': 2.13, 'faithfulness': 0.12, 'local_stability': 0.05} | değişim 0.0%
+21:06:30   [11/16] nf3_unsw_nb15 | binary | no_shortcut | main | ebm
+21:06:33     bitti 2.44s {'shap': 0.01, 'permutation': 0.48, 'lime': 1.77, 'faithfulness': 0.11, 'local_stability': 0.04} | değişim 0.0%
+21:06:33   [12/16] nf3_unsw_nb15 | binary | with_inj_spurious | main | ebm
+21:06:36     bitti 3.03s {'shap': 0.01, 'permutation': 0.65, 'lime': 2.18, 'faithfulness': 0.12, 'local_stability': 0.05} | ipucu sırası {'model': 2, 'shap': 2, 'permutation': 48, 'lime_disc': 1, 'lime_cont': 1} | değişim 0.0%
+21:06:36   [13/16] nf3_unsw_nb15 | multiclass | no_fingerprint | main | ebm
+21:06:39     bitti 2.94s {'shap': 0.02, 'permutation': 0.63, 'lime': 1.96, 'faithfulness': 0.18, 'local_stability': 0.07} | değişim 3.5%
+21:06:39   [14/16] nf3_unsw_nb15 | multiclass | no_inject | main | ebm
+21:06:42     bitti 3.26s {'shap': 0.02, 'permutation': 0.73, 'lime': 2.17, 'faithfulness': 0.19, 'local_stability': 0.06} | değişim 2.0%
+21:06:42   [15/16] nf3_unsw_nb15 | multiclass | no_shortcut | main | ebm
+21:06:45     bitti 2.69s {'shap': 0.01, 'permutation': 0.55, 'lime': 1.84, 'faithfulness': 0.15, 'local_stability': 0.06} | değişim 2.0%
+21:06:45   [16/16] nf3_unsw_nb15 | multiclass | with_inj_spurious | main | ebm
+21:06:48     bitti 3.3s {'shap': 0.01, 'permutation': 0.76, 'lime': 2.19, 'faithfulness': 0.2, 'local_stability': 0.06} | ipucu sırası {'model': 18, 'shap': 18, 'permutation': 28, 'lime_disc': 2, 'lime_cont': 2} | değişim 1.5%
+21:06:48 bitti: 16 yeni, 0 önceden bitmiş, 0 hata | 46s

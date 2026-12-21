@@ -1856,3 +1856,49 @@
 12:02:35     TEST heldout: f1=0.4898 mcc=0.1485 fpr=0.46318321809052454 | within: f1=0.8531 mcc=0.3544 fpr=0.46318321809052454 | all: f1=0.7317 mcc=0.3680 fpr=0.46318321809052454
 12:02:35   ATLANDI nf3_cse_cic_ids2018 | multiclass | no_shortcut | iforest: model sadece ['binary'] görevinde kullanılır
 12:02:35 bitti
+13:52:10 == nf3_unsw_nb15: yükleniyor
+13:52:11   nf3_unsw_nb15 | binary | no_inject | main | ebm | train (215707, 47) val (53375, 47) test: heldout 1132338 within 1038182 all 1133004
+13:54:38     ebm {'interactions': 0, 'val_f1_macro': 1.0, 'fit_seconds': 146.65}
+13:54:43     TEST heldout: f1=0.9939 mcc=0.9879 fpr=0.002039486619965379 | within: f1=0.6926 mcc=0.4888 fpr=0.002039486619965379 | all: f1=0.9940 mcc=0.9880 fpr=0.002039486619965379
+13:54:44   nf3_unsw_nb15 | binary | with_inj_spurious | main | ebm | train (215707, 48) val (53375, 48) test: heldout 1132338 within 1038182 all 1133004
+13:56:38     ebm {'interactions': 0, 'val_f1_macro': 1.0, 'fit_seconds': 113.68}
+13:56:43     TEST heldout: f1=0.9962 mcc=0.9923 fpr=0.0012202221459717247 | within: f1=0.7543 mcc=0.5824 fpr=0.0012202221459717247 | all: f1=0.9962 mcc=0.9923 fpr=0.0012202221459717247
+13:56:43   nf3_unsw_nb15 | binary | no_fingerprint | main | ebm | train (215707, 41) val (53375, 41) test: heldout 1132338 within 1038182 all 1133004
+13:58:29     ebm {'interactions': 0, 'val_f1_macro': 0.9994468635348865, 'fit_seconds': 105.96}
+13:58:33     TEST heldout: f1=0.9931 mcc=0.9862 fpr=0.002338277192833653 | within: f1=0.6766 mcc=0.4636 fpr=0.002338277192833653 | all: f1=0.9931 mcc=0.9863 fpr=0.002338277192833653
+13:58:34   nf3_unsw_nb15 | binary | no_shortcut | main | ebm | train (215707, 39) val (53375, 39) test: heldout 1132338 within 1038182 all 1133004
+14:03:18     ebm {'interactions': 0, 'val_f1_macro': 0.9988926570016318, 'fit_seconds': 283.37}
+14:03:22     TEST heldout: f1=0.9931 mcc=0.9862 fpr=0.0023170727005655816 | within: f1=0.6775 mcc=0.4646 fpr=0.0023170727005655816 | all: f1=0.9931 mcc=0.9863 fpr=0.0023170727005655816
+14:03:24   nf3_unsw_nb15 | multiclass | no_inject | main | ebm | train (215707, 47) val (53375, 47) test: heldout 1132338 within 1038182 all 1133004
+14:10:02     ebm {'interactions': 0, 'val_f1_macro': 0.5164225877464005, 'fit_seconds': 397.33}
+14:10:11     TEST heldout: f1=0.5237 mcc=0.7262 fpr=0.002247676180415531 | within: f1=0.6454 mcc=0.2441 fpr=0.002247676180415531 | all: f1=0.4220 mcc=0.7245 fpr=0.002247676180415531
+14:10:14   nf3_unsw_nb15 | multiclass | with_inj_spurious | main | ebm | train (215707, 48) val (53375, 48) test: heldout 1132338 within 1038182 all 1133004
+14:58:52     ebm {'interactions': 0, 'val_f1_macro': 0.5163900652269963, 'fit_seconds': 376.96}
+14:59:01     TEST heldout: f1=0.5095 mcc=0.7075 fpr=0.0022206886448016224 | within: f1=0.6344 mcc=0.2431 fpr=0.0022206886448016224 | all: f1=0.4168 mcc=0.7058 fpr=0.0022206886448016224
+14:59:03   nf3_unsw_nb15 | multiclass | no_fingerprint | main | ebm | train (215707, 41) val (53375, 41) test: heldout 1132338 within 1038182 all 1133004
+15:55:15     ebm {'interactions': 0, 'val_f1_macro': 0.4890803474067976, 'fit_seconds': 700.89}
+15:55:23     TEST heldout: f1=0.5134 mcc=0.7186 fpr=0.0024356250891552516 | within: f1=0.6402 mcc=0.2370 fpr=0.0024356250891552516 | all: f1=0.4126 mcc=0.7170 fpr=0.0024356250891552516
+15:55:26   nf3_unsw_nb15 | multiclass | no_shortcut | main | ebm | train (215707, 39) val (53375, 39) test: heldout 1132338 within 1038182 all 1133004
+16:06:23     ebm {'interactions': 0, 'val_f1_macro': 0.4842451601637611, 'fit_seconds': 657.3}
+16:06:32     TEST heldout: f1=0.5111 mcc=0.7144 fpr=0.0032124805786127634 | within: f1=0.6368 mcc=0.2115 fpr=0.0032124805786127634 | all: f1=0.4108 mcc=0.7128 fpr=0.0032124805786127634
+16:06:32 bitti
+16:06:34 == nf3_cse_cic_ids2018: yükleniyor
+16:06:35   nf3_cse_cic_ids2018 | binary | no_inject | main | ebm | train (345301, 46) val (81179, 46) test: heldout 343676 within 357934 all 367822
+18:38:25     ebm {'interactions': 0, 'val_f1_macro': 0.9745688513587957, 'fit_seconds': 2879.77}
+18:38:27     TEST heldout: f1=0.7340 mcc=0.4791 fpr=0.0077684038970843765 | within: f1=0.9724 mcc=0.9462 fpr=0.0077684038970843765 | all: f1=0.9276 mcc=0.8566 fpr=0.0077684038970843765
+18:38:27   nf3_cse_cic_ids2018 | binary | with_inj_spurious | main | ebm | train (345301, 47) val (81179, 47) test: heldout 343676 within 357934 all 367822
+18:53:37     ebm {'interactions': 0, 'val_f1_macro': 0.9943479340232426, 'fit_seconds': 909.3}
+18:53:38     TEST heldout: f1=0.5496 mcc=0.1253 fpr=0.0720427337112179 | within: f1=0.8123 mcc=0.6750 fpr=0.0720427337112179 | all: f1=0.7896 mcc=0.5960 fpr=0.0720427337112179
+18:53:38   nf3_cse_cic_ids2018 | binary | no_fingerprint | main | ebm | train (345301, 40) val (81179, 40) test: heldout 343676 within 357934 all 367822
+20:10:32     ebm {'interactions': 0, 'val_f1_macro': 0.9730402539891849, 'fit_seconds': 3482.35}
+20:10:34     TEST heldout: f1=0.7290 mcc=0.4684 fpr=0.008163864488837226 | within: f1=0.9701 mcc=0.9418 fpr=0.008163864488837226 | all: f1=0.9252 mcc=0.8518 fpr=0.008163864488837226
+20:10:34 bitti
+20:10:35 == nf3_cse_cic_ids2018: yükleniyor
+20:10:35   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+20:10:36   nf3_cse_cic_ids2018 | multiclass | no_inject | main | ebm | train (345296, 46) val (81171, 46) test: heldout 343676 within 357927 all 367815
+21:00:53 == nf3_cse_cic_ids2018: yükleniyor
+21:00:53   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+21:00:54   nf3_cse_cic_ids2018 | multiclass | no_inject | main | ebm | train (345296, 46) val (81171, 46) test: heldout 343676 within 357927 all 367815
+21:05:28     ebm {'interactions': 0, 'val_f1_macro': 0.829308304647843, 'fit_seconds': 273.53}
+21:05:32     TEST heldout: f1=0.5094 mcc=0.1420 fpr=0.3741985931189857 | within: f1=0.8603 mcc=0.3955 fpr=0.3741985931189857 | all: f1=0.7410 mcc=0.3967 fpr=0.3741985931189857
+21:05:32 bitti

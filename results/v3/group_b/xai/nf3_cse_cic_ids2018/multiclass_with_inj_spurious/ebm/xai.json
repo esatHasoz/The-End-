@@ -5,7 +5,7 @@
   "variant": "with_inj_spurious",
   "policy": "main",
   "model": "ebm",
-  "version": "a5-v1.3",
+  "version": "a5-v1.4",
   "explain_split": "val",
   "n_val": 81171,
   "n_sample": 2061,
@@ -272,11 +272,11 @@
   },
   "timing_s": {
     "shap": 0.02,
-    "permutation": 0.59,
-    "lime": 1.82,
-    "faithfulness": 0.19,
-    "local_stability": 0.04
+    "permutation": 0.74,
+    "lime": 2.2,
+    "faithfulness": 0.23,
+    "local_stability": 0.05
   },
   "warnings": [],
-  "total_s": 2.75
+  "total_s": 3.35
 }
