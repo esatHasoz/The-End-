@@ -1,0 +1,170 @@
+12:09:59   test'te sahte ipucu etiketten bağımsız: 26 with_inj_spurious koşusu atlandı
+12:09:59 A5 a5-v1.3 | test:heldout | 78 koşu | yöntemler ['model', 'shap', 'permutation', 'lime'] | quick=False
+12:09:59   78 koşu yapılacak, 0 önceden bitmiş (atlanacak)
+12:09:59 == nf3_cse_cic_ids2018: test:heldout yükleniyor (39 koşu, 0 bitmiş)
+12:09:59   [1/78] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | dtree
+12:10:00     bitti 0.91s {'shap': 0.02, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 4.0%
+12:10:00   [2/78] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | ebm
+12:10:02     bitti 1.79s {'shap': 0.0, 'permutation': 0.38, 'lime': 1.21, 'faithfulness': 0.08, 'local_stability': 0.03} | değişim 4.0%
+12:10:02   [3/78] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | iforest
+12:10:09     bitti 6.6s {'shap': 1.72, 'permutation': 3.07, 'faithfulness': 0.27, 'local_stability': 1.47} | değişim 1.0%
+12:10:09   [4/78] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | lightgbm
+12:10:11     bitti 2.09s {'shap': 0.04, 'permutation': 0.52, 'lime': 1.29, 'faithfulness': 0.12, 'local_stability': 0.05} | değişim 2.0%
+12:10:11   [5/78] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | logreg
+12:10:11     bitti 0.36s {'shap': 0.0, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 0.03} | değişim 0.0%
+12:10:11   [6/78] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | mlp
+12:10:27     bitti 16.34s {'shap': 10.57, 'permutation': 0.28, 'lime': 1.13, 'faithfulness': 0.05, 'local_stability': 4.26} | değişim 0.0%
+12:10:27   [7/78] nf3_cse_cic_ids2018 | binary | no_fingerprint | main | rf
+12:10:44     bitti 16.67s {'shap': 5.41, 'permutation': 3.88, 'lime': 4.24, 'faithfulness': 0.82, 'local_stability': 2.19} | değişim 0.0%
+12:10:44   [8/78] nf3_cse_cic_ids2018 | binary | no_inject | main | dtree
+12:10:44     bitti 0.39s {'shap': 0.01, 'permutation': 0.27, 'faithfulness': 0.03, 'local_stability': 0.03} | değişim 0.0%
+12:10:44   [9/78] nf3_cse_cic_ids2018 | binary | no_inject | main | ebm
+12:10:46     bitti 2.07s {'shap': 0.0, 'permutation': 0.46, 'lime': 1.42, 'faithfulness': 0.09, 'local_stability': 0.03} | değişim 3.0%
+12:10:46   [10/78] nf3_cse_cic_ids2018 | binary | no_inject | main | iforest
+12:10:54     bitti 7.75s {'shap': 2.02, 'permutation': 3.65, 'faithfulness': 0.28, 'local_stability': 1.71} | değişim 1.0%
+12:10:54   [11/78] nf3_cse_cic_ids2018 | binary | no_inject | main | lightgbm
+12:10:57     bitti 2.49s {'shap': 0.04, 'permutation': 0.66, 'lime': 1.54, 'faithfulness': 0.13, 'local_stability': 0.06} | değişim 1.5%
+12:10:57   [12/78] nf3_cse_cic_ids2018 | binary | no_inject | main | logreg
+12:10:57     bitti 0.39s {'shap': 0.0, 'permutation': 0.27, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 0.0%
+12:10:57   [13/78] nf3_cse_cic_ids2018 | binary | no_inject | main | mlp
+12:11:14     bitti 17.0s {'shap': 10.91, 'permutation': 0.32, 'lime': 1.25, 'faithfulness': 0.05, 'local_stability': 4.39} | değişim 2.5%
+12:11:14   [14/78] nf3_cse_cic_ids2018 | binary | no_inject | main | rf
+12:11:31     bitti 17.03s {'shap': 5.28, 'permutation': 4.39, 'lime': 4.26, 'faithfulness': 0.84, 'local_stability': 2.14} | değişim 0.0%
+12:11:31   [15/78] nf3_cse_cic_ids2018 | binary | no_shortcut | main | dtree
+12:11:32     bitti 0.57s {'shap': 0.15, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 0.1} | değişim 4.0%
+12:11:32   [16/78] nf3_cse_cic_ids2018 | binary | no_shortcut | main | ebm
+12:11:33     bitti 1.76s {'shap': 0.0, 'permutation': 0.35, 'lime': 1.22, 'faithfulness': 0.08, 'local_stability': 0.03} | değişim 5.0%
+12:11:33   [17/78] nf3_cse_cic_ids2018 | binary | no_shortcut | main | iforest
+12:11:40     bitti 6.49s {'shap': 1.69, 'permutation': 2.99, 'faithfulness': 0.26, 'local_stability': 1.45} | değişim 1.0%
+12:11:40   [18/78] nf3_cse_cic_ids2018 | binary | no_shortcut | main | lightgbm
+12:11:42     bitti 2.1s {'shap': 0.04, 'permutation': 0.52, 'lime': 1.31, 'faithfulness': 0.12, 'local_stability': 0.05} | değişim 1.0%
+12:11:42   [19/78] nf3_cse_cic_ids2018 | binary | no_shortcut | main | logreg
+12:11:42     bitti 0.35s {'shap': 0.0, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 0.03} | değişim 1.0%
+12:11:42   [20/78] nf3_cse_cic_ids2018 | binary | no_shortcut | main | mlp
+12:11:53     bitti 10.65s {'shap': 6.6, 'permutation': 0.24, 'lime': 1.09, 'faithfulness': 0.04, 'local_stability': 2.62} | değişim 2.5%
+12:11:53   [21/78] nf3_cse_cic_ids2018 | binary | no_shortcut | main | rf
+12:12:09     bitti 16.06s {'shap': 5.18, 'permutation': 3.66, 'lime': 4.21, 'faithfulness': 0.8, 'local_stability': 2.1} | değişim 0.0%
+12:12:09   [22/78] nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | dtree
+12:12:15     UYARI prediction_change_rate 0.060 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: IN_BYTES 0.01, DST_TO_SRC_AVG_THROUGHPUT 0.01, OUT_BYTES 0.00, SRC_TO_DST_IAT_STDDEV 0.00
+12:12:17     bitti 7.85s {'shap': 4.96, 'permutation': 0.24, 'faithfulness': 0.03, 'local_stability': 2.41} | değişim 6.0%
+12:12:17   [23/78] nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | ebm
+12:12:19     bitti 2.14s {'shap': 0.01, 'permutation': 0.44, 'lime': 1.33, 'faithfulness': 0.1, 'local_stability': 0.04} | değişim 4.0%
+12:12:19   [24/78] nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | lightgbm
+12:12:45     UYARI prediction_change_rate 0.100 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: IN_BYTES 0.01, SRC_TO_DST_SECOND_BYTES 0.01, DST_TO_SRC_AVG_THROUGHPUT 0.01, OUT_BYTES 0.00, DST_TO_SRC_SECOND_BYTES 0.00
+12:12:46     bitti 26.57s {'shap': 1.2, 'permutation': 10.33, 'lime': 10.83, 'faithfulness': 2.85, 'local_stability': 1.04} | değişim 10.0%
+12:12:46   [25/78] nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | logreg
+12:12:46     UYARI prediction_change_rate 0.060 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: FLOW_DURATION_MILLISECONDS 0.05, IN_BYTES 0.02, OUT_PKTS 0.02, DST_TO_SRC_AVG_THROUGHPUT 0.02, OUT_BYTES 0.01
+12:12:46     bitti 0.66s {'shap': 0.01, 'permutation': 0.24, 'faithfulness': 0.03, 'local_stability': 0.17} | değişim 6.0%
+12:12:46   [26/78] nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | mlp
+12:13:09     bitti 22.48s {'shap': 14.62, 'permutation': 0.29, 'lime': 1.2, 'faithfulness': 0.05, 'local_stability': 6.11} | değişim 0.0%
+12:13:09   [27/78] nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | rf
+12:17:17     NOT SHAP süre sınırı (240s): 300 satırdan 280 satır açıklandı
+12:19:17     bitti 368.22s {'shap': 247.65, 'permutation': 7.43, 'lime': 4.55, 'faithfulness': 1.29, 'local_stability': 106.55} | değişim 5.0%
+12:19:17   [28/78] nf3_cse_cic_ids2018 | multiclass | no_inject | main | dtree
+12:19:22     bitti 4.76s {'shap': 2.89, 'permutation': 0.27, 'faithfulness': 0.03, 'local_stability': 1.36} | değişim 4.0%
+12:19:22   [29/78] nf3_cse_cic_ids2018 | multiclass | no_inject | main | ebm
+12:19:24     bitti 2.6s {'shap': 0.01, 'permutation': 0.54, 'lime': 1.64, 'faithfulness': 0.13, 'local_stability': 0.04} | değişim 1.5%
+12:19:24   [30/78] nf3_cse_cic_ids2018 | multiclass | no_inject | main | lightgbm
+12:19:51     bitti 26.22s {'shap': 4.26, 'permutation': 9.76, 'lime': 7.57, 'faithfulness': 2.22, 'local_stability': 2.06} | değişim 5.0%
+12:19:51   [31/78] nf3_cse_cic_ids2018 | multiclass | no_inject | main | logreg
+12:19:51     bitti 0.58s {'shap': 0.01, 'permutation': 0.28, 'faithfulness': 0.03, 'local_stability': 0.05} | değişim 4.5%
+12:19:51   [32/78] nf3_cse_cic_ids2018 | multiclass | no_inject | main | mlp
+12:20:10     bitti 18.42s {'shap': 11.88, 'permutation': 0.31, 'lime': 1.29, 'faithfulness': 0.05, 'local_stability': 4.67} | değişim 0.0%
+12:20:10   [33/78] nf3_cse_cic_ids2018 | multiclass | no_inject | main | rf
+12:24:17     NOT SHAP süre sınırı (240s): 300 satırdan 160 satır açıklandı
+12:27:39     bitti 449.0s {'shap': 246.53, 'permutation': 9.78, 'lime': 4.67, 'faithfulness': 1.44, 'local_stability': 185.7} | değişim 5.0%
+12:27:39   [34/78] nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | dtree
+12:27:46     bitti 7.34s {'shap': 4.68, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 2.18} | değişim 3.5%
+12:27:46   [35/78] nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | ebm
+12:27:48     bitti 2.08s {'shap': 0.01, 'permutation': 0.42, 'lime': 1.28, 'faithfulness': 0.1, 'local_stability': 0.04} | değişim 2.5%
+12:27:48   [36/78] nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | lightgbm
+12:28:11     UYARI prediction_change_rate 0.109 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: OUT_BYTES 0.02, IN_BYTES 0.01, DST_TO_SRC_AVG_THROUGHPUT 0.01, DURATION_OUT 0.00, SRC_TO_DST_AVG_THROUGHPUT 0.00
+12:28:12     bitti 23.87s {'shap': 2.14, 'permutation': 8.88, 'lime': 8.73, 'faithfulness': 2.34, 'local_stability': 1.44} | değişim 10.9%
+12:28:12   [37/78] nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | logreg
+12:28:13     UYARI prediction_change_rate 0.075 > 0.05 (eps 0.0016); en çok değiştiren feature'lar: FLOW_DURATION_MILLISECONDS 0.05, OUT_PKTS 0.05, OUT_BYTES 0.02, NUM_PKTS_UP_TO_128_BYTES 0.02, SRC_TO_DST_AVG_THROUGHPUT 0.01
+12:28:13     bitti 0.64s {'shap': 0.01, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 0.16} | değişim 7.5%
+12:28:13   [38/78] nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | mlp
+12:28:36     bitti 23.43s {'shap': 15.46, 'permutation': 0.29, 'lime': 1.22, 'faithfulness': 0.05, 'local_stability': 6.2} | değişim 4.8%
+12:28:36   [39/78] nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | rf
+12:32:38     NOT SHAP süre sınırı (240s): 300 satırdan 280 satır açıklandı
+12:34:35     bitti 359.47s {'shap': 241.34, 'permutation': 7.25, 'lime': 4.52, 'faithfulness': 1.25, 'local_stability': 104.36} | değişim 3.3%
+12:34:35 == nf3_unsw_nb15: test:heldout yükleniyor (39 koşu, 0 bitmiş)
+12:34:36   [40/78] nf3_unsw_nb15 | binary | no_fingerprint | main | dtree
+12:34:36     bitti 0.52s {'shap': 0.01, 'permutation': 0.24, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 0.0%
+12:34:36   [41/78] nf3_unsw_nb15 | binary | no_fingerprint | main | ebm
+12:34:39     bitti 2.27s {'shap': 0.01, 'permutation': 0.45, 'lime': 1.48, 'faithfulness': 0.1, 'local_stability': 0.04} | değişim 0.0%
+12:34:39   [42/78] nf3_unsw_nb15 | binary | no_fingerprint | main | iforest
+12:34:47     bitti 8.41s {'shap': 2.19, 'permutation': 3.81, 'faithfulness': 0.31, 'local_stability': 1.86} | değişim 0.0%
+12:34:47   [43/78] nf3_unsw_nb15 | binary | no_fingerprint | main | lightgbm
+12:34:50     bitti 2.87s {'shap': 0.1, 'permutation': 0.66, 'lime': 1.67, 'faithfulness': 0.15, 'local_stability': 0.08} | değişim 0.0%
+12:34:50   [44/78] nf3_unsw_nb15 | binary | no_fingerprint | main | logreg
+12:34:50     bitti 0.51s {'shap': 0.01, 'permutation': 0.24, 'faithfulness': 0.03, 'local_stability': 0.03} | değişim 1.5%
+12:34:50   [45/78] nf3_unsw_nb15 | binary | no_fingerprint | main | mlp
+12:35:09     bitti 18.53s {'shap': 11.87, 'permutation': 0.28, 'lime': 1.34, 'faithfulness': 0.05, 'local_stability': 4.79} | değişim 0.0%
+12:35:09   [46/78] nf3_unsw_nb15 | binary | no_fingerprint | main | rf
+12:35:18     bitti 9.42s {'shap': 0.84, 'permutation': 3.44, 'lime': 3.84, 'faithfulness': 0.69, 'local_stability': 0.38} | değişim 0.0%
+12:35:18   [47/78] nf3_unsw_nb15 | binary | no_inject | main | dtree
+12:35:19     bitti 0.54s {'shap': 0.0, 'permutation': 0.27, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 0.0%
+12:35:19   [48/78] nf3_unsw_nb15 | binary | no_inject | main | ebm
+12:35:22     bitti 2.66s {'shap': 0.01, 'permutation': 0.5, 'lime': 1.81, 'faithfulness': 0.1, 'local_stability': 0.04} | değişim 0.0%
+12:35:22   [49/78] nf3_unsw_nb15 | binary | no_inject | main | iforest
+12:35:31     bitti 9.84s {'shap': 2.71, 'permutation': 4.27, 'faithfulness': 0.32, 'local_stability': 2.3} | değişim 0.0%
+12:35:31   [50/78] nf3_unsw_nb15 | binary | no_inject | main | lightgbm
+12:35:35     bitti 3.57s {'shap': 0.07, 'permutation': 0.93, 'lime': 2.1, 'faithfulness': 0.19, 'local_stability': 0.07} | değişim 0.0%
+12:35:35   [51/78] nf3_unsw_nb15 | binary | no_inject | main | logreg
+12:35:35     bitti 0.55s {'shap': 0.01, 'permutation': 0.27, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 0.0%
+12:35:35   [52/78] nf3_unsw_nb15 | binary | no_inject | main | mlp
+12:35:48     bitti 12.89s {'shap': 7.55, 'permutation': 0.29, 'lime': 1.67, 'faithfulness': 0.04, 'local_stability': 3.14} | değişim 0.0%
+12:35:48   [53/78] nf3_unsw_nb15 | binary | no_inject | main | rf
+12:35:57     bitti 8.58s {'shap': 0.31, 'permutation': 3.54, 'lime': 3.69, 'faithfulness': 0.63, 'local_stability': 0.16} | değişim 0.0%
+12:35:57   [54/78] nf3_unsw_nb15 | binary | no_shortcut | main | dtree
+12:35:57     bitti 0.52s {'shap': 0.02, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 1.5%
+12:35:57   [55/78] nf3_unsw_nb15 | binary | no_shortcut | main | ebm
+12:36:00     bitti 2.25s {'shap': 0.01, 'permutation': 0.39, 'lime': 1.53, 'faithfulness': 0.09, 'local_stability': 0.04} | değişim 0.0%
+12:36:00   [56/78] nf3_unsw_nb15 | binary | no_shortcut | main | iforest
+12:36:08     bitti 8.15s {'shap': 2.24, 'permutation': 3.48, 'faithfulness': 0.31, 'local_stability': 1.89} | değişim 0.0%
+12:36:08   [57/78] nf3_unsw_nb15 | binary | no_shortcut | main | lightgbm
+12:36:11     bitti 3.03s {'shap': 0.14, 'permutation': 0.71, 'lime': 1.72, 'faithfulness': 0.15, 'local_stability': 0.1} | değişim 0.0%
+12:36:11   [58/78] nf3_unsw_nb15 | binary | no_shortcut | main | logreg
+12:36:11     bitti 0.49s {'shap': 0.0, 'permutation': 0.23, 'faithfulness': 0.03, 'local_stability': 0.03} | değişim 0.5%
+12:36:11   [59/78] nf3_unsw_nb15 | binary | no_shortcut | main | mlp
+12:36:29     bitti 17.98s {'shap': 11.47, 'permutation': 0.27, 'lime': 1.37, 'faithfulness': 0.06, 'local_stability': 4.62} | değişim 0.0%
+12:36:29   [60/78] nf3_unsw_nb15 | binary | no_shortcut | main | rf
+12:36:41     bitti 11.21s {'shap': 1.68, 'permutation': 3.53, 'lime': 4.27, 'faithfulness': 0.76, 'local_stability': 0.74} | değişim 0.0%
+12:36:41   [61/78] nf3_unsw_nb15 | multiclass | no_fingerprint | main | dtree
+12:36:43     bitti 1.91s {'shap': 0.59, 'permutation': 0.25, 'faithfulness': 0.03, 'local_stability': 0.28} | değişim 4.5%
+12:36:43   [62/78] nf3_unsw_nb15 | multiclass | no_fingerprint | main | ebm
+12:36:46     bitti 3.3s {'shap': 0.02, 'permutation': 0.6, 'lime': 1.61, 'faithfulness': 0.18, 'local_stability': 0.05} | değişim 2.0%
+12:36:46   [63/78] nf3_unsw_nb15 | multiclass | no_fingerprint | main | lightgbm
+12:36:52     bitti 5.89s {'shap': 0.31, 'permutation': 1.67, 'lime': 2.37, 'faithfulness': 0.59, 'local_stability': 0.18} | değişim 1.0%
+12:36:52   [64/78] nf3_unsw_nb15 | multiclass | no_fingerprint | main | logreg
+12:36:53     bitti 1.1s {'shap': 0.01, 'permutation': 0.25, 'faithfulness': 0.03, 'local_stability': 0.05} | değişim 4.5%
+12:36:53   [65/78] nf3_unsw_nb15 | multiclass | no_fingerprint | main | mlp
+12:37:18     bitti 24.71s {'shap': 15.86, 'permutation': 0.33, 'lime': 1.5, 'faithfulness': 0.07, 'local_stability': 6.2} | değişim 5.0%
+12:37:18   [66/78] nf3_unsw_nb15 | multiclass | no_fingerprint | main | rf
+12:37:47     bitti 29.66s {'shap': 11.6, 'permutation': 5.51, 'lime': 5.3, 'faithfulness': 1.42, 'local_stability': 4.96} | değişim 4.7%
+12:37:47   [67/78] nf3_unsw_nb15 | multiclass | no_inject | main | dtree
+12:37:49     bitti 1.93s {'shap': 0.58, 'permutation': 0.29, 'faithfulness': 0.04, 'local_stability': 0.27} | değişim 5.0%
+12:37:49   [68/78] nf3_unsw_nb15 | multiclass | no_inject | main | ebm
+12:37:53     bitti 3.65s {'shap': 0.02, 'permutation': 0.73, 'lime': 1.79, 'faithfulness': 0.2, 'local_stability': 0.04} | değişim 5.0%
+12:37:53   [69/78] nf3_unsw_nb15 | multiclass | no_inject | main | lightgbm
+12:38:00     bitti 7.2s {'shap': 0.38, 'permutation': 2.27, 'lime': 2.81, 'faithfulness': 0.74, 'local_stability': 0.22} | değişim 4.5%
+12:38:00   [70/78] nf3_unsw_nb15 | multiclass | no_inject | main | logreg
+12:38:01     bitti 1.15s {'shap': 0.02, 'permutation': 0.29, 'faithfulness': 0.04, 'local_stability': 0.05} | değişim 1.0%
+12:38:01   [71/78] nf3_unsw_nb15 | multiclass | no_inject | main | mlp
+12:38:27     bitti 25.42s {'shap': 16.25, 'permutation': 0.37, 'lime': 1.46, 'faithfulness': 0.06, 'local_stability': 6.51} | değişim 2.5%
+12:38:27   [72/78] nf3_unsw_nb15 | multiclass | no_inject | main | rf
+12:38:57     bitti 30.37s {'shap': 11.6, 'permutation': 6.36, 'lime': 5.18, 'faithfulness': 1.45, 'local_stability': 4.92} | değişim 4.7%
+12:38:57   [73/78] nf3_unsw_nb15 | multiclass | no_shortcut | main | dtree
+12:38:59     bitti 1.82s {'shap': 0.53, 'permutation': 0.25, 'faithfulness': 0.04, 'local_stability': 0.26} | değişim 4.0%
+12:38:59   [74/78] nf3_unsw_nb15 | multiclass | no_shortcut | main | ebm
+12:39:02     bitti 3.24s {'shap': 0.02, 'permutation': 0.58, 'lime': 1.54, 'faithfulness': 0.18, 'local_stability': 0.05} | değişim 4.5%
+12:39:02   [75/78] nf3_unsw_nb15 | multiclass | no_shortcut | main | lightgbm
+12:39:09     bitti 7.3s {'shap': 0.45, 'permutation': 2.09, 'lime': 2.95, 'faithfulness': 0.81, 'local_stability': 0.22} | değişim 4.0%
+12:39:09   [76/78] nf3_unsw_nb15 | multiclass | no_shortcut | main | logreg
+12:39:10     bitti 1.11s {'shap': 0.01, 'permutation': 0.24, 'faithfulness': 0.03, 'local_stability': 0.05} | değişim 4.5%
+12:39:10   [77/78] nf3_unsw_nb15 | multiclass | no_shortcut | main | mlp
+12:39:35     bitti 24.5s {'shap': 15.78, 'permutation': 0.32, 'lime': 1.33, 'faithfulness': 0.07, 'local_stability': 6.22} | değişim 0.0%
+12:39:35   [78/78] nf3_unsw_nb15 | multiclass | no_shortcut | main | rf
+12:40:05     bitti 30.36s {'shap': 12.23, 'permutation': 5.37, 'lime': 5.25, 'faithfulness': 1.44, 'local_stability': 5.18} | değişim 4.7%
+12:40:05 bitti: 78 yeni, 0 önceden bitmiş, 0 hata | 1806s

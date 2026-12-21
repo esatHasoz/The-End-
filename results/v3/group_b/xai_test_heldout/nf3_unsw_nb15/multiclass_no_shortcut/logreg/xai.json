@@ -1,0 +1,169 @@
+{
+  "dataset": "nf3_unsw_nb15",
+  "run": "multiclass_no_shortcut",
+  "task": "multiclass",
+  "variant": "no_shortcut",
+  "policy": "main",
+  "model": "logreg",
+  "version": "a5-v1.3",
+  "explain_split": "test:heldout",
+  "n_val": 1132338,
+  "n_sample": 1600,
+  "n_features": 39,
+  "classes": [
+    "Benign",
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "sample_label_counts": {
+    "Fuzzers": 200,
+    "Reconnaissance": 200,
+    "Exploits": 200,
+    "Generic": 200,
+    "DoS": 200,
+    "Benign": 200,
+    "Shellcode": 200,
+    "Analysis": 200
+  },
+  "sample_f1": 0.567572323625965,
+  "has_cue": false,
+  "trained_with": {
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "interpret": null,
+    "numpy": "2.5.5",
+    "python": "3.12.0"
+  },
+  "explained_with": {
+    "sklearn": "1.9.1",
+    "shap": "0.54.1",
+    "interpret": "0.7.8",
+    "numpy": "2.5.5"
+  },
+  "load_warnings": [],
+  "shap_rows": 1000,
+  "permutation_rows": 1000,
+  "methods": [
+    "model",
+    "permutation",
+    "shap"
+  ],
+  "faithfulness": [
+    {
+      "method": "model",
+      "k": 5,
+      "base_f1": 0.567572323625965,
+      "drop_top": 0.39328305527466006,
+      "drop_random": 0.4043125305849774,
+      "faithfulness": -0.011029475310317338
+    },
+    {
+      "method": "model",
+      "k": 10,
+      "base_f1": 0.567572323625965,
+      "drop_top": 0.45715498210371697,
+      "drop_random": 0.4060082743000901,
+      "faithfulness": 0.051146707803626845
+    },
+    {
+      "method": "shap",
+      "k": 5,
+      "base_f1": 0.567572323625965,
+      "drop_top": 0.4051459203292706,
+      "drop_random": 0.4148532556342717,
+      "faithfulness": -0.009707335305001119
+    },
+    {
+      "method": "shap",
+      "k": 10,
+      "base_f1": 0.567572323625965,
+      "drop_top": 0.4847950051747726,
+      "drop_random": 0.46570855451840626,
+      "faithfulness": 0.019086450656366327
+    },
+    {
+      "method": "permutation",
+      "k": 5,
+      "base_f1": 0.567572323625965,
+      "drop_top": 0.5115705238300827,
+      "drop_random": 0.35933129013661647,
+      "faithfulness": 0.15223923369346626
+    },
+    {
+      "method": "permutation",
+      "k": 10,
+      "base_f1": 0.567572323625965,
+      "drop_top": 0.5339023108261535,
+      "drop_random": 0.42414125758292914,
+      "faithfulness": 0.10976105324322433
+    }
+  ],
+  "agreement": [
+    {
+      "a": "model",
+      "b": "permutation",
+      "spearman": 0.815182186234818,
+      "top10_overlap": 0.7
+    },
+    {
+      "a": "model",
+      "b": "shap",
+      "spearman": 0.947165991902834,
+      "top10_overlap": 0.8
+    },
+    {
+      "a": "permutation",
+      "b": "shap",
+      "spearman": 0.8238866396761133,
+      "top10_overlap": 0.7
+    }
+  ],
+  "split_half": {
+    "shap": {
+      "spearman": 0.9951417004048583,
+      "top10_overlap": 0.9
+    },
+    "permutation": {
+      "spearman": 0.9809200883051828,
+      "top10_overlap": 1.0
+    }
+  },
+  "fingerprint_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "shortcut_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0
+  },
+  "n_fingerprint_features": 0,
+  "n_shortcut_features": 0,
+  "local_stability": {
+    "eps": 0.0125,
+    "prediction_change_rate": 0.045,
+    "fixed_features": 13,
+    "perturbed_features": 26,
+    "flip_features": {},
+    "spearman_mean": 0.9996882591093117,
+    "spearman_median": 0.9997975708502025,
+    "top10_overlap_mean": 0.998,
+    "rows": 200
+  },
+  "timing_s": {
+    "shap": 0.01,
+    "permutation": 0.24,
+    "faithfulness": 0.03,
+    "local_stability": 0.05
+  },
+  "warnings": [],
+  "total_s": 1.11
+}

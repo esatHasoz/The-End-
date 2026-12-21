@@ -1606,3 +1606,253 @@
 22:50:33     TEST heldout: f1=0.6119 mcc=0.2021 fpr=0.14766558414322864 | within: f1=0.7728 mcc=0.5133 fpr=0.14766558414322864 | all: f1=0.6817 mcc=0.5080 fpr=0.14766558414322864
 22:50:33 bitti
 22:50:33 bitti
+22:25:45 == nf3_cse_cic_ids2018: yükleniyor
+22:25:45   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+22:25:46   nf3_cse_cic_ids2018 | multiclass | no_inject | main | ebm | train (345296, 46) val (81171, 46) test: heldout 343676 within 357927 all 367815
+22:29:13 == nf3_cse_cic_ids2018: yükleniyor
+22:29:13   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+22:29:14   nf3_cse_cic_ids2018 | multiclass | no_inject | main | ebm | train (345296, 46) val (81171, 46) test: heldout 343676 within 357927 all 367815
+22:36:45     ebm {'interactions': 0, 'val_f1_macro': 0.8293106740891284, 'fit_seconds': 451.6}
+22:45:28     ebm {'interactions': 10, 'val_f1_macro': 0.8282172064061123, 'fit_seconds': 522.87}
+22:45:32     TEST heldout: f1=0.5095 mcc=0.1423 fpr=0.3737551979100507 | within: f1=0.8601 mcc=0.3956 fpr=0.3737551979100507 | all: f1=0.7414 mcc=0.3969 fpr=0.3737551979100507
+22:45:32 bitti
+22:45:34 == nf3_unsw_nb15: yükleniyor
+22:45:35   nf3_unsw_nb15 | binary | no_inject | main | ebm | train (215707, 47) val (53375, 47) test: heldout 1132338 within 1038182 all 1133004
+22:48:08     ebm {'interactions': 0, 'val_f1_macro': 1.0, 'fit_seconds': 153.01}
+22:50:50     ebm {'interactions': 10, 'val_f1_macro': 1.0, 'fit_seconds': 162.26}
+22:50:55     TEST heldout: f1=0.9939 mcc=0.9879 fpr=0.002041414301080658 | within: f1=0.6925 mcc=0.4886 fpr=0.002041414301080658 | all: f1=0.9940 mcc=0.9880 fpr=0.002041414301080658
+22:50:57   nf3_unsw_nb15 | binary | no_inject | main | mlp | train (215707, 47) val (53375, 47) test: heldout 1132338 within 1038182 all 1133004
+22:50:59     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9996837037037036, 'fit_seconds': 1.77}
+22:51:02     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9995254244292707, 'fit_seconds': 3.33}
+22:51:04     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9996837037037036, 'fit_seconds': 1.75}
+22:51:07     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9996044656973615, 'fit_seconds': 3.3}
+22:51:10     TEST heldout: f1=0.9931 mcc=0.9863 fpr=0.0023170727005655816 | within: f1=0.6777 mcc=0.4652 fpr=0.0023170727005655816 | all: f1=0.9931 mcc=0.9863 fpr=0.0023170727005655816
+22:51:10   nf3_unsw_nb15 | binary | no_inject | main | iforest | train (215707, 47) val (53375, 47) test: heldout 1132338 within 1038182 all 1133004
+22:51:12     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.4915783922381297, 'fit_seconds': 1.61}
+22:51:14     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.5075526605245102, 'fit_seconds': 1.89}
+22:51:55     TEST heldout: f1=0.4994 mcc=0.0322 fpr=0.014364115830502854 | within: f1=0.4965 mcc=-0.0015 fpr=0.014364115830502854 | all: f1=0.4991 mcc=0.0320 fpr=0.014364115830502854
+22:51:56   nf3_unsw_nb15 | binary | with_inj_spurious | main | ebm | train (215707, 48) val (53375, 48) test: heldout 1132338 within 1038182 all 1133004
+22:53:53     ebm {'interactions': 0, 'val_f1_macro': 1.0, 'fit_seconds': 117.59}
+22:58:33     ebm {'interactions': 10, 'val_f1_macro': 1.0, 'fit_seconds': 280.27}
+22:58:38     TEST heldout: f1=0.9960 mcc=0.9921 fpr=0.0012558842466043898 | within: f1=0.7507 mcc=0.5769 fpr=0.0012558842466043898 | all: f1=0.9961 mcc=0.9921 fpr=0.0012558842466043898
+22:58:40   nf3_unsw_nb15 | binary | with_inj_spurious | main | mlp | train (215707, 48) val (53375, 48) test: heldout 1132338 within 1038182 all 1133004
+22:58:42     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9999209368482368, 'fit_seconds': 2.09}
+22:58:45     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9997628760493201, 'fit_seconds': 3.51}
+22:58:47     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9999209368482368, 'fit_seconds': 2.04}
+22:58:51     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9999209150003625, 'fit_seconds': 3.47}
+22:58:54     TEST heldout: f1=0.9914 mcc=0.9829 fpr=0.002245748499300252 | within: f1=0.6793 mcc=0.4653 fpr=0.002245748499300252 | all: f1=0.9915 mcc=0.9830 fpr=0.002245748499300252
+22:58:54   nf3_unsw_nb15 | binary | with_inj_spurious | main | iforest | train (215707, 48) val (53375, 48) test: heldout 1132338 within 1038182 all 1133004
+22:58:55     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.49491583437353176, 'fit_seconds': 1.55}
+22:58:58     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.5147402650209845, 'fit_seconds': 1.95}
+22:59:37     TEST heldout: f1=0.5007 mcc=0.0353 fpr=0.014500981189687677 | within: f1=0.4965 mcc=-0.0015 fpr=0.014500981189687677 | all: f1=0.5005 mcc=0.0351 fpr=0.014500981189687677
+22:59:38   nf3_unsw_nb15 | binary | no_fingerprint | main | ebm | train (215707, 41) val (53375, 41) test: heldout 1132338 within 1038182 all 1133004
+23:01:34     ebm {'interactions': 0, 'val_f1_macro': 0.9994468635348865, 'fit_seconds': 115.88}
+23:03:48     ebm {'interactions': 10, 'val_f1_macro': 0.9996047934155335, 'fit_seconds': 134.51}
+23:03:53     TEST heldout: f1=0.9931 mcc=0.9863 fpr=0.002322855743911419 | within: f1=0.6774 mcc=0.4648 fpr=0.002322855743911419 | all: f1=0.9932 mcc=0.9864 fpr=0.002322855743911419
+23:03:55   nf3_unsw_nb15 | binary | no_fingerprint | main | mlp | train (215707, 41) val (53375, 41) test: heldout 1132338 within 1038182 all 1133004
+23:03:57     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9988143802466006, 'fit_seconds': 2.41}
+23:04:01     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9991312652078619, 'fit_seconds': 3.4}
+23:04:03     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9988143802466006, 'fit_seconds': 2.38}
+23:04:07     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9987351642767452, 'fit_seconds': 4.08}
+23:04:11     TEST heldout: f1=0.9931 mcc=0.9863 fpr=0.0023218919033537798 | within: f1=0.6774 mcc=0.4648 fpr=0.0023218919033537798 | all: f1=0.9932 mcc=0.9864 fpr=0.0023218919033537798
+23:04:11   nf3_unsw_nb15 | binary | no_fingerprint | main | iforest | train (215707, 41) val (53375, 41) test: heldout 1132338 within 1038182 all 1133004
+23:04:12     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.4918358905613346, 'fit_seconds': 1.51}
+23:04:14     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.5135083103840824, 'fit_seconds': 1.72}
+23:04:51     TEST heldout: f1=0.5115 mcc=0.0671 fpr=0.012559806306601537 | within: f1=0.4970 mcc=-0.0011 fpr=0.012559806306601537 | all: f1=0.5112 mcc=0.0668 fpr=0.012559806306601537
+23:04:52   nf3_unsw_nb15 | binary | no_shortcut | main | ebm | train (215707, 39) val (53375, 39) test: heldout 1132338 within 1038182 all 1133004
+23:11:13     ebm {'interactions': 0, 'val_f1_macro': 0.9990508488585415, 'fit_seconds': 381.02}
+23:18:17     ebm {'interactions': 10, 'val_f1_macro': 0.9989718950047127, 'fit_seconds': 424.69}
+23:18:21     TEST heldout: f1=0.9931 mcc=0.9862 fpr=0.002325747265584338 | within: f1=0.6770 mcc=0.4639 fpr=0.002325747265584338 | all: f1=0.9931 mcc=0.9863 fpr=0.002325747265584338
+23:18:23   nf3_unsw_nb15 | binary | no_shortcut | main | mlp | train (215707, 39) val (53375, 39) test: heldout 1132338 within 1038182 all 1133004
+23:18:26     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9984986295946923, 'fit_seconds': 3.45}
+23:18:33     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9982646846881611, 'fit_seconds': 6.84}
+23:18:37     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9983410485914715, 'fit_seconds': 3.45}
+23:18:43     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.998578237842336, 'fit_seconds': 6.35}
+23:18:46     TEST heldout: f1=0.9929 mcc=0.9859 fpr=0.00234502407673713 | within: f1=0.6756 mcc=0.4612 fpr=0.00234502407673713 | all: f1=0.9930 mcc=0.9860 fpr=0.00234502407673713
+23:18:46   nf3_unsw_nb15 | binary | no_shortcut | main | iforest | train (215707, 39) val (53375, 39) test: heldout 1132338 within 1038182 all 1133004
+23:18:48     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.48899629057036736, 'fit_seconds': 1.5}
+23:18:50     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.5090481696587241, 'fit_seconds': 1.86}
+23:19:28     TEST heldout: f1=0.5049 mcc=0.0502 fpr=0.01266775644905717 | within: f1=0.4970 mcc=-0.0012 fpr=0.01266775644905717 | all: f1=0.5047 mcc=0.0499 fpr=0.01266775644905717
+23:19:30   nf3_unsw_nb15 | multiclass | no_inject | main | ebm | train (215707, 47) val (53375, 47) test: heldout 1132338 within 1038182 all 1133004
+23:31:13     ebm {'interactions': 0, 'val_f1_macro': 0.5143755872605477, 'fit_seconds': 702.64}
+23:43:38     ebm {'interactions': 10, 'val_f1_macro': 0.5174696688335033, 'fit_seconds': 745.27}
+23:43:50     TEST heldout: f1=0.5269 mcc=0.7305 fpr=0.00224960386153081 | within: f1=0.6454 mcc=0.2441 fpr=0.00224960386153081 | all: f1=0.4247 mcc=0.7287 fpr=0.00224960386153081
+23:43:51   nf3_unsw_nb15 | multiclass | no_inject | main | mlp | train (215707, 47) val (53375, 47) test: heldout 1132338 within 1038182 all 1133004
+23:43:55     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.4977263815533458, 'fit_seconds': 3.98}
+23:44:05     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5540736857569908, 'fit_seconds': 9.92}
+23:44:13     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.49510064232249, 'fit_seconds': 7.4}
+23:44:31     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5428242172279518, 'fit_seconds': 17.88}
+23:44:35     TEST heldout: f1=0.5424 mcc=0.7541 fpr=0.002335385671160734 | within: f1=0.6119 mcc=0.2402 fpr=0.002335385671160734 | all: f1=0.4384 mcc=0.7522 fpr=0.002335385671160734
+23:44:35   ATLANDI nf3_unsw_nb15 | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+23:44:37   nf3_unsw_nb15 | multiclass | with_inj_spurious | main | ebm | train (215707, 48) val (53375, 48) test: heldout 1132338 within 1038182 all 1133004
+23:56:11     ebm {'interactions': 0, 'val_f1_macro': 0.5183084338610481, 'fit_seconds': 693.57}
+00:09:49     ebm {'interactions': 10, 'val_f1_macro': 0.5183491381995365, 'fit_seconds': 818.91}
+00:10:02     TEST heldout: f1=0.5115 mcc=0.7106 fpr=0.002219724804243983 | within: f1=0.6341 mcc=0.2434 fpr=0.002219724804243983 | all: f1=0.4173 mcc=0.7089 fpr=0.002219724804243983
+00:10:04   nf3_unsw_nb15 | multiclass | with_inj_spurious | main | mlp | train (215707, 48) val (53375, 48) test: heldout 1132338 within 1038182 all 1133004
+00:10:10     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.4703067594003709, 'fit_seconds': 6.2}
+00:10:31     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5246882474775603, 'fit_seconds': 21.17}
+00:10:37     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.4694049866290502, 'fit_seconds': 5.97}
+00:10:56     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.516871941154761, 'fit_seconds': 19.03}
+00:11:00     TEST heldout: f1=0.4809 mcc=0.6823 fpr=0.0025512859560720027 | within: f1=0.5901 mcc=0.2308 fpr=0.0025512859560720027 | all: f1=0.3893 mcc=0.6809 fpr=0.0025512859560720027
+00:11:00   ATLANDI nf3_unsw_nb15 | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+00:11:02   nf3_unsw_nb15 | multiclass | no_fingerprint | main | ebm | train (215707, 41) val (53375, 41) test: heldout 1132338 within 1038182 all 1133004
+00:28:14     ebm {'interactions': 0, 'val_f1_macro': 0.48742211436848815, 'fit_seconds': 1031.0}
+00:46:52     ebm {'interactions': 10, 'val_f1_macro': 0.49520146368712725, 'fit_seconds': 1118.17}
+00:47:03     TEST heldout: f1=0.5181 mcc=0.7219 fpr=0.0024269505241364953 | within: f1=0.6473 mcc=0.2370 fpr=0.0024269505241364953 | all: f1=0.4167 mcc=0.7202 fpr=0.0024269505241364953
+00:47:04   nf3_unsw_nb15 | multiclass | no_fingerprint | main | mlp | train (215707, 41) val (53375, 41) test: heldout 1132338 within 1038182 all 1133004
+00:47:10     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.46315811709627, 'fit_seconds': 5.72}
+00:47:18     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.4875342550819585, 'fit_seconds': 7.64}
+00:47:23     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.46809442158448933, 'fit_seconds': 5.82}
+00:47:42     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5154075860643452, 'fit_seconds': 18.31}
+00:47:46     TEST heldout: f1=0.5190 mcc=0.7196 fpr=0.0023575540039864444 | within: f1=0.6169 mcc=0.2381 fpr=0.0023575540039864444 | all: f1=0.4192 mcc=0.7179 fpr=0.0023575540039864444
+00:47:46   ATLANDI nf3_unsw_nb15 | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+00:47:48   nf3_unsw_nb15 | multiclass | no_shortcut | main | ebm | train (215707, 39) val (53375, 39) test: heldout 1132338 within 1038182 all 1133004
+01:04:47     ebm {'interactions': 0, 'val_f1_macro': 0.4848337167291187, 'fit_seconds': 1018.67}
+01:22:46     ebm {'interactions': 10, 'val_f1_macro': 0.48509931384008487, 'fit_seconds': 1078.74}
+01:22:56     TEST heldout: f1=0.5151 mcc=0.7175 fpr=0.002887666310688221 | within: f1=0.6388 mcc=0.2214 fpr=0.002887666310688221 | all: f1=0.4144 mcc=0.7158 fpr=0.002887666310688221
+01:22:58   nf3_unsw_nb15 | multiclass | no_shortcut | main | mlp | train (215707, 39) val (53375, 39) test: heldout 1132338 within 1038182 all 1133004
+01:23:07     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.4981757116081014, 'fit_seconds': 8.57}
+01:23:19     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5264446605210391, 'fit_seconds': 12.04}
+01:23:23     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.47022017242258923, 'fit_seconds': 4.65}
+01:23:35     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5160923229078728, 'fit_seconds': 11.75}
+01:23:39     TEST heldout: f1=0.5291 mcc=0.7463 fpr=0.0029165815274174085 | within: f1=0.6084 mcc=0.2183 fpr=0.0029165815274174085 | all: f1=0.4306 mcc=0.7445 fpr=0.0029165815274174085
+01:23:39   ATLANDI nf3_unsw_nb15 | multiclass | no_shortcut | iforest: model sadece ['binary'] görevinde kullanılır
+01:23:39 == nf3_cse_cic_ids2018: yükleniyor
+01:23:40   nf3_cse_cic_ids2018 | binary | no_inject | main | ebm | train (345301, 46) val (81179, 46) test: heldout 343676 within 357934 all 367822
+02:55:16     ebm {'interactions': 0, 'val_f1_macro': 0.9746721297955345, 'fit_seconds': 5495.96}
+04:17:11     ebm {'interactions': 10, 'val_f1_macro': 0.9743116620076169, 'fit_seconds': 4915.23}
+04:17:12     TEST heldout: f1=0.7358 mcc=0.4837 fpr=0.007426869749661461 | within: f1=0.9735 mcc=0.9484 fpr=0.007426869749661461 | all: f1=0.9284 mcc=0.8584 fpr=0.007426869749661461
+04:17:13   nf3_cse_cic_ids2018 | binary | no_inject | main | mlp | train (345301, 46) val (81179, 46) test: heldout 343676 within 357934 all 367822
+04:17:21     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9779116217623964, 'fit_seconds': 7.07}
+04:17:35     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9789340212153077, 'fit_seconds': 14.36}
+04:17:42     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9780780614226192, 'fit_seconds': 7.3}
+04:17:53     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9790763871505753, 'fit_seconds': 10.38}
+04:17:54     TEST heldout: f1=0.7704 mcc=0.5991 fpr=0.0006830682948458303 | within: f1=0.9961 mcc=0.9921 fpr=0.0006830682948458303 | all: f1=0.9437 mcc=0.8924 fpr=0.0006830682948458303
+04:17:54   nf3_cse_cic_ids2018 | binary | no_inject | main | iforest | train (345301, 46) val (81179, 46) test: heldout 343676 within 357934 all 367822
+04:17:56     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.4210225038247039, 'fit_seconds': 1.62}
+04:17:58     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.42795396543244113, 'fit_seconds': 1.93}
+04:18:12     TEST heldout: f1=0.4928 mcc=-0.0137 fpr=0.01983294785912016 | within: f1=0.5115 mcc=0.0414 fpr=0.01983294785912016 | all: f1=0.4988 mcc=0.0275 fpr=0.01983294785912016
+04:18:12   nf3_cse_cic_ids2018 | binary | with_inj_spurious | main | ebm | train (345301, 47) val (81179, 47) test: heldout 343676 within 357934 all 367822
+04:38:25     ebm {'interactions': 0, 'val_f1_macro': 0.9944126686337351, 'fit_seconds': 1213.14}
+05:00:35     ebm {'interactions': 10, 'val_f1_macro': 0.9947111184018818, 'fit_seconds': 1329.41}
+05:00:37     TEST heldout: f1=0.5534 mcc=0.1334 fpr=0.07109602502187017 | within: f1=0.8147 mcc=0.6793 fpr=0.07109602502187017 | all: f1=0.7927 mcc=0.6019 fpr=0.07109602502187017
+05:00:38   nf3_cse_cic_ids2018 | binary | with_inj_spurious | main | mlp | train (345301, 47) val (81179, 47) test: heldout 343676 within 357934 all 367822
+05:00:44     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.994207029077161, 'fit_seconds': 6.73}
+05:00:51     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9939597797811952, 'fit_seconds': 7.11}
+05:00:57     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9941553500427738, 'fit_seconds': 5.53}
+05:01:08     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9939728762778612, 'fit_seconds': 10.72}
+05:01:09     TEST heldout: f1=0.5715 mcc=0.1787 fpr=0.07363955564609873 | within: f1=0.8012 mcc=0.6506 fpr=0.07363955564609873 | all: f1=0.7883 mcc=0.5943 fpr=0.07363955564609873
+05:01:09   nf3_cse_cic_ids2018 | binary | with_inj_spurious | main | iforest | train (345301, 47) val (81179, 47) test: heldout 343676 within 357934 all 367822
+05:01:10     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.4275714257068856, 'fit_seconds': 1.54}
+05:01:13     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.43071130877513797, 'fit_seconds': 1.81}
+05:01:26     TEST heldout: f1=0.4933 mcc=-0.0129 fpr=0.02089050535070164 | within: f1=0.5116 mcc=0.0405 fpr=0.02089050535070164 | all: f1=0.4993 mcc=0.0271 fpr=0.02089050535070164
+05:01:26   nf3_cse_cic_ids2018 | binary | no_fingerprint | main | ebm | train (345301, 40) val (81179, 40) test: heldout 343676 within 357934 all 367822
+06:44:48     ebm {'interactions': 0, 'val_f1_macro': 0.9731949913656555, 'fit_seconds': 6201.38}
+08:34:16     ebm {'interactions': 10, 'val_f1_macro': 0.2775482986384133, 'fit_seconds': 6567.89}
+08:34:17     TEST heldout: f1=0.7302 mcc=0.4713 fpr=0.007921195489352523 | within: f1=0.9709 mcc=0.9433 fpr=0.007921195489352523 | all: f1=0.9258 mcc=0.8531 fpr=0.007921195489352523
+08:34:18   nf3_cse_cic_ids2018 | binary | no_fingerprint | main | mlp | train (345301, 40) val (81179, 40) test: heldout 343676 within 357934 all 367822
+08:34:27     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9766252974973282, 'fit_seconds': 8.88}
+08:34:41     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9777683169473127, 'fit_seconds': 13.76}
+08:34:49     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9766391485182586, 'fit_seconds': 8.58}
+08:35:00     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.977484277916074, 'fit_seconds': 10.37}
+08:35:01     TEST heldout: f1=0.7433 mcc=0.5402 fpr=0.0017376298728534279 | within: f1=0.9910 mcc=0.9821 fpr=0.0017376298728534279 | all: f1=0.9362 mcc=0.8776 fpr=0.0017376298728534279
+08:35:01   nf3_cse_cic_ids2018 | binary | no_fingerprint | main | iforest | train (345301, 40) val (81179, 40) test: heldout 343676 within 357934 all 367822
+08:35:03     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.42098831359905287, 'fit_seconds': 1.33}
+08:35:05     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.4276362112762051, 'fit_seconds': 1.73}
+08:35:17     TEST heldout: f1=0.4943 mcc=-0.0104 fpr=0.017918559085407505 | within: f1=0.5125 mcc=0.0464 fpr=0.017918559085407505 | all: f1=0.4999 mcc=0.0332 fpr=0.017918559085407505
+08:35:17   nf3_cse_cic_ids2018 | binary | no_shortcut | main | ebm | train (345301, 39) val (81179, 39) test: heldout 343676 within 357934 all 367822
+10:37:45 == nf3_cse_cic_ids2018: yükleniyor
+10:37:45   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+10:37:46   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/multiclass_no_inject/ebm
+10:37:47 bitti
+10:37:48 == nf3_unsw_nb15: yükleniyor
+10:37:49   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_inject/ebm
+10:37:51   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_inject/mlp
+10:37:51   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_inject/iforest
+10:37:52   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_with_inj_spurious/ebm
+10:37:54   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_with_inj_spurious/mlp
+10:37:54   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_with_inj_spurious/iforest
+10:37:55   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_fingerprint/ebm
+10:37:57   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_fingerprint/mlp
+10:37:57   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_fingerprint/iforest
+10:37:58   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_shortcut/ebm
+10:37:59   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_shortcut/mlp
+10:37:59   atlandı (var): results/v3/group_b/nf3_unsw_nb15/binary_no_shortcut/iforest
+10:38:02   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_no_inject/ebm
+10:38:04   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_no_inject/mlp
+10:38:04   ATLANDI nf3_unsw_nb15 | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+10:38:06   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_with_inj_spurious/ebm
+10:38:08   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_with_inj_spurious/mlp
+10:38:08   ATLANDI nf3_unsw_nb15 | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+10:38:10   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_no_fingerprint/ebm
+10:38:12   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_no_fingerprint/mlp
+10:38:12   ATLANDI nf3_unsw_nb15 | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+10:38:14   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_no_shortcut/ebm
+10:38:16   atlandı (var): results/v3/group_b/nf3_unsw_nb15/multiclass_no_shortcut/mlp
+10:38:16   ATLANDI nf3_unsw_nb15 | multiclass | no_shortcut | iforest: model sadece ['binary'] görevinde kullanılır
+10:38:16 == nf3_cse_cic_ids2018: yükleniyor
+10:38:16   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_no_inject/ebm
+10:38:17   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_no_inject/mlp
+10:38:17   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_no_inject/iforest
+10:38:18   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_with_inj_spurious/ebm
+10:38:19   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_with_inj_spurious/mlp
+10:38:19   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_with_inj_spurious/iforest
+10:38:19   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_no_fingerprint/ebm
+10:38:20   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_no_fingerprint/mlp
+10:38:20   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/binary_no_fingerprint/iforest
+10:38:20   nf3_cse_cic_ids2018 | binary | no_shortcut | main | ebm | train (345301, 39) val (81179, 39) test: heldout 343676 within 357934 all 367822
+11:46:53     ebm {'interactions': 0, 'val_f1_macro': 0.9727433958794427, 'fit_seconds': 3916.38}
+11:46:54     TEST heldout: f1=0.7277 mcc=0.4646 fpr=0.008547341426294534 | within: f1=0.9688 mcc=0.9393 fpr=0.008547341426294534 | all: f1=0.9243 mcc=0.8500 fpr=0.008547341426294534
+11:46:55   nf3_cse_cic_ids2018 | binary | no_shortcut | main | mlp | train (345301, 39) val (81179, 39) test: heldout 343676 within 357934 all 367822
+11:47:04     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9763746854186726, 'fit_seconds': 8.94}
+11:47:13     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9775715480526072, 'fit_seconds': 8.85}
+11:47:23     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9777703190363722, 'fit_seconds': 10.21}
+11:47:35     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9775985926402284, 'fit_seconds': 12.14}
+11:47:36     TEST heldout: f1=0.7458 mcc=0.5490 fpr=0.0013960957254305127 | within: f1=0.9922 mcc=0.9844 fpr=0.0013960957254305127 | all: f1=0.9371 mcc=0.8797 fpr=0.0013960957254305127
+11:47:36   nf3_cse_cic_ids2018 | binary | no_shortcut | main | iforest | train (345301, 39) val (81179, 39) test: heldout 343676 within 357934 all 367822
+11:47:38     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.4249008526360396, 'fit_seconds': 1.51}
+11:47:40     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.4267774291928771, 'fit_seconds': 1.76}
+11:47:52     TEST heldout: f1=0.4945 mcc=-0.0100 fpr=0.0180204201469196 | within: f1=0.5106 mcc=0.0418 fpr=0.0180204201469196 | all: f1=0.4985 mcc=0.0297 fpr=0.0180204201469196
+11:47:52   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+11:47:54   atlandı (var): results/v3/group_b/nf3_cse_cic_ids2018/multiclass_no_inject/ebm
+11:47:55   nf3_cse_cic_ids2018 | multiclass | no_inject | main | mlp | train (345296, 46) val (81171, 46) test: heldout 343676 within 357927 all 367815
+11:48:06     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8250542262702818, 'fit_seconds': 10.96}
+11:48:12     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8099393148865341, 'fit_seconds': 6.79}
+11:48:21     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8240003896704539, 'fit_seconds': 8.96}
+11:48:28     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8095254887987456, 'fit_seconds': 6.75}
+11:48:29     TEST heldout: f1=0.5223 mcc=0.1536 fpr=0.40065850180353996 | within: f1=0.8538 mcc=0.3846 fpr=0.40065850180353996 | all: f1=0.7409 mcc=0.3940 fpr=0.40065850180353996
+11:48:29   ATLANDI nf3_cse_cic_ids2018 | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+11:48:29   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+11:48:30   nf3_cse_cic_ids2018 | multiclass | with_inj_spurious | main | ebm | train (345296, 47) val (81171, 47) test: heldout 343676 within 357927 all 367815
+11:52:22     ebm {'interactions': 0, 'val_f1_macro': 0.9170149255812796, 'fit_seconds': 232.09}
+11:52:26     TEST heldout: f1=0.5592 mcc=0.0074 fpr=0.1253340443634882 | within: f1=0.8731 mcc=0.5811 fpr=0.1253340443634882 | all: f1=0.7512 mcc=0.4855 fpr=0.1253340443634882
+11:52:27   nf3_cse_cic_ids2018 | multiclass | with_inj_spurious | main | mlp | train (345296, 47) val (81171, 47) test: heldout 343676 within 357927 all 367815
+11:52:34     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9054556589704155, 'fit_seconds': 6.74}
+11:52:46     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9115940222002538, 'fit_seconds': 11.86}
+11:52:54     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9109641429615493, 'fit_seconds': 7.89}
+11:53:05     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9172679694682474, 'fit_seconds': 11.61}
+11:53:07     TEST heldout: f1=0.5942 mcc=0.1409 fpr=0.10906024183014368 | within: f1=0.8727 mcc=0.5911 fpr=0.10906024183014368 | all: f1=0.7583 mcc=0.5423 fpr=0.10906024183014368
+11:53:07   ATLANDI nf3_cse_cic_ids2018 | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+11:53:07   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+11:53:08   nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | ebm | train (345296, 40) val (81171, 40) test: heldout 343676 within 357927 all 367815
+11:57:01     ebm {'interactions': 0, 'val_f1_macro': 0.8186638743473402, 'fit_seconds': 220.15}
+11:57:04     TEST heldout: f1=0.4263 mcc=0.1379 fpr=0.41189317770560957 | within: f1=0.8163 mcc=0.3793 fpr=0.41189317770560957 | all: f1=0.6842 mcc=0.3824 fpr=0.41189317770560957
+11:57:05   nf3_cse_cic_ids2018 | multiclass | no_fingerprint | main | mlp | train (345296, 40) val (81171, 40) test: heldout 343676 within 357927 all 367815
+11:57:16     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8158632860084896, 'fit_seconds': 11.37}
+11:57:30     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8288134631350054, 'fit_seconds': 14.23}
+11:57:41     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8151515689089385, 'fit_seconds': 11.06}
+11:57:55     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8256365587307708, 'fit_seconds': 13.54}
+11:57:56     TEST heldout: f1=0.5304 mcc=0.1540 fpr=0.31751890421465123 | within: f1=0.8606 mcc=0.4143 fpr=0.31751890421465123 | all: f1=0.7339 mcc=0.4159 fpr=0.31751890421465123
+11:57:56   ATLANDI nf3_cse_cic_ids2018 | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+11:57:56   nf3_cse_cic_ids2018 | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Brute_Force_-XSS', 'SQL_Injection']
+11:57:57   nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | ebm | train (345296, 39) val (81171, 39) test: heldout 343676 within 357927 all 367815
+12:01:30     ebm {'interactions': 0, 'val_f1_macro': 0.8147781324317923, 'fit_seconds': 212.48}
+12:01:33     TEST heldout: f1=0.4259 mcc=0.1366 fpr=0.41110225652210386 | within: f1=0.8085 mcc=0.3783 fpr=0.41110225652210386 | all: f1=0.6790 mcc=0.3810 fpr=0.41110225652210386
+12:01:34   nf3_cse_cic_ids2018 | multiclass | no_shortcut | main | mlp | train (345296, 39) val (81171, 39) test: heldout 343676 within 357927 all 367815
+12:01:44     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8164686115648645, 'fit_seconds': 10.45}
+12:01:56     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8105457903706119, 'fit_seconds': 11.68}
+12:02:16     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8207033059179955, 'fit_seconds': 20.04}
+12:02:34     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8231576846516923, 'fit_seconds': 17.79}
+12:02:35     TEST heldout: f1=0.4898 mcc=0.1485 fpr=0.46318321809052454 | within: f1=0.8531 mcc=0.3544 fpr=0.46318321809052454 | all: f1=0.7317 mcc=0.3680 fpr=0.46318321809052454
+12:02:35   ATLANDI nf3_cse_cic_ids2018 | multiclass | no_shortcut | iforest: model sadece ['binary'] görevinde kullanılır
+12:02:35 bitti

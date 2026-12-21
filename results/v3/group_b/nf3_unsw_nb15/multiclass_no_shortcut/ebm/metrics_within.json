@@ -1,0 +1,27 @@
+{
+  "n": 1038182,
+  "classes_eval": [
+    "Benign",
+    "Backdoor",
+    "Worms"
+  ],
+  "n_classes_eval": 3,
+  "balanced_accuracy": 0.6523296256330627,
+  "precision_macro": 0.6322429906542055,
+  "recall_macro": 0.6523296256330627,
+  "f1_macro": 0.6388309258099952,
+  "mcc": 0.22144224584938044,
+  "evaluable": true,
+  "n_benign": 1037516,
+  "n_attack": 666,
+  "fpr": 0.002887666310688221,
+  "detection_recall": 1.0,
+  "roc_auc_attack": 0.9992778923908661,
+  "pr_auc_attack": 0.3793812694799513,
+  "recall_at_fpr_0.01": 1.0,
+  "test_fpr_at_val_thr_0.01": 0.010763207507161336,
+  "thr_0.01": 0.1172840975138536,
+  "recall_at_fpr_0.001": 1.0,
+  "test_fpr_at_val_thr_0.001": 0.0029233284113208855,
+  "thr_0.001": 0.5787851159356532
+}
