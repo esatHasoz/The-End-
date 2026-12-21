@@ -611,3 +611,226 @@
 17:35:16     TEST heldout: f1=0.9935 mcc=0.9817 fpr=0.012595809471079814 | within: f1=0.6682 mcc=0.9422 fpr=0.012595809471079814 | all: f1=0.6820 mcc=0.9827 fpr=0.012595809471079814
 17:35:16   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
 17:35:16 bitti
+19:25:42 == cicids2017_orig: yükleniyor
+19:25:43   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+19:25:45   cicids2017_orig | multiclass | no_inject | main | ebm | train (474020, 65) val (108714, 65) test: heldout 499283 within 395484 all 554049
+00:03:02 == cicids2017_orig: yükleniyor
+00:03:04   cicids2017_orig | binary | no_inject | main | ebm | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+01:25:40     ebm {'interactions': 0, 'val_f1_macro': 0.9544773312065647, 'fit_seconds': 4956.58}
+02:53:26     ebm {'interactions': 10, 'val_f1_macro': 0.9464579304479652, 'fit_seconds': 5265.8}
+02:53:29     TEST heldout: f1=0.9719 mcc=0.9448 fpr=0.0030465076690987854 | within: f1=0.9925 mcc=0.9849 fpr=0.0030465076690987854 | all: f1=0.9762 mcc=0.9532 fpr=0.0030465076690987854
+02:53:31   cicids2017_orig | binary | no_inject | main | mlp | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+02:53:38     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9109187430919248, 'fit_seconds': 6.99}
+02:53:55     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.914652555171755, 'fit_seconds': 17.24}
+02:54:02     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9106678273217705, 'fit_seconds': 6.48}
+02:54:19     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9111629386992794, 'fit_seconds': 17.18}
+02:54:21     TEST heldout: f1=0.9666 mcc=0.9350 fpr=0.04210226639038736 | within: f1=0.9281 mcc=0.8640 fpr=0.04210226639038736 | all: f1=0.9709 mcc=0.9431 fpr=0.04210226639038736
+02:54:21   cicids2017_orig | binary | no_inject | main | iforest | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+02:54:22     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.7135083097367373, 'fit_seconds': 1.35}
+02:54:24     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.7184535669270513, 'fit_seconds': 1.58}
+02:54:37     TEST heldout: f1=0.3959 mcc=-0.1144 fpr=0.04068760675984245 | within: f1=0.6101 mcc=0.2514 fpr=0.04068760675984245 | all: f1=0.4270 mcc=0.0374 fpr=0.04068760675984245
+02:54:37   cicids2017_orig | binary | with_inj_spurious | main | ebm | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+03:35:45     ebm {'interactions': 0, 'val_f1_macro': 0.9820048918705724, 'fit_seconds': 2467.68}
+04:28:17     ebm {'interactions': 10, 'val_f1_macro': 0.9905254436661173, 'fit_seconds': 3151.78}
+04:28:20     TEST heldout: f1=0.9455 mcc=0.8953 fpr=0.004150059580063278 | within: f1=0.9667 mcc=0.9340 fpr=0.004150059580063278 | all: f1=0.9464 mcc=0.8971 fpr=0.004150059580063278
+04:28:22   cicids2017_orig | binary | with_inj_spurious | main | mlp | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+04:28:27     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9768594920999634, 'fit_seconds': 5.5}
+04:28:38     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9921650651197238, 'fit_seconds': 10.84}
+04:28:44     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9578902750310714, 'fit_seconds': 5.43}
+04:29:01     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9955383557656097, 'fit_seconds': 17.13}
+04:29:02     TEST heldout: f1=0.5807 mcc=0.3422 fpr=0.01022840002582781 | within: f1=0.9096 mcc=0.8236 fpr=0.01022840002582781 | all: f1=0.6661 mcc=0.4710 fpr=0.01022840002582781
+04:29:02   cicids2017_orig | binary | with_inj_spurious | main | iforest | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+04:29:04     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.7144152366002098, 'fit_seconds': 1.28}
+04:29:06     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.7195860837678971, 'fit_seconds': 1.5}
+04:29:18     TEST heldout: f1=0.3935 mcc=-0.1281 fpr=0.05093948661356312 | within: f1=0.6023 mcc=0.2257 fpr=0.05093948661356312 | all: f1=0.4243 mcc=0.0142 fpr=0.05093948661356312
+04:29:19   cicids2017_orig | binary | no_fingerprint | main | ebm | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+06:25:32 == cicids2017_orig: yükleniyor
+06:25:35   atlandı (var): results/v3/group_a/cicids2017_orig/binary_no_inject/mlp
+06:25:35   atlandı (var): results/v3/group_a/cicids2017_orig/binary_no_inject/iforest
+06:25:37   atlandı (var): results/v3/group_a/cicids2017_orig/binary_with_inj_spurious/mlp
+06:25:38   atlandı (var): results/v3/group_a/cicids2017_orig/binary_with_inj_spurious/iforest
+06:25:39   cicids2017_orig | binary | no_fingerprint | main | mlp | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+06:25:47     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8998952492247493, 'fit_seconds': 7.9}
+06:26:03     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9569143154130253, 'fit_seconds': 15.67}
+06:26:11     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.941389070689524, 'fit_seconds': 7.8}
+06:26:29     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9253254201965472, 'fit_seconds': 18.01}
+06:26:31     TEST heldout: f1=0.9555 mcc=0.9139 fpr=0.05466690929155489 | within: f1=0.8944 mcc=0.7975 fpr=0.05466690929155489 | all: f1=0.9560 mcc=0.9132 fpr=0.05466690929155489
+06:26:31   cicids2017_orig | binary | no_fingerprint | main | iforest | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+06:26:33     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.6978698066172988, 'fit_seconds': 1.31}
+06:26:34     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.7179077731653113, 'fit_seconds': 1.47}
+06:26:46     TEST heldout: f1=0.3964 mcc=-0.1113 fpr=0.038556812378565265 | within: f1=0.6118 mcc=0.2574 fpr=0.038556812378565265 | all: f1=0.4275 mcc=0.0426 fpr=0.038556812378565265
+06:26:46   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+06:26:46   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+06:26:49   cicids2017_orig | multiclass | no_inject | main | mlp | train (474020, 65) val (108714, 65) test: heldout 499283 within 395484 all 554049
+06:27:07     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.7409096216415416, 'fit_seconds': 17.25}
+06:27:33     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.7231116574994729, 'fit_seconds': 26.6}
+06:27:39     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.7091109213370915, 'fit_seconds': 5.91}
+06:28:00     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.7603023205050436, 'fit_seconds': 20.55}
+06:28:02     TEST heldout: f1=0.7268 mcc=0.5283 fpr=0.04629928562623636 | within: f1=0.6642 mcc=0.8192 fpr=0.04629928562623636 | all: f1=0.6046 mcc=0.6313 fpr=0.04629928562623636
+06:28:02   ATLANDI cicids2017_orig | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+06:28:02   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+06:28:05   cicids2017_orig | multiclass | with_inj_spurious | main | mlp | train (474020, 66) val (108714, 66) test: heldout 499283 within 395484 all 554049
+06:28:17     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.7720229080550114, 'fit_seconds': 11.99}
+06:28:47     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.7691685217822549, 'fit_seconds': 30.49}
+06:29:03     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.7821408822903732, 'fit_seconds': 15.84}
+06:29:17     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.778726840865204, 'fit_seconds': 13.66}
+06:29:18     TEST heldout: f1=0.8401 mcc=0.6975 fpr=0.017463121995315776 | within: f1=0.5964 mcc=0.7997 fpr=0.017463121995315776 | all: f1=0.6005 mcc=0.7354 fpr=0.017463121995315776
+06:29:18   ATLANDI cicids2017_orig | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+06:29:18   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+06:29:21   cicids2017_orig | multiclass | no_fingerprint | main | mlp | train (474020, 61) val (108714, 61) test: heldout 499283 within 395484 all 554049
+06:29:28     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.6653737444746753, 'fit_seconds': 7.49}
+06:30:01     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.647329144416106, 'fit_seconds': 32.26}
+06:30:08     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.662726360498113, 'fit_seconds': 7.48}
+06:30:26     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.6674426600688849, 'fit_seconds': 17.84}
+06:30:28     TEST heldout: f1=0.9716 mcc=0.8599 fpr=0.10447936416626066 | within: f1=0.5660 mcc=0.6407 fpr=0.10447936416626066 | all: f1=0.5997 mcc=0.8552 fpr=0.10447936416626066
+06:30:28   ATLANDI cicids2017_orig | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+06:30:28   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+06:30:28 == cicids2017_corrected: yükleniyor
+06:30:30   cicids2017_corrected | binary | no_inject | main | mlp | train (392605, 76) val (91279, 76) test: heldout 447784 within 327478 all 486277
+06:30:36     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9317943321250421, 'fit_seconds': 5.69}
+06:30:43     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9364575982507097, 'fit_seconds': 7.33}
+06:30:49     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9333125311158166, 'fit_seconds': 5.64}
+06:30:57     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9303196841829068, 'fit_seconds': 8.16}
+06:30:59     TEST heldout: f1=0.9954 mcc=0.9909 fpr=0.005588525355987335 | within: f1=0.9878 mcc=0.9757 fpr=0.005588525355987335 | all: f1=0.9958 mcc=0.9917 fpr=0.005588525355987335
+06:30:59   cicids2017_corrected | binary | no_inject | main | iforest | train (392605, 76) val (91279, 76) test: heldout 447784 within 327478 all 486277
+06:31:01     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.3722391110792342, 'fit_seconds': 1.15}
+06:31:03     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.37168077954902096, 'fit_seconds': 1.44}
+06:31:13     TEST heldout: f1=0.3888 mcc=-0.0718 fpr=0.014415973147395194 | within: f1=0.4722 mcc=-0.0190 fpr=0.014415973147395194 | all: f1=0.3710 mcc=-0.0666 fpr=0.014415973147395194
+06:31:15   cicids2017_corrected | binary | with_inj_spurious | main | mlp | train (392605, 77) val (91279, 77) test: heldout 447784 within 327478 all 486277
+06:31:19     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9444320592234331, 'fit_seconds': 3.89}
+06:31:27     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9953822592861864, 'fit_seconds': 8.27}
+06:31:31     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9412752928152499, 'fit_seconds': 3.93}
+06:31:38     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9950291475508939, 'fit_seconds': 6.74}
+06:31:40     TEST heldout: f1=0.6385 mcc=0.4430 fpr=0.003688772773673374 | within: f1=0.9873 mcc=0.9746 fpr=0.003688772773673374 | all: f1=0.7124 mcc=0.5426 fpr=0.003688772773673374
+06:31:40   cicids2017_corrected | binary | with_inj_spurious | main | iforest | train (392605, 77) val (91279, 77) test: heldout 447784 within 327478 all 486277
+06:31:42     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.3769787091260837, 'fit_seconds': 1.3}
+06:31:43     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.37746084215556824, 'fit_seconds': 1.51}
+06:31:55     TEST heldout: f1=0.3883 mcc=-0.0767 fpr=0.016391854248490406 | within: f1=0.4723 mcc=-0.0209 fpr=0.016391854248490406 | all: f1=0.3707 mcc=-0.0714 fpr=0.016391854248490406
+06:31:57   cicids2017_corrected | binary | no_fingerprint | main | mlp | train (392605, 72) val (91279, 72) test: heldout 447784 within 327478 all 486277
+06:32:03     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9320010260858405, 'fit_seconds': 5.41}
+06:32:12     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9341734526365342, 'fit_seconds': 9.24}
+06:32:17     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9331037302548324, 'fit_seconds': 5.41}
+06:32:26     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9085202770543741, 'fit_seconds': 8.17}
+06:32:27     TEST heldout: f1=0.9921 mcc=0.9843 fpr=0.010533418689551361 | within: f1=0.9766 mcc=0.9540 fpr=0.010533418689551361 | all: f1=0.9926 mcc=0.9852 fpr=0.010533418689551361
+06:32:28   cicids2017_corrected | binary | no_fingerprint | main | iforest | train (392605, 72) val (91279, 72) test: heldout 447784 within 327478 all 486277
+06:32:29     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.3720856204411805, 'fit_seconds': 1.19}
+06:32:31     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.3771817579162865, 'fit_seconds': 1.38}
+06:32:42     TEST heldout: f1=0.3889 mcc=-0.0704 fpr=0.013865771579839785 | within: f1=0.4760 mcc=-0.0064 fpr=0.013865771579839785 | all: f1=0.3719 mcc=-0.0599 fpr=0.013865771579839785
+06:32:42   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+06:32:42   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+06:32:45   cicids2017_corrected | multiclass | no_inject | main | mlp | train (392581, 76) val (91261, 76) test: heldout 447784 within 327458 all 486257
+06:32:52     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8682798157082197, 'fit_seconds': 6.54}
+06:33:05     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8881124362015013, 'fit_seconds': 13.53}
+06:33:14     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8634647402211653, 'fit_seconds': 8.89}
+06:33:26     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8592486105866936, 'fit_seconds': 11.99}
+06:33:28     TEST heldout: f1=0.7824 mcc=0.6368 fpr=0.0021662023980483416 | within: f1=0.8332 mcc=0.9865 fpr=0.0021662023980483416 | all: f1=0.8080 mcc=0.7216 fpr=0.0021662023980483416
+06:33:28   ATLANDI cicids2017_corrected | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+06:33:28   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+06:33:31   cicids2017_corrected | multiclass | with_inj_spurious | main | mlp | train (392581, 77) val (91261, 77) test: heldout 447784 within 327458 all 486257
+06:33:35     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.88762920013516, 'fit_seconds': 3.98}
+06:33:43     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9058980971419845, 'fit_seconds': 7.93}
+06:33:47     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8863321339729395, 'fit_seconds': 4.07}
+06:33:57     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8998892335409102, 'fit_seconds': 9.54}
+06:33:58     TEST heldout: f1=0.5194 mcc=0.2852 fpr=0.004415454089312594 | within: f1=0.7521 mcc=0.9746 fpr=0.004415454089312594 | all: f1=0.6857 mcc=0.5007 fpr=0.004415454089312594
+06:33:58   ATLANDI cicids2017_corrected | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+06:33:58   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+06:34:01   cicids2017_corrected | multiclass | no_fingerprint | main | mlp | train (392581, 72) val (91261, 72) test: heldout 447784 within 327458 all 486257
+06:34:07     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.77298226343989, 'fit_seconds': 6.39}
+06:34:24     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8545966109176345, 'fit_seconds': 16.79}
+06:34:38     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8102020910442973, 'fit_seconds': 13.44}
+06:34:53     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8623720453503148, 'fit_seconds': 15.72}
+06:34:55     TEST heldout: f1=0.9915 mcc=0.9812 fpr=0.012789591155250272 | within: f1=0.7511 mcc=0.9441 fpr=0.012789591155250272 | all: f1=0.7704 mcc=0.9833 fpr=0.012789591155250272
+06:34:55   ATLANDI cicids2017_corrected | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+06:34:55   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+06:34:55 bitti
+06:34:57 == cicids2017_orig: yükleniyor
+06:34:58   cicids2017_orig | binary | no_inject | main | ebm | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+13:43:38 == cicids2017_orig: yükleniyor
+13:43:41   atlandı (var): results/v3/group_a/cicids2017_orig/binary_no_inject/mlp
+13:43:41   atlandı (var): results/v3/group_a/cicids2017_orig/binary_no_inject/iforest
+13:43:43   atlandı (var): results/v3/group_a/cicids2017_orig/binary_with_inj_spurious/mlp
+13:43:44   atlandı (var): results/v3/group_a/cicids2017_orig/binary_with_inj_spurious/iforest
+13:43:47   atlandı (var): results/v3/group_a/cicids2017_orig/binary_no_fingerprint/mlp
+13:43:47   atlandı (var): results/v3/group_a/cicids2017_orig/binary_no_fingerprint/iforest
+13:43:47   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+13:43:47   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+13:43:50   atlandı (var): results/v3/group_a/cicids2017_orig/multiclass_no_inject/mlp
+13:43:50   ATLANDI cicids2017_orig | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+13:43:50   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+13:43:54   atlandı (var): results/v3/group_a/cicids2017_orig/multiclass_with_inj_spurious/mlp
+13:43:54   ATLANDI cicids2017_orig | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+13:43:54   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+13:43:57   atlandı (var): results/v3/group_a/cicids2017_orig/multiclass_no_fingerprint/mlp
+13:43:57   ATLANDI cicids2017_orig | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+13:43:57   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+13:43:57 == cicids2017_corrected: yükleniyor
+13:43:59   atlandı (var): results/v3/group_a/cicids2017_corrected/binary_no_inject/mlp
+13:44:00   atlandı (var): results/v3/group_a/cicids2017_corrected/binary_no_inject/iforest
+13:44:02   atlandı (var): results/v3/group_a/cicids2017_corrected/binary_with_inj_spurious/mlp
+13:44:02   atlandı (var): results/v3/group_a/cicids2017_corrected/binary_with_inj_spurious/iforest
+13:44:04   atlandı (var): results/v3/group_a/cicids2017_corrected/binary_no_fingerprint/mlp
+13:44:05   atlandı (var): results/v3/group_a/cicids2017_corrected/binary_no_fingerprint/iforest
+13:44:05   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+13:44:05   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+13:44:08   atlandı (var): results/v3/group_a/cicids2017_corrected/multiclass_no_inject/mlp
+13:44:08   ATLANDI cicids2017_corrected | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+13:44:08   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+13:44:11   atlandı (var): results/v3/group_a/cicids2017_corrected/multiclass_with_inj_spurious/mlp
+13:44:11   ATLANDI cicids2017_corrected | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+13:44:11   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+13:44:13   atlandı (var): results/v3/group_a/cicids2017_corrected/multiclass_no_fingerprint/mlp
+13:44:13   ATLANDI cicids2017_corrected | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+13:44:13   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+13:44:13 bitti
+13:44:15 == cicids2017_orig: yükleniyor
+13:44:16   cicids2017_orig | binary | no_inject | main | ebm | train (474040, 65) val (108733, 65) test: heldout 499283 within 395501 all 554066
+14:43:01     ebm {'interactions': 0, 'val_f1_macro': 0.9529836926095152, 'fit_seconds': 3524.53}
+14:43:03     TEST heldout: f1=0.9719 mcc=0.9448 fpr=0.0030288977981791395 | within: f1=0.9925 mcc=0.9849 fpr=0.0030288977981791395 | all: f1=0.9762 mcc=0.9532 fpr=0.0030288977981791395
+14:43:05   cicids2017_orig | binary | with_inj_spurious | main | ebm | train (474040, 66) val (108733, 66) test: heldout 499283 within 395501 all 554066
+15:09:25     ebm {'interactions': 0, 'val_f1_macro': 0.9811382232072889, 'fit_seconds': 1579.86}
+15:09:27     TEST heldout: f1=0.9429 mcc=0.8909 fpr=0.0032284763352684624 | within: f1=0.9484 mcc=0.8997 fpr=0.0032284763352684624 | all: f1=0.9375 mcc=0.8813 fpr=0.0032284763352684624
+15:09:28   cicids2017_orig | binary | no_fingerprint | main | ebm | train (474040, 61) val (108733, 61) test: heldout 499283 within 395501 all 554066
+18:20:34     ebm {'interactions': 0, 'val_f1_macro': 0.9334385811882188, 'fit_seconds': 11466.03}
+18:20:36     TEST heldout: f1=0.9732 mcc=0.9463 fpr=0.016967110631079075 | within: f1=0.9357 mcc=0.8714 fpr=0.016967110631079075 | all: f1=0.9656 mcc=0.9316 fpr=0.016967110631079075
+18:20:36   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+18:20:36 == cicids2017_corrected: yükleniyor
+18:20:38   cicids2017_corrected | binary | no_inject | main | ebm | train (392605, 76) val (91279, 76) test: heldout 447784 within 327478 all 486277
+18:34:17     ebm {'interactions': 0, 'val_f1_macro': 0.9728221713748664, 'fit_seconds': 819.03}
+18:34:19     TEST heldout: f1=0.9958 mcc=0.9916 fpr=0.005623129228160631 | within: f1=0.9880 mcc=0.9764 fpr=0.005623129228160631 | all: f1=0.9963 mcc=0.9925 fpr=0.005623129228160631
+18:34:20   cicids2017_corrected | binary | with_inj_spurious | main | ebm | train (392605, 77) val (91279, 77) test: heldout 447784 within 327478 all 486277
+18:44:47     ebm {'interactions': 0, 'val_f1_macro': 0.9774422303849828, 'fit_seconds': 626.84}
+18:44:49     TEST heldout: f1=0.9803 mcc=0.9608 fpr=0.006495146806927695 | within: f1=0.9859 mcc=0.9721 fpr=0.006495146806927695 | all: f1=0.9827 mcc=0.9655 fpr=0.006495146806927695
+18:44:50   cicids2017_corrected | binary | no_fingerprint | main | ebm | train (392605, 72) val (91279, 72) test: heldout 447784 within 327478 all 486277
+19:08:45     ebm {'interactions': 0, 'val_f1_macro': 0.9195457356721912, 'fit_seconds': 1434.82}
+19:08:48     TEST heldout: f1=0.9945 mcc=0.9890 fpr=0.0075713272315172065 | within: f1=0.9828 mcc=0.9661 fpr=0.0075713272315172065 | all: f1=0.9948 mcc=0.9895 fpr=0.0075713272315172065
+19:08:48   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+19:08:48 bitti
+19:25:54 == cicids2017_orig: yükleniyor
+19:25:55   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+19:25:57   cicids2017_orig | multiclass | no_inject | main | ebm | train (474020, 65) val (108714, 65) test: heldout 499283 within 395484 all 554049
+19:45:29     ebm {'interactions': 0, 'val_f1_macro': 0.7588633508811249, 'fit_seconds': 1172.01}
+19:45:35     TEST heldout: f1=0.9969 mcc=0.9848 fpr=0.00879026056739004 | within: f1=0.6766 mcc=0.9294 fpr=0.00879026056739004 | all: f1=0.7025 mcc=0.9750 fpr=0.00879026056739004
+19:45:35   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+19:45:37   cicids2017_orig | multiclass | with_inj_spurious | main | ebm | train (474020, 66) val (108714, 66) test: heldout 499283 within 395484 all 554049
+20:02:29     ebm {'interactions': 0, 'val_f1_macro': 0.7762792932593269, 'fit_seconds': 1011.82}
+20:02:35     TEST heldout: f1=0.9477 mcc=0.8745 fpr=0.024832852975187693 | within: f1=0.6260 mcc=0.7836 fpr=0.024832852975187693 | all: f1=0.6482 mcc=0.8641 fpr=0.024832852975187693
+20:02:36   cicids2017_orig | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection']
+20:02:37   cicids2017_orig | multiclass | no_fingerprint | main | ebm | train (474020, 61) val (108714, 61) test: heldout 499283 within 395484 all 554049
+20:29:33     ebm {'interactions': 0, 'val_f1_macro': 0.670675942263399, 'fit_seconds': 1615.26}
+20:29:38     TEST heldout: f1=0.9735 mcc=0.8686 fpr=0.09696875421903157 | within: f1=0.5539 mcc=0.6632 fpr=0.09696875421903157 | all: f1=0.5849 mcc=0.8624 fpr=0.09696875421903157
+20:29:38   ATLANDI cicids2017_orig | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+20:29:38 == cicids2017_corrected: yükleniyor
+20:29:38   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+20:29:40   cicids2017_corrected | multiclass | no_inject | main | ebm | train (392581, 76) val (91261, 76) test: heldout 447784 within 327458 all 486257
+20:44:30     ebm {'interactions': 0, 'val_f1_macro': 0.8847825415357417, 'fit_seconds': 889.53}
+20:44:36     TEST heldout: f1=0.9925 mcc=0.9848 fpr=0.010668373791027216 | within: f1=0.9142 mcc=0.9565 fpr=0.010668373791027216 | all: f1=0.9040 mcc=0.9874 fpr=0.010668373791027216
+20:44:36   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+20:44:38   cicids2017_corrected | multiclass | with_inj_spurious | main | ebm | train (392581, 77) val (91261, 77) test: heldout 447784 within 327458 all 486257
+20:59:10     ebm {'interactions': 0, 'val_f1_macro': 0.8960257743307559, 'fit_seconds': 872.53}
+20:59:16     TEST heldout: f1=0.9899 mcc=0.9784 fpr=0.010851774313545686 | within: f1=0.7991 mcc=0.9537 fpr=0.010851774313545686 | all: f1=0.8136 mcc=0.9818 fpr=0.010851774313545686
+20:59:16   cicids2017_corrected | multiclass | main: train'de 50 satırdan az, multiclass'tan çıkarıldı: ['Heartbleed', 'Infiltration', 'Web Attack - Sql Injection', 'Web Attack - XSS']
+20:59:18   cicids2017_corrected | multiclass | no_fingerprint | main | ebm | train (392581, 72) val (91261, 72) test: heldout 447784 within 327458 all 486257
+21:14:33     ebm {'interactions': 0, 'val_f1_macro': 0.8687400851205176, 'fit_seconds': 914.27}
+21:14:38     TEST heldout: f1=0.9915 mcc=0.9817 fpr=0.012896863158987491 | within: f1=0.8134 mcc=0.9471 fpr=0.012896863158987491 | all: f1=0.8273 mcc=0.9846 fpr=0.012896863158987491
+21:14:38   ATLANDI cicids2017_corrected | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+21:14:38 bitti

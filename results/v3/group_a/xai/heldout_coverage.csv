@@ -1,0 +1,3 @@
+dataset,task,policy,n_classes_train,n_classes_heldout,few_heldout_classes,heldout_classes
+cicids2017_corrected,multiclass,main,11,2,True,"BENIGN, PortScan"
+cicids2017_orig,multiclass,main,12,2,True,"BENIGN, PortScan"

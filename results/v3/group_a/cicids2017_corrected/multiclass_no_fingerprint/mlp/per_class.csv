@@ -1,0 +1,12 @@
+class,precision,recall,f1,support
+BENIGN,0.9994604877331026,0.9872104088447498,0.9932976804751857,288985
+Bot,0.0,0.0,0.0,0
+DDoS,0.0,0.0,0.0,0
+DoS GoldenEye,0.0,0.0,0.0,0
+DoS Hulk,0.0,0.0,0.0,0
+DoS Slowhttptest,0.0,0.0,0.0,0
+DoS slowloris,0.0,0.0,0.0,0
+FTP-Patator,0.0,0.0,0.0,0
+PortScan,0.9806346301288551,0.9987468434939767,0.9896078694416452,158799
+SSH-Patator,0.0,0.0,0.0,0
+Web Attack - Brute Force,0.0,0.0,0.0,0

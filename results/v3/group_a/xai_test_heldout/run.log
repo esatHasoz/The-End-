@@ -1,0 +1,116 @@
+19:15:59   test'te sahte ipucu etiketten bağımsız: 24 with_inj_spurious koşusu atlandı
+19:15:59 A5 a5-v1.4 | test:heldout | 48 koşu | yöntemler ['model', 'shap', 'permutation', 'lime'] | quick=False
+19:15:59   48 koşu yapılacak, 0 önceden bitmiş (atlanacak)
+19:15:59 == cicids2017_corrected: test:heldout yükleniyor (24 koşu, 0 bitmiş)
+19:15:59   [1/48] cicids2017_corrected | binary | no_fingerprint | main | dtree
+19:16:01     bitti 1.39s {'shap': 0.01, 'permutation': 0.43, 'faithfulness': 0.03, 'local_stability': 0.05} | değişim 1.0%
+19:16:01   [2/48] cicids2017_corrected | binary | no_fingerprint | main | ebm
+19:16:04     bitti 3.37s {'shap': 0.01, 'permutation': 0.98, 'lime': 2.03, 'faithfulness': 0.13, 'local_stability': 0.04} | değişim 0.0%
+19:16:04   [3/48] cicids2017_corrected | binary | no_fingerprint | main | iforest
+19:16:12     bitti 8.34s {'shap': 1.43, 'permutation': 5.27, 'faithfulness': 0.25, 'local_stability': 1.21} | değişim 0.0%
+19:16:12   [4/48] cicids2017_corrected | binary | no_fingerprint | main | lightgbm
+19:16:15     bitti 3.13s {'shap': 0.09, 'permutation': 0.85, 'lime': 1.85, 'faithfulness': 0.11, 'local_stability': 0.08} | değişim 0.5%
+19:16:15   [5/48] cicids2017_corrected | binary | no_fingerprint | main | logreg
+19:16:16     bitti 0.64s {'shap': 0.0, 'permutation': 0.43, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 3.0%
+19:16:16   [6/48] cicids2017_corrected | binary | no_fingerprint | main | mlp
+19:16:40     bitti 23.85s {'shap': 15.06, 'permutation': 0.57, 'lime': 1.73, 'faithfulness': 0.05, 'local_stability': 6.3} | değişim 0.0%
+19:16:40   [7/48] cicids2017_corrected | binary | no_fingerprint | main | rf
+19:16:57     bitti 16.76s {'shap': 3.47, 'permutation': 6.45, 'lime': 4.43, 'faithfulness': 0.77, 'local_stability': 1.42} | değişim 0.0%
+19:16:57   [8/48] cicids2017_corrected | binary | no_inject | main | dtree
+19:16:57     bitti 0.72s {'shap': 0.04, 'permutation': 0.46, 'faithfulness': 0.03, 'local_stability': 0.05} | değişim 1.5%
+19:16:57   [9/48] cicids2017_corrected | binary | no_inject | main | ebm
+19:17:01     bitti 3.54s {'shap': 0.01, 'permutation': 1.12, 'lime': 2.08, 'faithfulness': 0.14, 'local_stability': 0.04} | değişim 0.5%
+19:17:01   [10/48] cicids2017_corrected | binary | no_inject | main | iforest
+19:17:08     bitti 7.19s {'shap': 0.58, 'permutation': 5.63, 'faithfulness': 0.25, 'local_stability': 0.57} | değişim 0.0%
+19:17:08   [11/48] cicids2017_corrected | binary | no_inject | main | lightgbm
+19:17:11     bitti 2.93s {'shap': 0.02, 'permutation': 0.8, 'lime': 1.85, 'faithfulness': 0.09, 'local_stability': 0.05} | değişim 0.0%
+19:17:11   [12/48] cicids2017_corrected | binary | no_inject | main | logreg
+19:17:12     bitti 0.66s {'shap': 0.0, 'permutation': 0.46, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 0.0%
+19:17:12   [13/48] cicids2017_corrected | binary | no_inject | main | mlp
+19:17:36     bitti 24.11s {'shap': 15.4, 'permutation': 0.55, 'lime': 1.79, 'faithfulness': 0.05, 'local_stability': 6.16} | değişim 0.0%
+19:17:36   [14/48] cicids2017_corrected | binary | no_inject | main | rf
+19:17:49     bitti 13.32s {'shap': 1.6, 'permutation': 5.89, 'lime': 4.3, 'faithfulness': 0.7, 'local_stability': 0.64} | değişim 0.0%
+19:17:49   [15/48] cicids2017_corrected | multiclass | no_fingerprint | main | dtree
+19:17:50     bitti 0.87s {'shap': 0.07, 'permutation': 0.43, 'faithfulness': 0.03, 'local_stability': 0.06} | değişim 0.5%
+19:17:50   [16/48] cicids2017_corrected | multiclass | no_fingerprint | main | lightgbm
+19:17:54     bitti 4.2s {'shap': 0.21, 'permutation': 1.29, 'lime': 2.12, 'faithfulness': 0.19, 'local_stability': 0.1} | değişim 0.0%
+19:17:54   [17/48] cicids2017_corrected | multiclass | no_fingerprint | main | logreg
+19:17:55     bitti 0.82s {'shap': 0.02, 'permutation': 0.44, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 0.5%
+19:17:55   [18/48] cicids2017_corrected | multiclass | no_fingerprint | main | mlp
+19:18:25     bitti 30.18s {'shap': 19.72, 'permutation': 0.55, 'lime': 1.7, 'faithfulness': 0.06, 'local_stability': 7.87} | değişim 0.0%
+19:18:25   [19/48] cicids2017_corrected | multiclass | no_fingerprint | main | rf
+19:18:43     bitti 17.71s {'shap': 3.9, 'permutation': 6.06, 'lime': 4.71, 'faithfulness': 0.83, 'local_stability': 1.88} | değişim 0.0%
+19:18:43   [20/48] cicids2017_corrected | multiclass | no_inject | main | dtree
+19:18:44     bitti 0.9s {'shap': 0.05, 'permutation': 0.47, 'faithfulness': 0.03, 'local_stability': 0.05} | değişim 1.0%
+19:18:44   [21/48] cicids2017_corrected | multiclass | no_inject | main | lightgbm
+19:18:56     bitti 12.63s {'shap': 2.83, 'permutation': 4.34, 'lime': 3.41, 'faithfulness': 0.59, 'local_stability': 1.11} | değişim 0.0%
+19:18:56   [22/48] cicids2017_corrected | multiclass | no_inject | main | logreg
+19:18:57     bitti 0.9s {'shap': 0.02, 'permutation': 0.48, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 1.0%
+19:18:57   [23/48] cicids2017_corrected | multiclass | no_inject | main | mlp
+19:19:30     bitti 32.43s {'shap': 21.58, 'permutation': 0.65, 'lime': 1.87, 'faithfulness': 0.06, 'local_stability': 7.99} | değişim 0.0%
+19:19:30   [24/48] cicids2017_corrected | multiclass | no_inject | main | rf
+19:19:45     bitti 14.97s {'shap': 2.28, 'permutation': 6.15, 'lime': 4.53, 'faithfulness': 0.72, 'local_stability': 0.94} | değişim 0.0%
+19:19:45 == cicids2017_orig: test:heldout yükleniyor (24 koşu, 0 bitmiş)
+19:19:45   [25/48] cicids2017_orig | binary | no_fingerprint | main | dtree
+19:19:46     bitti 0.61s {'shap': 0.01, 'permutation': 0.39, 'faithfulness': 0.03, 'local_stability': 0.05} | değişim 0.0%
+19:19:46   [26/48] cicids2017_orig | binary | no_fingerprint | main | ebm
+19:19:48     bitti 2.91s {'shap': 0.01, 'permutation': 0.74, 'lime': 1.88, 'faithfulness': 0.11, 'local_stability': 0.04} | değişim 1.5%
+19:19:48   [27/48] cicids2017_orig | binary | no_fingerprint | main | iforest
+19:19:56     bitti 7.54s {'shap': 1.47, 'permutation': 4.4, 'faithfulness': 0.25, 'local_stability': 1.26} | değişim 0.0%
+19:19:56   [28/48] cicids2017_orig | binary | no_fingerprint | main | lightgbm
+19:19:59     bitti 3.06s {'shap': 0.07, 'permutation': 0.84, 'lime': 1.84, 'faithfulness': 0.12, 'local_stability': 0.06} | değişim 0.5%
+19:19:59   [29/48] cicids2017_orig | binary | no_fingerprint | main | logreg
+19:20:00     bitti 0.56s {'shap': 0.0, 'permutation': 0.37, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 3.5%
+19:20:00   [30/48] cicids2017_orig | binary | no_fingerprint | main | mlp
+19:20:22     bitti 21.85s {'shap': 14.01, 'permutation': 0.43, 'lime': 1.66, 'faithfulness': 0.05, 'local_stability': 5.58} | değişim 0.0%
+19:20:22   [31/48] cicids2017_orig | binary | no_fingerprint | main | rf
+19:21:24     bitti 62.19s {'shap': 35.82, 'permutation': 5.96, 'lime': 4.92, 'faithfulness': 0.89, 'local_stability': 14.37} | değişim 0.0%
+19:21:24   [32/48] cicids2017_orig | binary | no_inject | main | dtree
+19:21:24     bitti 0.59s {'shap': 0.01, 'permutation': 0.38, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 0.0%
+19:21:24   [33/48] cicids2017_orig | binary | no_inject | main | ebm
+19:21:27     bitti 3.14s {'shap': 0.01, 'permutation': 0.83, 'lime': 2.01, 'faithfulness': 0.12, 'local_stability': 0.04} | değişim 0.5%
+19:21:27   [34/48] cicids2017_orig | binary | no_inject | main | iforest
+19:21:36     bitti 8.17s {'shap': 1.59, 'permutation': 4.79, 'faithfulness': 0.26, 'local_stability': 1.33} | değişim 0.0%
+19:21:36   [35/48] cicids2017_orig | binary | no_inject | main | lightgbm
+19:21:39     bitti 3.47s {'shap': 0.09, 'permutation': 0.99, 'lime': 2.02, 'faithfulness': 0.14, 'local_stability': 0.09} | değişim 4.5%
+19:21:39   [36/48] cicids2017_orig | binary | no_inject | main | logreg
+19:21:40     bitti 0.58s {'shap': 0.0, 'permutation': 0.39, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 1.5%
+19:21:40   [37/48] cicids2017_orig | binary | no_inject | main | mlp
+19:22:02     bitti 22.73s {'shap': 14.49, 'permutation': 0.46, 'lime': 1.84, 'faithfulness': 0.05, 'local_stability': 5.77} | değişim 0.0%
+19:22:02   [38/48] cicids2017_orig | binary | no_inject | main | rf
+19:22:37     bitti 34.75s {'shap': 16.47, 'permutation': 5.83, 'lime': 4.85, 'faithfulness': 0.8, 'local_stability': 6.6} | değişim 0.0%
+19:22:37   [39/48] cicids2017_orig | multiclass | no_fingerprint | main | dtree
+19:22:39     bitti 1.92s {'shap': 0.83, 'permutation': 0.41, 'faithfulness': 0.03, 'local_stability': 0.36} | değişim 3.0%
+19:22:39   [40/48] cicids2017_orig | multiclass | no_fingerprint | main | lightgbm
+19:22:53     bitti 14.17s {'shap': 1.41, 'permutation': 6.05, 'lime': 4.69, 'faithfulness': 1.07, 'local_stability': 0.63} | değişim 5.0%
+19:22:53   [41/48] cicids2017_orig | multiclass | no_fingerprint | main | logreg
+19:22:54     bitti 0.99s {'shap': 0.02, 'permutation': 0.57, 'faithfulness': 0.04, 'local_stability': 0.06} | değişim 0.0%
+19:22:54   [42/48] cicids2017_orig | multiclass | no_fingerprint | main | mlp
+19:23:27     bitti 32.8s {'shap': 20.69, 'permutation': 0.61, 'lime': 1.78, 'faithfulness': 0.06, 'local_stability': 9.31} | değişim 0.0%
+19:23:27   [43/48] cicids2017_orig | multiclass | no_fingerprint | main | rf
+19:24:49     bitti 81.67s {'shap': 48.69, 'permutation': 6.36, 'lime': 5.73, 'faithfulness': 1.25, 'local_stability': 19.06} | değişim 0.0%
+19:24:49   [44/48] cicids2017_orig | multiclass | no_inject | main | dtree
+19:24:50     bitti 0.94s {'shap': 0.1, 'permutation': 0.4, 'faithfulness': 0.03, 'local_stability': 0.08} | değişim 0.5%
+19:24:50   [45/48] cicids2017_orig | multiclass | no_inject | main | lightgbm
+19:24:57     bitti 6.94s {'shap': 0.52, 'permutation': 2.5, 'lime': 3.03, 'faithfulness': 0.38, 'local_stability': 0.21} | değişim 0.0%
+19:24:57   [46/48] cicids2017_orig | multiclass | no_inject | main | logreg
+19:24:57     bitti 0.88s {'shap': 0.02, 'permutation': 0.42, 'faithfulness': 0.03, 'local_stability': 0.04} | değişim 3.5%
+19:24:57   [47/48] cicids2017_orig | multiclass | no_inject | main | mlp
+19:25:32     bitti 34.08s {'shap': 22.34, 'permutation': 0.5, 'lime': 1.91, 'faithfulness': 0.06, 'local_stability': 8.96} | değişim 0.0%
+19:25:32   [48/48] cicids2017_orig | multiclass | no_inject | main | rf
+19:25:53     bitti 21.23s {'shap': 6.28, 'permutation': 5.9, 'lime': 5.25, 'faithfulness': 0.87, 'local_stability': 2.48} | değişim 0.0%
+19:25:53 bitti: 48 yeni, 0 önceden bitmiş, 0 hata | 594s
+21:15:07   test'te sahte ipucu etiketten bağımsız: 4 with_inj_spurious koşusu atlandı
+21:15:07 A5 a5-v1.4 | test:heldout | 8 koşu | yöntemler ['model', 'shap', 'permutation', 'lime'] | quick=False
+21:15:07   4 koşu yapılacak, 4 önceden bitmiş (atlanacak)
+21:15:07 == cicids2017_corrected: test:heldout yükleniyor (2 koşu, 2 bitmiş)
+21:15:07   [1/4] cicids2017_corrected | multiclass | no_fingerprint | main | ebm
+21:15:12     bitti 4.53s {'shap': 0.02, 'permutation': 1.28, 'lime': 2.11, 'faithfulness': 0.18, 'local_stability': 0.04} | değişim 0.5%
+21:15:12   [2/4] cicids2017_corrected | multiclass | no_inject | main | ebm
+21:15:16     bitti 4.22s {'shap': 0.02, 'permutation': 1.41, 'lime': 2.21, 'faithfulness': 0.19, 'local_stability': 0.04} | değişim 0.0%
+21:15:16 == cicids2017_orig: test:heldout yükleniyor (2 koşu, 2 bitmiş)
+21:15:16   [3/4] cicids2017_orig | multiclass | no_fingerprint | main | ebm
+21:15:20     bitti 3.6s {'shap': 0.02, 'permutation': 0.99, 'lime': 2.06, 'faithfulness': 0.15, 'local_stability': 0.04} | değişim 1.0%
+21:15:20   [4/4] cicids2017_orig | multiclass | no_inject | main | ebm
+21:15:23     bitti 3.82s {'shap': 0.02, 'permutation': 1.13, 'lime': 2.13, 'faithfulness': 0.16, 'local_stability': 0.04} | değişim 0.0%
+21:15:23 bitti: 4 yeni, 4 önceden bitmiş, 0 hata | 17s

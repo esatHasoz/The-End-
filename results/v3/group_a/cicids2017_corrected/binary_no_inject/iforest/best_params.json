@@ -1,0 +1,4 @@
+{
+  "max_samples": 256,
+  "n_estimators": 200
+}
