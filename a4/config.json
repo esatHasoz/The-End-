@@ -73,13 +73,13 @@
     "ebm": {
       "class_weight": "balanced",
       "max_weight_ratio": 100,
-      "n_jobs": -1,
+      "n_jobs": -3,
       "grid": {
         "interactions": [
-          0,
-          10
+          0
         ]
-      }
+      },
+      "outer_bags": 8
     },
     "mlp": {
       "scale": true,
@@ -125,7 +125,7 @@
   "a6_notes": {
     "sample": "A6 modelleri A4 ile aynı train/val örneklemiyle eğitilir (export'taki sample_index, seed 42); ek alt örnekleme yok",
     "class_weight": "ebm ve mlp: balanced ağırlıklar sample_weight olarak verilir; max_weight_ratio 100 ile hiçbir satırın ağırlığı ortalamanın 100 katını geçmez (kırpılıp ortalama 1'e normalize edilir). Sebep: nadir sınıflarda balanced ağırlık 4000 kata çıkabiliyor, mini-batch ile öğrenen MLP'de tek satır gradyanı patlatabilir; EBM'de tutarlılık için aynısı. A4'teki LR/DT/RF/LGBM kırpılmamış balanced kullanır",
-    "ebm": "interpret (interpret-core) 0.7.8; interactions 0 ve 10 denenir, val macro-F1 ile seçilir",
+    "ebm": "interpret-core 0.7.8; interactions 0, outer_bags 8, n_jobs -3 (etkileşimsiz EBM, her feature tek eğri; 3 çekirdek boş kalır). Sebep: CICIDS binary'de interactions [0, 10] ve outer_bags 14 ile tek koşu ~3 saat sürdü; val macro-F1 iki ayarda benzerdi (0.954 / 0.946).",
     "mlp": "LR ile aynı ön işleme (signed_log1p + standartlaştırma); erken durdurma train'in %10'u ile",
     "iforest": "sadece binary; sadece benign train satırlarıyla eğitilir; eşik benign val satırlarında FPR %1; skor = -score_samples; predict_proba = sigmoid((skor - eşik) / IQR)",
     "run": "python -m a4.run --config a4/config.json --model-set a6_models ..."
