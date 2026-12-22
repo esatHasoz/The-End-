@@ -1,3 +1,5 @@
+> **Outdated results (old split, eda-v2).** Test and training data came from the same attack sessions, so these scores are inflated. Current results: [`results/v3`](../../v3/README.md). Kept only for the old vs. new comparison.
+
 # A4 result figures: 6 datasets
 
 Colors: **blue = baseline model**, **orange = + injected spurious feature**, **teal = − fingerprint features (TTL, port, TCP window)**. All values are on the test set. Panels: macro-F1 (higher is better), MCC (higher is better), false alarms on benign traffic, FPR (lower is better).

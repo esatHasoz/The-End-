@@ -247,7 +247,7 @@ def main(argv=None):
             warn.append(f"- {j['dataset']} | {j['task']} | {j['variant']} | {j['model']}: {w}")
     det = cfg["cue_detect_rank"]
     lines = [f"# A5 özet ({cfg['version']})", "",
-             f"Koşu sayısı: {len(res)}. Açıklamalar `{cfg['explain_split']}` split'inde hesaplandı.", "",
+             f"Koşu sayısı: {len(res)}. Açıklamalar `{', '.join(sorted({j.get('explain_split', cfg['explain_split']) for j in res}))}` split'inde hesaplandı.", "",
              "## Sahte ipucu testi (RQ2 cevap anahtarı)", "",
              f"`uses_cue`: aynı test görünümünde (heldout; değerlendirilemiyorsa all) no_inject ile with_inj_spurious "
              f"karşılaştırması. ΔF1 ≥ {cfg['uses_cue']['delta_f1']} ya da ΔFPR ≥ {cfg['uses_cue']['delta_fpr']} "

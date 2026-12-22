@@ -1,29 +1,29 @@
-# A5 özet (a5-v1.2)
+# A5 özet (a5-v1.4)
 
 Koşu sayısı: 56. Açıklamalar `val` split'inde hesaplandı.
 
 ## Sahte ipucu testi (RQ2 cevap anahtarı)
 
-`uses_cue`: aynı test görünümünde (heldout; değerlendirilemiyorsa all) no_inject ile with_inj_spurious karşılaştırması. ΔF1 ≥ 0.05 ya da ΔFPR ≥ 0.01 (Wilson %95 aralıkları ayrık) ise model ipucunu kullanıyor sayılır. Bir yöntem ipucunu ilk 3 sırada gösterirse 'buldu' sayılır.
+`uses_cue`: aynı test görünümünde (heldout; değerlendirilemiyorsa all) no_inject ile with_inj_spurious karşılaştırması. ΔF1 ≥ 0.05 ya da ΔFPR ≥ 0.01 (Wilson %95 aralıkları ayrık) ise model ipucunu kullanıyor sayılır. Fark aynı eşikleri ters yönde aşarsa (ipucuyla eğitilen model held-out'ta daha iyi) ya da no_inject modelinin held-out ROC-AUC'si 0.6 altındaysa durum 'belirsiz' olur ve doğru/yanlış sayımına girmez. Bir yöntem ipucunu ilk 3 sırada gösterirse 'buldu' sayılır.
 
-| dataset     | task       | model    | view    |   delta_f1 |   delta_fpr |   n_benign | uses_cue   |   cue_flip_rate |   rank_model |   rank_shap |   rank_permutation |   rank_lime_disc |   rank_lime_cont |
-|:------------|:-----------|:---------|:--------|-----------:|------------:|-----------:|:-----------|----------------:|-------------:|------------:|-------------------:|-----------------:|-----------------:|
-| 5g_nidd     | binary     | dtree    | heldout |      0.020 |       0.002 |      18847 | False      |           0.016 |            1 |           1 |                 10 |          nan     |          nan     |
-| 5g_nidd     | binary     | lightgbm | heldout |      0.004 |       0.011 |      18847 | True       |           0.011 |            1 |           1 |                  6 |            2.000 |            2.000 |
-| 5g_nidd     | binary     | logreg   | heldout |      0.136 |       0.086 |      18847 | True       |           0.101 |            2 |           1 |                  3 |          nan     |          nan     |
-| 5g_nidd     | binary     | rf       | heldout |      0.003 |       0.010 |      18847 | True       |           0.009 |            1 |           1 |                  2 |            3.000 |            3.000 |
-| 5g_nidd     | multiclass | dtree    | heldout |      0.010 |      -0.004 |      18847 | False      |           0.001 |            7 |           7 |                 15 |          nan     |          nan     |
-| 5g_nidd     | multiclass | lightgbm | heldout |      0.005 |       0.008 |      18847 | False      |           0.002 |            3 |           7 |                 10 |            5.000 |           16.000 |
-| 5g_nidd     | multiclass | logreg   | heldout |      0.084 |       0.129 |      18847 | True       |           0.041 |           15 |          15 |                 19 |          nan     |          nan     |
-| 5g_nidd     | multiclass | rf       | heldout |     -0.007 |      -0.002 |      18847 | False      |           0.000 |           14 |          15 |                 26 |            3.000 |            3.000 |
-| tii_ssrc_23 | binary     | dtree    | heldout |     -0.080 |       0.737 |        240 | True       |           0.165 |            1 |           1 |                  1 |          nan     |          nan     |
-| tii_ssrc_23 | binary     | lightgbm | heldout |      0.103 |       0.529 |        240 | True       |           0.114 |            1 |           1 |                  2 |            2.000 |            3.000 |
-| tii_ssrc_23 | binary     | logreg   | heldout |     -0.043 |       0.071 |        240 | True       |           0.037 |           34 |          15 |                 15 |          nan     |          nan     |
-| tii_ssrc_23 | binary     | rf       | heldout |      0.062 |       0.254 |        240 | True       |           0.075 |            1 |           1 |                  1 |            1.000 |            1.000 |
-| tii_ssrc_23 | multiclass | dtree    | heldout |     -0.196 |       0.300 |        240 | True       |           0.190 |            1 |           1 |                  2 |          nan     |          nan     |
-| tii_ssrc_23 | multiclass | lightgbm | heldout |      0.278 |       0.646 |        240 | True       |           0.253 |            1 |           2 |                  2 |            1.000 |            7.000 |
-| tii_ssrc_23 | multiclass | logreg   | heldout |     -0.013 |       0.150 |        240 | True       |           0.133 |           20 |           9 |                 12 |          nan     |          nan     |
-| tii_ssrc_23 | multiclass | rf       | heldout |     -0.121 |       0.058 |        240 | True       |           0.053 |            1 |           2 |                  2 |            1.000 |            2.000 |
+| dataset     | task       | model    | view    |   delta_f1 |   delta_fpr |   n_benign | cue_status   |   roc_auc_no_inject |   cue_flip_rate |   rank_model |   rank_shap |   rank_permutation |   rank_lime_disc |   rank_lime_cont |
+|:------------|:-----------|:---------|:--------|-----------:|------------:|-----------:|:-------------|--------------------:|----------------:|-------------:|------------:|-------------------:|-----------------:|-----------------:|
+| 5g_nidd     | binary     | dtree    | heldout |      0.020 |       0.002 |      18847 | kullanmıyor  |               0.993 |           0.016 |            1 |           1 |                 10 |          nan     |          nan     |
+| 5g_nidd     | binary     | lightgbm | heldout |      0.004 |       0.011 |      18847 | kullanıyor   |               1.000 |           0.011 |            1 |           1 |                  6 |            2.000 |            2.000 |
+| 5g_nidd     | binary     | logreg   | heldout |      0.136 |       0.086 |      18847 | kullanıyor   |               0.975 |           0.101 |            2 |           1 |                  3 |          nan     |          nan     |
+| 5g_nidd     | binary     | rf       | heldout |      0.003 |       0.010 |      18847 | kullanıyor   |               1.000 |           0.009 |            1 |           1 |                  2 |            3.000 |            3.000 |
+| 5g_nidd     | multiclass | dtree    | heldout |      0.010 |      -0.004 |      18847 | kullanmıyor  |               0.986 |           0.001 |            7 |           7 |                 15 |          nan     |          nan     |
+| 5g_nidd     | multiclass | lightgbm | heldout |      0.005 |       0.008 |      18847 | kullanmıyor  |               1.000 |           0.002 |            3 |           7 |                 10 |            5.000 |           16.000 |
+| 5g_nidd     | multiclass | logreg   | heldout |      0.084 |       0.129 |      18847 | kullanıyor   |               0.964 |           0.041 |           15 |          15 |                 19 |          nan     |          nan     |
+| 5g_nidd     | multiclass | rf       | heldout |     -0.007 |      -0.002 |      18847 | kullanmıyor  |               1.000 |           0.000 |           14 |          15 |                 26 |            3.000 |            3.000 |
+| tii_ssrc_23 | binary     | dtree    | heldout |     -0.080 |       0.737 |        240 | kullanıyor   |               0.992 |           0.165 |            1 |           1 |                  1 |          nan     |          nan     |
+| tii_ssrc_23 | binary     | lightgbm | heldout |      0.103 |       0.529 |        240 | kullanıyor   |               1.000 |           0.114 |            1 |           1 |                  2 |            2.000 |            3.000 |
+| tii_ssrc_23 | binary     | logreg   | heldout |     -0.043 |       0.071 |        240 | kullanıyor   |               0.999 |           0.037 |           34 |          15 |                 15 |          nan     |          nan     |
+| tii_ssrc_23 | binary     | rf       | heldout |      0.062 |       0.254 |        240 | kullanıyor   |               1.000 |           0.075 |            1 |           1 |                  1 |            1.000 |            1.000 |
+| tii_ssrc_23 | multiclass | dtree    | heldout |     -0.196 |       0.300 |        240 | kullanıyor   |               0.993 |           0.190 |            1 |           1 |                  2 |          nan     |          nan     |
+| tii_ssrc_23 | multiclass | lightgbm | heldout |      0.278 |       0.646 |        240 | kullanıyor   |               1.000 |           0.253 |            1 |           2 |                  2 |            1.000 |            7.000 |
+| tii_ssrc_23 | multiclass | logreg   | heldout |     -0.013 |       0.150 |        240 | kullanıyor   |               1.000 |           0.133 |           20 |           9 |                 12 |          nan     |          nan     |
+| tii_ssrc_23 | multiclass | rf       | heldout |     -0.121 |       0.058 |        240 | kullanıyor   |               1.000 |           0.053 |            1 |           2 |                  2 |            1.000 |            2.000 |
 
 ## Yöntem güvenilirliği
 
@@ -35,7 +35,22 @@ Koşu sayısı: 56. Açıklamalar `val` split'inde hesaplandı.
 | lime_disc   |    6 |    0 |    1 |    1 |              1.000 |                     0.500 |                   1.500 |
 | lime_cont   |    5 |    1 |    1 |    1 |              0.833 |                     0.500 |                   2.500 |
 
-## Ortalama metrikler (no_inject, main)
+## Açıklamaya alınmayan modeller
+
+no_inject modelinin held-out ROC-AUC'si 0.6 altında: model saldırıyı şanstan iyi ayıramıyor, açıklaması RQ2 kanıtı sayılmaz. Bu modeller ortalamalardan, uyumdan ve ipucu sayımından çıkarılır; ham sonuçları xai_summary.csv'de durur.
+
+- yok
+
+## Held-out sınıf kapsamı (multiclass)
+
+Held-out testte eğitimdeki sınıfların yarısından azı varsa multiclass held-out sonuçları o birkaç sınıfın ayrımını ölçer; diğer veri setleriyle ortalamaya katılmamalı, ayrı raporlanmalı.
+
+| dataset     | task       | policy   |   n_classes_train |   n_classes_heldout | few_heldout_classes   | heldout_classes                                                                                 |
+|:------------|:-----------|:---------|------------------:|--------------------:|:----------------------|:------------------------------------------------------------------------------------------------|
+| 5g_nidd     | multiclass | main     |                 9 |                   9 | False                 | Benign, HTTPFlood, ICMPFlood, SYNFlood, SYNScan, SlowrateDoS, TCPConnectScan, UDPFlood, UDPScan |
+| tii_ssrc_23 | multiclass | main     |                 5 |                   5 | False                 | Benign, Bruteforce, DoS, Information Gathering, Mirai                                           |
+
+## Ortalama metrikler (no_inject, main, açıklamaya alınan modeller)
 
 | dataset     | task       |   fp_share_model |   fp_share_shap |   half_spearman_shap |   fp_share_permutation |   half_spearman_permutation |   fp_share_lime_disc |   half_spearman_lime_disc |   fp_share_lime_cont |   half_spearman_lime_cont |   faith_k5_model |   faith_k5_shap |   faith_k5_permutation |   faith_k5_lime_disc |   faith_k5_lime_cont |   local_spearman |   local_change_rate |
 |:------------|:-----------|-----------------:|----------------:|---------------------:|-----------------------:|----------------------------:|---------------------:|--------------------------:|---------------------:|--------------------------:|-----------------:|----------------:|-----------------------:|---------------------:|---------------------:|-----------------:|--------------------:|

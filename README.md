@@ -1,4 +1,3 @@
-# The-End-
 # Explainable AI for Network Intrusion Detection
 
 **ENS 491/492 Graduation Project — Sabancı University (FENS)**
@@ -6,7 +5,9 @@ Supervisor: Prof. Dr. Albert Levi · Project #457
 
 Team: Mustafa Esad Hasözhan · Ahmet Çavuşoğlu · Selim Serhat Yılmaz
 
-> **Status:** Design phase (ENS 491). Plan, scope and dataset list are drafts until confirmed with the supervisor.
+> **Status (22 December 2026):** ENS 491 implementation. A2–A5 are complete for all six datasets. A6 is complete for Groups A and B and pending for Group C. Next: A7 (Progress Report-I).
+>
+> **Start here:** [results summary](results/v3/README.md) (Turkish)
 
 ---
 
@@ -24,25 +25,18 @@ This is a **research / evaluation project**, not a deployable IDS. We train mult
 
 ## 2. Datasets
 
-Five datasets, each evaluated **separately**. **No dataset fusion** (supervisor decision). Cross-dataset experiments are train-on-A / test-on-B transfer only.
+Six datasets, each evaluated **separately**. **No dataset fusion** (supervisor decision). Planned cross-dataset experiments are train-on-A / test-on-B transfer only.
 
-| ID | Dataset | Source | Role |
-|----|---------|--------|------|
-| D1 | CSE-CIC-IDS2018 (original) | CIC / AWS | Primary baseline |
-| D2 | BCCC-CSE-CIC-IDS2018 | York Univ. (BCCC) | Same traffic, corrected labels/tool |
-| D3 | NF3-CSE-CIC-IDS2018 | UQ (NetFlow v3) | Same traffic, different feature extractor |
-| D4 | NF3-UNSW-NB15 | UQ (NetFlow v3) | Different traffic, same feature format as D3 |
-| D5 | CIC IoT-DIAD 2024 | UNB | Recent, IoT domain |
-| (opt.) | CICIDS2017 (original vs. corrected) | CIC / Engelen et al. | Case study of documented flaws — **pending supervisor approval** |
+| Group | Dataset | Features | Member |
+|-------|---------|----------|--------|
+| A | CICIDS2017 (original) | CICFlowMeter | Ahmet |
+| A | CICIDS2017 (corrected) | Fixed CICFlowMeter | Ahmet |
+| B | NF-UNSW-NB15-v3 | NetFlow v3 | Esad |
+| B | NF-CSE-CIC-IDS2018-v3 | NetFlow v3 | Esad |
+| C | 5G-NIDD | Argus | Selim |
+| C | TII-SSRC-23 | CICFlowMeter | Selim |
 
-The design uses **controlled comparisons** so that differences in explanations can be attributed:
-- same traffic, different extraction tool (D1 vs D3)
-- same tool/format, different traffic (D3 vs D4)
-- original vs. corrected labels (D1 vs D2)
-
-Experiment depth per comparison is still to be agreed with the supervisor.
-
-**To do:** BCCC access form; verify label provenance of the NetFlow v3 sets; confirm which dataset pairs share mappable features (needed for cross-dataset tests).
+Two pairs support controlled comparisons: original vs. corrected CICIDS2017 (same traffic, corrected extraction and labels), and the two NetFlow v3 sets (same feature format, different traffic).
 
 ---
 
@@ -58,6 +52,8 @@ Experiment depth per comparison is still to be agreed with the supervisor.
 | Neural network classifier (MLP) | Black-box |
 | Isolation Forest | Unsupervised — control group for shortcut detection |
 
+The first four models were trained in A4 for all groups. EBM, MLP and Isolation Forest were added in A6 (Groups A and B done, Group C pending).
+
 Mixing glass-box and black-box models gives a built-in cross-check: if a glass-box model and a post-hoc explanation of a black-box model point to the same features, that's stronger evidence.
 
 ---
@@ -68,108 +64,94 @@ The supervisor asked us **not to rely on SHAP alone**. Comparing explainers is p
 
 | Method | Scope | Applied to |
 |--------|-------|------------|
-| TreeSHAP | Local + global, exact for trees | All tree models, Isolation Forest |
-| KernelSHAP / DeepSHAP | Local, model-agnostic | 2–3 representative models, sampled test set |
-| Permutation importance | Global, model-agnostic, performance-based | All models |
-| LIME | Local surrogate | 2–3 representative models, sampled test set |
-| EBM native explanations | Intrinsic (glass-box) | EBM |
-| Counterfactuals (DiCE) | Local | *Optional*, 1–2 models |
-
-Expensive explainers run only on representative models (e.g., LightGBM, MLP, Logistic Regression) to keep the schedule realistic.
+| SHAP | Local + global | All models |
+| Permutation importance | Global, performance-based | All models |
+| Model's own importance | Intrinsic | All except MLP and Isolation Forest |
+| LIME (discretised and continuous settings) | Local surrogate | Random Forest, LightGBM, EBM, MLP |
 
 ---
 
 ## 5. Evaluation
 
 ### Detection performance
-Balanced accuracy, precision, recall, F1 (macro + per-class), false positive rate.
+Macro and per-class F1, MCC, balanced accuracy, precision, recall, false positive rate, ROC-AUC and PR-AUC.
 
 ### Explanation quality
 | Metric | What it checks | How |
 |--------|----------------|-----|
-| Faithfulness | Do "important" features actually matter? | Delete/mask top-k features, measure performance drop (deletion curve, ΔF1) |
-| Stability | Is the explanation robust? | Small input noise / different seeds → rank correlation of attributions |
-| Agreement | Do explainers agree? | Top-k overlap (Jaccard), Spearman/Kendall rank correlation |
+| Faithfulness | Do "important" features actually matter? | Perturb the top-k features and compare the effect with perturbing k random features |
+| Stability | Is the explanation robust? | Rank correlation between two halves of the sample, and under small input noise |
+| Agreement | Do explainers agree? | Top-10 overlap and Spearman rank correlation |
 | Domain alignment | Does it make security sense? | Manual review of top features against attack semantics |
 
 ### Shortcut-detection protocol
-1. **Screen** candidate artifact features (single-feature AUROC, identity-like features).
-2. **Rank** features with the XAI methods above.
-3. **Ablate**: remove suspected artifacts, retrain, measure performance drop.
-4. **Transfer**: train on one dataset, test on another; large generalisation loss = shortcut evidence.
+1. **Screen** candidate artifact features on the training data (A3).
+2. **Ablate**: retrain without fingerprint features (`no_fingerprint`) and without all shortcut candidates (`no_shortcut`).
+3. **Inject** a synthetic cue that predicts the label in train and is random in test (`with_inj_spurious`). This gives a shortcut with a known answer for testing the explainers.
+4. **Transfer**: train on one dataset, test on another (planned, ENS 492).
 
-### Methodological safeguards (from Arp et al.)
-- **Time-based, per-class train/val/test split** to avoid leakage from random splitting.
-- Test set separated **before** any preprocessing or feature selection.
-- Report per-class metrics, not just accuracy.
-
----
-
-## 6. Pipeline
-
-```
-1. Baseline training      7 models × 5 datasets             → detection metrics
-2. Cheap explainers       TreeSHAP, permutation, EBM        → global rankings
-3. Expensive explainers   KernelSHAP/DeepSHAP, LIME         → local attributions (subset)
-4. Agreement              compare 2–3                       → overlap, rank correlation
-5. Faithfulness           feature deletion/masking          → deletion curves, ΔF1
-6. Stability              perturbation / seeds              → attribution variance
-7. Shortcut ablation      drop artifact features, retrain   → performance drop
-8. Cross-dataset          train A / test B (no fusion)      → generalisation loss
-9. (Optional) DiCE        counterfactuals                   → meaningfulness of changes
-10. Synthesis             combine 4–8                       → answer RQ1 & RQ2
-```
-
-Critical path: 1 → 2 → 4/5 → 7 → 8 → 10. Step 9 can be cut.
+### Methodological safeguards
+- **Episode-based split (eda-v3):** for attacks recorded in more than one session, the latest session is held out entirely. Single-session attacks can only be tested within their session. The earlier per-class time split put the same session in train and test and inflated the scores.
+- **`heldout`** (unseen sessions) is the main result. **`within`** (same session) is optimistic and reported separately.
+- Leakage diagnostics: label shuffling, single-feature trees and near-duplicate rates.
+- Hyperparameters are selected on validation data; the test set is not subsampled.
 
 ---
 
-## 7. Team & roles
+## 6. Work packages
 
-Everyone works **end-to-end on their own datasets**; each person additionally owns one shared module.
-
-| Member | Shared module ownership |
-|--------|-------------------------|
-| Ahmet Çavuşoğlu | Data loading, cleaning, splitting |
-| Mustafa Esad Hasözhan | Model training, tuning, model selection |
-| Selim Serhat Yılmaz | XAI methods & explanation metrics |
-
----
-
-## 8. Timeline (summary)
-
-- **ENS 491 (design, 14 weeks):** literature review (2024+ top-venue papers), dataset acquisition & cleaning, baseline models, first explanations, proposal & interim report.
-- **ENS 492 (implementation, 14 weeks):** explainer comparison, faithfulness/stability, shortcut ablation, cross-dataset tests, synthesis, final report & presentation.
-- Target: core work done in **~15 working weeks (≈18 calendar weeks incl. exam weeks)**, since ENS 492 is our final semester.
-- Long compute jobs: dry-run on a small sample first, checkpoint, log, then run overnight.
-
-The detailed weekly plan lives in the proposal document.
+| WP | Content | Where | Status |
+|----|---------|-------|--------|
+| A1 | Literature review, research questions, setup | Section 11 | Done |
+| A2 | Exploratory data analysis and splits | `eda_repo/` | Done |
+| A3 | Shortcut candidate screening | `eda_repo/results/eda/a3_summary.md` | Done |
+| A4 | Baseline models | `a4/`, `results/v3/group_*/baseline_summary.md` | Done |
+| A5 | Explanations and explanation metrics | `a5/`, `results/v3/group_*/xai/` | Done |
+| A6 | EBM, MLP, Isolation Forest; held-out explanations; CICIDS2017 comparison | `a6/`, `results/v3/group_*/xai_test_heldout/`, `results/v3/group_a/a6_compare/` | Groups A and B done, Group C pending |
+| A7 | Progress Report-I | — | Next |
 
 ---
 
-## 9. Proposed repository structure
+## 7. Team
+
+Everyone works **end-to-end on their own datasets**, using the shared code.
+
+| Member | Group | Datasets |
+|--------|-------|----------|
+| Ahmet Çavuşoğlu | A | CICIDS2017 original and corrected |
+| Mustafa Esad Hasözhan | B | NF-UNSW-NB15-v3, NF-CSE-CIC-IDS2018-v3 |
+| Selim Serhat Yılmaz | C | 5G-NIDD, TII-SSRC-23 |
+
+---
+
+## 8. Next steps
+
+- **ENS 491:** Group C's A6 runs, then Progress Report-I (A7).
+- **ENS 492:** repeated runs with multiple seeds (B1), cross-dataset tests (B2), per-class analysis (B3), final report and presentation.
+
+---
+
+## 9. Repository structure
 
 ```
 .
-├── data/              # NOT committed — raw/processed datasets (see data/README)
-├── notebooks/         # exploration, EDA
-├── src/
-│   ├── data/          # loaders, cleaning, time-based splits
-│   ├── models/        # training, tuning, model registry
-│   ├── xai/           # SHAP, LIME, permutation, EBM wrappers
-│   ├── metrics/       # detection + explanation metrics
-│   └── experiments/   # ablation, cross-dataset, agreement runs
-├── configs/           # per-dataset / per-model configs
-├── results/           # metrics, figures (large files ignored)
-├── reports/           # proposal, interim, final
-└── README.md
+├── eda_repo/          # A2–A3: EDA, splits, shortcut candidates (code and results)
+├── a4/                # A4: training, evaluation, diagnostics
+├── a5/                # A5: explanations and explanation metrics
+├── a6/                # A6: checks and CICIDS2017 comparison
+├── results/v3/        # CURRENT results, one folder per group
+├── results/baseline/  # OLD split, kept only for the old vs. new comparison
+├── README_A4.md       # A4 commands
+└── V3_KILAVUZ.md, A5_KILAVUZ.md, A6_KILAVUZ.md   # step-by-step guides (Turkish)
 ```
+
+---
 
 ## 10. Workflow
 
-- `main` is protected; work on feature branches (`feature/<name>`), merge via pull request with at least one review.
-- Datasets and large artifacts are **never** committed (`.gitignore`).
-- Every experiment is driven by a config file + fixed seed so results are reproducible.
+- Each group commits only its own `results/v3/group_x` folder; changes to shared code are agreed by the team.
+- Datasets and trained models are **never** committed (`.gitignore`).
+- Every experiment is driven by a config file and a fixed seed.
 
 ---
 
@@ -189,12 +171,5 @@ The full, verified reading list (venue, year, institution) is maintained separat
 
 ## 12. Open decisions
 
+- [ ] Cross-dataset pairs for ENS 492 (depends on shared features and attack types)
 - [ ] Experiment depth per dataset comparison — with supervisor
-- [ ] CICIDS2017 as case study: yes/no — with supervisor
-- [ ] Final wording of RQ1/RQ2
-- [ ] Which models get the expensive explainers
-- [ ] Cross-dataset pairs (depends on feature compatibility)
- CICIDS2017 as case study: yes/no — with supervisor
- Final wording of RQ1/RQ2
- Which models get the expensive explainers
- Cross-dataset pairs (depends on feature compatibility)

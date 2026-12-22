@@ -1,6 +1,6 @@
-# A4 ve A5 sonuçları: 6 veri seti, yeni bölme
+# A4, A5 ve A6 sonuçları: 6 veri seti, yeni bölme
 
-ENS 491 · Proje #457 · Explainable AI for Network Intrusion Detection · 10 Aralık 2026
+ENS 491 · Proje #457 · Explainable AI for Network Intrusion Detection · 22 Aralık 2026
 
 | Grup | Veri setleri | Klasör |
 |---|---|---|
@@ -8,13 +8,15 @@ ENS 491 · Proje #457 · Explainable AI for Network Intrusion Detection · 10 Ar
 | B | NF-UNSW-NB15-v3, NF-CSE-CIC-IDS2018-v3 | `group_b/` |
 | C | 5G-NIDD, TII-SSRC-23 | `group_c/` |
 
+> **Kapsam:** 1–5. ve 7–8. bölümlerdeki sayılar ve yorumlar, üç grupta da koşulan ilk 4 modele (Log. Reg., Karar ağacı, Random Forest, LightGBM) aittir. EBM, sinir ağı (MLP) ve Isolation Forest sonuçları 9. bölümdedir; Grup A ve B'de tamamlandı, **Grup C'de henüz koşulmadı**. Grafiklerin bir kısmı A ve B için 7 modeli birlikte gösterir.
+
 ## Kısaca
 
 1. **Eski %99'ların bir kısmı bölme hatasındandı.** Test, train ile aynı saldırı oturumundan geliyordu. Oturum bazlı bölmeyle bazı modeller çöktü; örneğin CICIDS2017'de Karar ağacı 0.95'ten 0.41'e düştü.
 2. **Kod sızıntısı yok.** Etiketler karıştırılınca modeller yazı tura seviyesine iniyor (AUC 0.36–0.53).
 3. **Modeller ortam izlerine bakıyor.** İki veri setinde (5G-NIDD, NF-UNSW-NB15) TTL tek başına saldırıyı %99 ayırıyor. TII'de LightGBM DoS'u sadece hedef porta bakarak tanıyor.
 4. **Bu izler yeni ortama taşınmıyor.** Kısayollar çıkarılınca bazı saldırılar yeni oturumda daha iyi tanınıyor (5G-NIDD tarama sınıfları, CICIDS2017 PortScan).
-5. **Açıklama yöntemleri kısayolu her zaman bulamıyor.** Model ipucunu 32 durumda kullanıyor; SHAP bunların 22'sinde ipucunu gösteriyor. Kaçırdıkları çoğunlukla multiclass ve Log. Reg. durumları.
+5. **Açıklama yöntemleri kısayolu her zaman bulamıyor.** İlk 4 model ipucunu 32 durumda kullanıyor; SHAP bunların 22'sinde ipucunu gösteriyor. A6 modelleri eklenince 40'ta 27. Kaçırdıkları çoğunlukla multiclass durumlar.
 
 ## Terimler
 
@@ -136,7 +138,7 @@ Train'de cevabı %99 veren yapay bir sütun ekliyoruz; test'te bu sütun rastgel
 - **TII:** Benign'e yanlış alarm patlıyor. Karar ağacında %1.7'den %75'e çıkıyor.
 - **CICIDS2017:** Ağaç modellerinde F1 0.34–0.44 düşüyor, çünkü PortScan kaçırılıyor; yanlış alarm neredeyse değişmiyor.
 - **NF-CSE-CIC-IDS2018:** F1 0.17–0.19 düşüyor, yanlış alarm 6–9 puan artıyor.
-- **NF-UNSW-NB15:** Hiçbir model ipucunu kullanmıyor, çünkü TTL zaten yetiyor.
+- **NF-UNSW-NB15:** İlk 4 modelin hiçbiri ipucunu kullanmıyor; TTL gibi özellikler zaten yetiyor. (A6'da tek istisna: multiclass MLP.)
 
 **Mekanizma:** Test'teki rastgele ipucu genelde train'de çoğunlukta olan sınıfı gösteriyor. Benign azsa (TII) yanlış alarm artıyor; benign çoksa saldırılar kaçırılıyor.
 
@@ -144,7 +146,7 @@ Train'de cevabı %99 veren yapay bir sütun ekliyoruz; test'te bu sütun rastgel
 
 ## 6. A5: açıklama yöntemleri ne kadar güvenilir?
 
-A4 modelleri yeniden eğitilmeden açıklanıyor (168 koşu, 0 hata).
+Eğitilmiş modeller yeniden eğitilmeden açıklanıyor. Üç grubun özeti de aynı kuralla (a5-v1.4) toplandı.
 
 | Yöntem | Basitçe |
 |---|---|
@@ -153,23 +155,45 @@ A4 modelleri yeniden eğitilmeden açıklanıyor (168 koşu, 0 hata).
 | Permutation | Bir sütun karıştırılınca skor ne kadar düşüyor? ("Model buna muhtaç mı?") |
 | LIME (2 ayar) | Tahminin etrafında basit bir model kurup ağırlıklarına bakıyor |
 
-**Sahte ipucu testi:** 48 ipuçlu modelin 32'si ipucunu gerçekten kullanıyor. Yöntem ipucunu ilk 3 sıraya koyarsa "buldu" sayılıyor.
+**Sahte ipucu testi:** Yöntem ipucunu ilk 3 sıraya koyarsa "buldu" sayılıyor. İpucuyla eğitilen model dürüst testte daha iyi çıkarsa ya da ipuçsuz modelin ROC-AUC'si 0.6'nın altındaysa durum "belirsiz" oluyor ve sayıma girmiyor.
+
+| Modeller | Kullanıyor | Kullanmıyor | Belirsiz |
+|---|---|---|---|
+| İlk 4 model (Grup A, B, C) | 32 | 13 | 3 |
+| Tüm modeller (Grup C'de sadece ilk 4) | 40 | 21 | 7 |
+
+İlk 4 model, üç grup:
 
 | Yöntem | Model kullanırken buldu | Model kullanmazken yine üstte gösterdi |
 |---|---|---|
-| Modelin kendi önemi | 24/32 (%75) | 4/16 |
-| SHAP | 22/32 (%69) | 4/16 |
-| Permutation | 20/32 (%62) | 3/16 |
+| Modelin kendi önemi | 24/32 (%75) | 3/13 |
+| SHAP | 22/32 (%69) | 3/13 |
+| Permutation | 20/32 (%62) | 2/13 |
 | LIME dilimli* | 17/17 (%100) | 2/7 |
 | LIME sürekli* | 12/17 (%71) | 3/7 |
 
-\* LIME sadece Random Forest ve LightGBM'de çalıştırılıyor; Log. Reg. gibi zor durumları içermiyor.
+Tüm modeller (EBM, MLP ve Isolation Forest sadece Grup A ve B'den):
+
+| Yöntem | Model kullanırken buldu | Model kullanmazken yine üstte gösterdi |
+|---|---|---|
+| Modelin kendi önemi** | 25/34 (%74) | 6/18 |
+| SHAP | 27/40 (%68) | 9/21 |
+| Permutation | 26/40 (%65) | 6/21 |
+| LIME dilimli* | 22/24 (%92) | 8/13 |
+| LIME sürekli* | 18/24 (%75) | 8/13 |
+
+\* LIME sadece Random Forest, LightGBM, EBM ve MLP'de çalıştırılıyor; Log. Reg. gibi zor durumları içermiyor.
+\*\* MLP ve Isolation Forest'ın kendi önem sıralaması yok.
+
+"Kullanmıyor" kararı, ipucunun bozulmasının performansı düşürmediği anlamına gelir. Model ipucuna bakıp ona muhtaç olmayabilir; bu yüzden sağ sütundaki her durum kesin bir yanlış alarm değildir.
+
+Kaynak: `group_x/xai/cue_table.csv` ve `group_x/xai/explainer_reliability.csv`.
 
 ![Grup C: ipucunun sırası, multiclass](group_c/xai/figures/cue_rank_multiclass.png)
 
 *Nasıl okunur:* Satırlar modeller; köşeli parantez, modelin ipucunu A4'e göre kullanıp kullanmadığını gösterir. Sütunlar açıklama yöntemleri, sayı ipucunun sırası. Yeşil ilk 3'te (buldu), kırmızı bulamadı, "–" o yöntemin bu modelde çalıştırılmadığı anlamına gelir. Asıl bakılacak yer: [kullanıyor] yazan satırlardaki kırmızı hücreler.
 
-**Nerede kaçırıyorlar?** SHAP'ın kaçırdığı 10 durumun 8'i multiclass, 6'sı Log. Reg. Bunların 7'sinde ipucu tahminlerin sadece %1–5'ini değiştiriyor. Model ipucunu az sayıda tahmin için kullanıyor; genel önem sıralaması da bunu gizliyor.
+**Nerede kaçırıyorlar?** (İlk 4 model) SHAP'ın kaçırdığı 10 durumun 8'i multiclass, 6'sı Log. Reg. Bunların 7'sinde ipucu tahminlerin sadece %1–5'ini değiştiriyor. Model ipucunu az sayıda tahmin için kullanıyor; genel önem sıralaması da bunu gizliyor.
 
 **LIME ayara çok duyarlı:** Aynı modelde iki LIME ayarı ipucunu 2. ve 41. sıraya koyabiliyor (CICIDS2017 düzeltilmiş).
 
@@ -206,18 +230,42 @@ Kırmızı yazılı sütunlar parmak izi özellikleri (port, TTL, pencere boyutu
 
 ---
 
-## 9. Sınırlılıklar
+## 9. A6: yeni modeller ve CICIDS karşılaştırması
 
-- Dürüst test CICIDS2017'de sadece PortScan'i, NF-CSE-CIC-IDS2018'de sadece LOIC-HTTP ve Infilteration'ı kapsıyor. Diğer saldırılar tek oturumlu; onlar için sadece iyimser (within) ölçüm var.
+**Durum:** Grup A ve B tamam. Grup C'de EBM, MLP, Isolation Forest ve held-out açıklamalar bekliyor.
+
+Binary görev, heldout Macro-F1:
+
+| Veri seti | Varyant | EBM | MLP | Isolation Forest |
+|---|---|---|---|---|
+| CICIDS2017 orijinal | normal | 0.972 | 0.967 | 0.396 |
+| | sahte ipuçlu | 0.943 | 0.581 | 0.393 |
+| CICIDS2017 düzeltilmiş | normal | 0.996 | 0.995 | 0.389 |
+| | sahte ipuçlu | 0.980 | 0.638 | 0.388 |
+| NF-CSE-CIC-IDS2018 | normal | 0.734 | 0.770 | 0.493 |
+| | sahte ipuçlu | 0.550 | 0.572 | 0.493 |
+| NF-UNSW-NB15 | normal | 0.994 | 0.993 | 0.499 |
+| | sahte ipuçlu | 0.996 | 0.991 | 0.501 |
+
+- **EBM ve MLP** normal varyantta güçlü modellerle aynı seviyede. Sahte ipucu MLP'yi CICIDS2017'de de NF-CSE-CIC-IDS2018'de de düşürüyor; EBM CICIDS2017'de çok daha az etkileniyor.
+- **Isolation Forest** sadece benign ile eğitiliyor ve bu setlerde saldırıları iyi ayıramıyor. NF-CSE-CIC-IDS2018'de ROC-AUC'si 0.42 olduğu için açıklaması sayıma alınmadı.
+- **CICIDS2017 orijinal ve düzeltilmiş:** Aynı model iki sürümde farklı özelliklere bakıyor. SHAP'ın ilk 10 özelliğinin örtüşmesi (Jaccard) ortalama 0.24. İki sürümün test bölmeleri ayrı yapıldığı için bu, satır satır eşli bir karşılaştırma değil. Ayrıntı: `group_a/a6_compare/cicids2017_orig__vs__cicids2017_corrected/summary.md`.
+- **Held-out açıklamalar:** `group_a/xai_test_heldout/` ve `group_b/xai_test_heldout/`.
+
+---
+
+## 10. Sınırlılıklar
+
+- Dürüst test CICIDS2017'de sadece PortScan'i, NF-CSE-CIC-IDS2018'de sadece LOIC-HTTP ve Infilteration'ı kapsıyor. Diğer saldırılar tek oturumlu; onlar için sadece iyimser (within) ölçüm var. Bu setlerin multiclass heldout sonuçları 2–3 sınıf içeriyor ve diğer setlerle ortalamaya katılmamalı.
 - TII'de test'te sadece 240 benign satır var; her yanlış alarm FPR'yi %0.4 değiştiriyor.
 - 5G-NIDD'de zaman sütunu yok; satır sırası kullanıldı. Bölme muhtemelen "1. baz istasyonu train, 2. baz istasyonu test" anlamına geliyor, ama bu doğrulanmadı.
 - Grup C'de within testinde saldırı yok; within sonuçları orada anlamsız.
-- Açıklamalar doğrulama setinde hesaplanıyor; bu set train ile aynı oturumlardan geliyor.
+- 6–8. bölümlerdeki açıklamalar doğrulama setinde hesaplanıyor; bu set train ile aynı oturumlardan geliyor. Held-out açıklamalar Grup A ve B'de ayrıca var.
 - Bazı Karar ağacı koşularında küçük gürültü tahminlerin %5'ten fazlasını değiştirdi (en fazla %16). Bazı Random Forest koşularında SHAP süre sınırına takıldı.
 
-## 10. Sonraki adımlar
+## 11. Sonraki adımlar
 
-- **A6:** EBM, sinir ağı ve Isolation Forest; orijinal ve düzeltilmiş CICIDS2017 karşılaştırması; heldout test üzerinde açıklama.
+- **A6:** Grup C'nin EBM, MLP, Isolation Forest ve held-out açıklama koşuları.
 - **A7:** Progress Report-I.
 - **ENS 492:** Dataset'ler arası test (B2). Aynı laboratuvarın izlerini ayırt etmenin en güçlü yolu bu. Sınıf bazında analiz (B3).
 
@@ -236,13 +284,13 @@ Kırmızı yazılı sütunlar parmak izi özellikleri (port, TTL, pencere boyutu
 Oturumlar gerçekten farklı olduğunda skorlar düştü: NF-CSE-CIC-IDS2018'de 0.97'den 0.53'e, CICIDS2017'de 0.95'ten 0.41'e, TII'de 0.98'den 0.72'ye. 5G-NIDD'de kısayollar çıkarılınca tarama saldırılarının daha iyi tanınması da 1.00'ın bir kısmının kısayoldan geldiğini gösteriyor. 1.00'ları başarı olarak değil, araştırılacak bulgu olarak raporluyoruz.
 
 
-**Neden bu 4 model?**
+**Neden ilk aşamada bu 4 model?**
 
 - **Log. Reg.:** En basit doğrusal referans.
 - **Karar ağacı:** Kuralları okunabilen tek ağaç.
 - **Random Forest ve LightGBM:** Saldırı tespiti literatüründe en çok kullanılan güçlü modeller.
 
-Proposal'daki A4 adımı "ağaç ve doğrusal temel modeller" diyor. EBM, sinir ağı ve Isolation Forest A6'da eklenecek.
+Proposal'daki A4 adımı "ağaç ve doğrusal temel modeller" diyor. EBM, sinir ağı ve Isolation Forest A6'da eklendi (bkz. 9. bölüm).
 
 **Verinin tamamı mı kullanıldı?**
 

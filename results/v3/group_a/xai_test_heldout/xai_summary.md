@@ -1,6 +1,6 @@
 # A5 özet (a5-v1.4)
 
-Koşu sayısı: 52. Açıklamalar `val` split'inde hesaplandı.
+Koşu sayısı: 52. Açıklamalar `test:heldout` split'inde hesaplandı.
 
 ## Sahte ipucu testi (RQ2 cevap anahtarı)
 
