@@ -8,7 +8,7 @@ ENS 491 · Proje #457 · Explainable AI for Network Intrusion Detection · 22 Ar
 | B | NF-UNSW-NB15-v3, NF-CSE-CIC-IDS2018-v3 | `group_b/` |
 | C | 5G-NIDD, TII-SSRC-23 | `group_c/` |
 
-> **Kapsam:** 1–5. ve 7–8. bölümlerdeki sayılar ve yorumlar, üç grupta da koşulan ilk 4 modele (Log. Reg., Karar ağacı, Random Forest, LightGBM) aittir. EBM, sinir ağı (MLP) ve Isolation Forest sonuçları 9. bölümdedir; Grup A ve B'de tamamlandı, **Grup C'de henüz koşulmadı**. Grafiklerin bir kısmı A ve B için 7 modeli birlikte gösterir.
+> **Kapsam:** 1–5. ve 7–8. bölümlerdeki sayılar ve yorumlar, üç grupta da koşulan ilk 4 modele (Log. Reg., Karar ağacı, Random Forest, LightGBM) aittir. EBM, sinir ağı (MLP) ve Isolation Forest sonuçları 9. bölümdedir; üç grupta da tamamlandı. Grafiklerin bir kısmı 7 modeli birlikte gösterir.
 
 ## Kısaca
 
@@ -16,7 +16,7 @@ ENS 491 · Proje #457 · Explainable AI for Network Intrusion Detection · 22 Ar
 2. **Kod sızıntısı yok.** Etiketler karıştırılınca modeller yazı tura seviyesine iniyor (AUC 0.36–0.53).
 3. **Modeller ortam izlerine bakıyor.** İki veri setinde (5G-NIDD, NF-UNSW-NB15) TTL tek başına saldırıyı %99 ayırıyor. TII'de LightGBM DoS'u sadece hedef porta bakarak tanıyor.
 4. **Bu izler yeni ortama taşınmıyor.** Kısayollar çıkarılınca bazı saldırılar yeni oturumda daha iyi tanınıyor (5G-NIDD tarama sınıfları, CICIDS2017 PortScan).
-5. **Açıklama yöntemleri kısayolu her zaman bulamıyor.** İlk 4 model ipucunu 32 durumda kullanıyor; SHAP bunların 22'sinde ipucunu gösteriyor. A6 modelleri eklenince 40'ta 27. Kaçırdıkları çoğunlukla multiclass durumlar.
+5. **Açıklama yöntemleri kısayolu her zaman bulamıyor.** İlk 4 model ipucunu 32 durumda kullanıyor; SHAP bunların 22'sinde ipucunu gösteriyor. A6 modelleri eklenince 46'da 32. Kaçırdıkları çoğunlukla multiclass durumlar.
 
 ## Terimler
 
@@ -160,7 +160,7 @@ Eğitilmiş modeller yeniden eğitilmeden açıklanıyor. Üç grubun özeti de 
 | Modeller | Kullanıyor | Kullanmıyor | Belirsiz |
 |---|---|---|---|
 | İlk 4 model (Grup A, B, C) | 32 | 13 | 3 |
-| Tüm modeller (Grup C'de sadece ilk 4) | 40 | 21 | 7 |
+| Tüm modeller (Grup A, B, C) | 46 | 24 | 8 |
 
 İlk 4 model, üç grup:
 
@@ -172,15 +172,15 @@ Eğitilmiş modeller yeniden eğitilmeden açıklanıyor. Üç grubun özeti de 
 | LIME dilimli* | 17/17 (%100) | 2/7 |
 | LIME sürekli* | 12/17 (%71) | 3/7 |
 
-Tüm modeller (EBM, MLP ve Isolation Forest sadece Grup A ve B'den):
+Tüm modeller, üç grup:
 
 | Yöntem | Model kullanırken buldu | Model kullanmazken yine üstte gösterdi |
 |---|---|---|
-| Modelin kendi önemi** | 25/34 (%74) | 6/18 |
-| SHAP | 27/40 (%68) | 9/21 |
-| Permutation | 26/40 (%65) | 6/21 |
-| LIME dilimli* | 22/24 (%92) | 8/13 |
-| LIME sürekli* | 18/24 (%75) | 8/13 |
+| Modelin kendi önemi** | 28/38 (%74) | 6/18 |
+| SHAP | 32/46 (%70) | 10/24 |
+| Permutation | 31/46 (%67) | 6/24 |
+| LIME dilimli* | 28/30 (%93) | 8/15 |
+| LIME sürekli* | 24/30 (%80) | 8/15 |
 
 \* LIME sadece Random Forest, LightGBM, EBM ve MLP'de çalıştırılıyor; Log. Reg. gibi zor durumları içermiyor.
 \*\* MLP ve Isolation Forest'ın kendi önem sıralaması yok.
@@ -232,7 +232,7 @@ Kırmızı yazılı sütunlar parmak izi özellikleri (port, TTL, pencere boyutu
 
 ## 9. A6: yeni modeller ve CICIDS karşılaştırması
 
-**Durum:** Grup A ve B tamam. Grup C'de EBM, MLP, Isolation Forest ve held-out açıklamalar bekliyor.
+**Durum:** Üç grupta da tamam.
 
 Binary görev, heldout Macro-F1:
 
@@ -246,11 +246,16 @@ Binary görev, heldout Macro-F1:
 | | sahte ipuçlu | 0.550 | 0.572 | 0.493 |
 | NF-UNSW-NB15 | normal | 0.994 | 0.993 | 0.499 |
 | | sahte ipuçlu | 0.996 | 0.991 | 0.501 |
+| 5G-NIDD | normal | 0.996 | 0.988 | 0.106 |
+| | sahte ipuçlu | 0.993 | 0.980 | 0.111 |
+| TII-SSRC-23 | normal | 0.616 | 0.737 | 0.094 |
+| | sahte ipuçlu | 0.947 | 0.736 | 0.100 |
 
 - **EBM ve MLP** normal varyantta güçlü modellerle aynı seviyede. Sahte ipucu MLP'yi CICIDS2017'de de NF-CSE-CIC-IDS2018'de de düşürüyor; EBM CICIDS2017'de çok daha az etkileniyor.
 - **Isolation Forest** sadece benign ile eğitiliyor ve bu setlerde saldırıları iyi ayıramıyor. NF-CSE-CIC-IDS2018'de ROC-AUC'si 0.42 olduğu için açıklaması sayıma alınmadı.
+- **Grup C:** 5G-NIDD'de EBM ve MLP güçlü modellere yakın. TII'de ise geride kalıyorlar (Random Forest 0.949). TII'de sahte ipucu F1'de değil yanlış alarmda görülüyor: EBM'de %0'dan %4.6'ya, MLP'de %1.7'den %7.9'a çıkıyor. Test'te sadece 240 benign olduğu için TII'de F1 tek başına yorumlanmamalı. Isolation Forest'ın ROC-AUC'si 5G-NIDD'de 0.38 (açıklaması sayıma alınmadı), TII'de 0.60. İki EBM koşusu (5G-NIDD binary `no_shortcut`, TII multiclass `with_inj_spurious`) çok geç durduğu ya da hiç durmadığı için 10.000 turla sınırlandı.
 - **CICIDS2017 orijinal ve düzeltilmiş:** Aynı model iki sürümde farklı özelliklere bakıyor. SHAP'ın ilk 10 özelliğinin örtüşmesi (Jaccard) ortalama 0.24. İki sürümün test bölmeleri ayrı yapıldığı için bu, satır satır eşli bir karşılaştırma değil. Ayrıntı: `group_a/a6_compare/cicids2017_orig__vs__cicids2017_corrected/summary.md`.
-- **Held-out açıklamalar:** `group_a/xai_test_heldout/` ve `group_b/xai_test_heldout/`.
+- **Held-out açıklamalar:** `group_a/xai_test_heldout/`, `group_b/xai_test_heldout/` ve `group_c/xai_test_heldout/`.
 
 ---
 
@@ -260,12 +265,11 @@ Binary görev, heldout Macro-F1:
 - TII'de test'te sadece 240 benign satır var; her yanlış alarm FPR'yi %0.4 değiştiriyor.
 - 5G-NIDD'de zaman sütunu yok; satır sırası kullanıldı. Bölme muhtemelen "1. baz istasyonu train, 2. baz istasyonu test" anlamına geliyor, ama bu doğrulanmadı.
 - Grup C'de within testinde saldırı yok; within sonuçları orada anlamsız.
-- 6–8. bölümlerdeki açıklamalar doğrulama setinde hesaplanıyor; bu set train ile aynı oturumlardan geliyor. Held-out açıklamalar Grup A ve B'de ayrıca var.
+- 6–8. bölümlerdeki açıklamalar doğrulama setinde hesaplanıyor; bu set train ile aynı oturumlardan geliyor. Held-out açıklamalar üç grupta da ayrıca var.
 - Bazı Karar ağacı koşularında küçük gürültü tahminlerin %5'ten fazlasını değiştirdi (en fazla %16). Bazı Random Forest koşularında SHAP süre sınırına takıldı.
 
 ## 11. Sonraki adımlar
 
-- **A6:** Grup C'nin EBM, MLP, Isolation Forest ve held-out açıklama koşuları.
 - **A7:** Progress Report-I.
 - **ENS 492:** Dataset'ler arası test (B2). Aynı laboratuvarın izlerini ayırt etmenin en güçlü yolu bu. Sınıf bazında analiz (B3).
 

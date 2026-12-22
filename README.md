@@ -5,7 +5,7 @@ Supervisor: Prof. Dr. Albert Levi · Project #457
 
 Team: Mustafa Esad Hasözhan · Ahmet Çavuşoğlu · Selim Serhat Yılmaz
 
-> **Status (22 December 2026):** ENS 491 implementation. A2–A5 are complete for all six datasets. A6 is complete for Groups A and B and pending for Group C. Next: A7 (Progress Report-I).
+> **Status (22 December 2026):** ENS 491 implementation. A2–A6 are complete for all six datasets. Next: A7 (Progress Report-I).
 >
 > **Start here:** [results summary](results/v3/README.md) (Turkish)
 
@@ -52,7 +52,7 @@ Two pairs support controlled comparisons: original vs. corrected CICIDS2017 (sam
 | Neural network classifier (MLP) | Black-box |
 | Isolation Forest | Unsupervised — control group for shortcut detection |
 
-The first four models were trained in A4 for all groups. EBM, MLP and Isolation Forest were added in A6 (Groups A and B done, Group C pending).
+The first four models were trained in A4 for all groups. EBM, MLP and Isolation Forest were added in A6 for all groups.
 
 Mixing glass-box and black-box models gives a built-in cross-check: if a glass-box model and a post-hoc explanation of a black-box model point to the same features, that's stronger evidence.
 
@@ -107,7 +107,7 @@ Macro and per-class F1, MCC, balanced accuracy, precision, recall, false positiv
 | A3 | Shortcut candidate screening | `eda_repo/results/eda/a3_summary.md` | Done |
 | A4 | Baseline models | `a4/`, `results/v3/group_*/baseline_summary.md` | Done |
 | A5 | Explanations and explanation metrics | `a5/`, `results/v3/group_*/xai/` | Done |
-| A6 | EBM, MLP, Isolation Forest; held-out explanations; CICIDS2017 comparison | `a6/`, `results/v3/group_*/xai_test_heldout/`, `results/v3/group_a/a6_compare/` | Groups A and B done, Group C pending |
+| A6 | EBM, MLP, Isolation Forest; held-out explanations; CICIDS2017 comparison | `a6/`, `results/v3/group_*/xai_test_heldout/`, `results/v3/group_a/a6_compare/` | Done |
 | A7 | Progress Report-I | — | Next |
 
 ---
@@ -126,7 +126,7 @@ Everyone works **end-to-end on their own datasets**, using the shared code.
 
 ## 8. Next steps
 
-- **ENS 491:** Group C's A6 runs, then Progress Report-I (A7).
+- **ENS 491:** Progress Report-I (A7).
 - **ENS 492:** repeated runs with multiple seeds (B1), cross-dataset tests (B2), per-class analysis (B3), final report and presentation.
 
 ---
