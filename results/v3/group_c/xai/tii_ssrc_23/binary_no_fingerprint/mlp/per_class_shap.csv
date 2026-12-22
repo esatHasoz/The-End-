@@ -1,0 +1,341 @@
+class,n,feature,mean_abs_shap,share,rank,fingerprint,shortcut
+Benign,100,Protocol,0.053416475653648376,0.07262866412611794,3,False,False
+Benign,100,Flow Duration,0.0,0.0,68,False,False
+Benign,100,Total Fwd Packet,0.05150582268834114,0.07003081073386794,4,False,False
+Benign,100,Total Bwd packets,0.0032116493675857782,0.004366776361691974,25,False,False
+Benign,100,Total Length of Fwd Packet,0.0,0.0,68,False,False
+Benign,100,Total Length of Bwd Packet,0.047330427914857864,0.06435366073686036,5,False,False
+Benign,100,Fwd Packet Length Max,0.0011544509325176477,0.0015696698069630347,29,False,False
+Benign,100,Fwd Packet Length Min,0.00012981468171346933,0.00017650484801616658,45,False,False
+Benign,100,Fwd Packet Length Mean,0.0,0.0,68,False,False
+Benign,100,Fwd Packet Length Std,0.017064988613128662,0.02320271622439577,14,False,False
+Benign,100,Bwd Packet Length Max,0.012995827943086624,0.017670009321455297,20,False,False
+Benign,100,Bwd Packet Length Min,0.0,0.0,68,False,False
+Benign,100,Bwd Packet Length Mean,0.0003109542012680322,0.00042279442748968925,38,False,False
+Benign,100,Bwd Packet Length Std,0.0005475910729728639,0.0007445419719428888,33,False,False
+Benign,100,Flow Bytes/s,0.02335495874285698,0.03175498633067244,9,False,False
+Benign,100,Flow Packets/s,0.000650305999442935,0.0008842001542554872,30,False,False
+Benign,100,Flow IAT Mean,0.0,0.0,68,False,False
+Benign,100,Flow IAT Std,0.0,0.0,68,False,False
+Benign,100,Flow IAT Max,0.0013820474268868566,0.001879125441082433,28,False,False
+Benign,100,Flow IAT Min,0.016356095671653748,0.02223885728915655,15,False,False
+Benign,100,Fwd IAT Total,0.0,0.0,68,False,False
+Benign,100,Fwd IAT Mean,0.0003419900604058057,0.000464992887077296,36,False,False
+Benign,100,Fwd IAT Std,0.0032142275013029575,0.004370281767197035,24,False,False
+Benign,100,Fwd IAT Max,0.0,0.0,68,False,False
+Benign,100,Fwd IAT Min,0.0,0.0,68,False,False
+Benign,100,Bwd IAT Total,0.0,0.0,68,False,False
+Benign,100,Bwd IAT Mean,0.002924877917394042,0.003976862443147766,27,False,False
+Benign,100,Bwd IAT Std,0.0002509367186576128,0.0003411905864861963,40,False,False
+Benign,100,Bwd IAT Max,0.0,0.0,68,False,False
+Benign,100,Bwd IAT Min,0.018816953524947166,0.025584806573565395,13,False,False
+Benign,100,Fwd PSH Flags,0.0003271017631050199,0.00044474974803008886,37,False,False
+Benign,100,Fwd URG Flags,0.0,0.0,68,False,False
+Benign,100,Fwd Header Length,0.04160487279295921,0.05656880756571055,6,False,False
+Benign,100,Bwd Header Length,0.0,0.0,68,False,False
+Benign,100,Fwd Packets/s,0.0061479550786316395,0.008359176808361766,22,False,False
+Benign,100,Bwd Packets/s,0.0,0.0,68,False,False
+Benign,100,Packet Length Min,0.0,0.0,68,False,False
+Benign,100,Packet Length Max,0.0,0.0,68,False,False
+Benign,100,Packet Length Mean,0.0006260866648517549,0.000851269903881308,32,False,False
+Benign,100,Packet Length Std,0.00015586597146466374,0.00021192594890758132,44,False,False
+Benign,100,Packet Length Variance,0.0,0.0,68,False,False
+Benign,100,FIN Flag Count,0.0006273833569139242,0.0008530329743779266,31,False,False
+Benign,100,SYN Flag Count,0.01983555592596531,0.026969767501000733,10,False,False
+Benign,100,RST Flag Count,0.0030587792862206697,0.004158923828207945,26,False,False
+Benign,100,PSH Flag Count,0.01933787576854229,0.026293087795846107,12,False,False
+Benign,100,ACK Flag Count,0.09343525767326355,0.12704091507439708,2,False,False
+Benign,100,URG Flag Count,0.0,0.0,68,False,False
+Benign,100,CWR Flag Count,0.0,0.0,68,False,False
+Benign,100,ECE Flag Count,0.0,0.0,68,False,False
+Benign,100,Down/Up Ratio,0.013595979660749435,0.018486016311685623,18,False,False
+Benign,100,Average Packet Size,0.0,0.0,68,False,False
+Benign,100,Bwd Bytes/Bulk Avg,0.13845768570899963,0.188256462598571,1,False,False
+Benign,100,Bwd Packet/Bulk Avg,0.019644591957330704,0.02671011993405748,11,False,False
+Benign,100,Bwd Bulk Rate Avg,0.03699447959661484,0.05030020420225063,7,False,False
+Benign,100,Subflow Fwd Packets,0.00021923068561591208,0.0002980809129935386,42,False,False
+Benign,100,Subflow Fwd Bytes,0.0,0.0,68,False,False
+Benign,100,Subflow Bwd Packets,0.013634854927659035,0.01853887376191311,17,False,False
+Benign,100,Subflow Bwd Bytes,0.03380933776497841,0.04596946928473328,8,False,False
+Benign,100,Fwd Act Data Pkts,0.013920081779360771,0.018926687539563197,16,False,False
+Benign,100,Fwd Seg Size Min,0.0033150026574730873,0.0045073025062138655,23,False,False
+Benign,100,Active Mean,0.0004001726920250803,0.0005441019401950923,35,False,False
+Benign,100,Active Std,0.006891587749123573,0.009370270235950674,21,False,False
+Benign,100,Active Max,0.00019630011229310185,0.00026690294987069535,43,False,False
+Benign,100,Active Min,0.0,0.0,68,False,False
+Benign,100,Idle Mean,0.0005416234489530325,0.0007364279854759122,34,False,False
+Benign,100,Idle Std,0.013205080293118954,0.017954523012449077,19,False,False
+Benign,100,Idle Max,0.00022986433759797364,0.0003125391476259919,41,False,False
+Benign,100,Idle Min,0.00030074146343395114,0.00040890849628806927,39,False,False
+Bruteforce,25,Protocol,0.00618369085714221,0.012133677845508376,23,False,False
+Bruteforce,25,Flow Duration,0.0,0.0,68,False,False
+Bruteforce,25,Total Fwd Packet,0.0039000557735562325,0.007652714443379555,27,False,False
+Bruteforce,25,Total Bwd packets,0.0,0.0,68,False,False
+Bruteforce,25,Total Length of Fwd Packet,0.0,0.0,68,False,False
+Bruteforce,25,Total Length of Bwd Packet,0.019699295982718468,0.038654084875790265,8,False,False
+Bruteforce,25,Fwd Packet Length Max,0.0033950216602534056,0.006661733268321186,28,False,False
+Bruteforce,25,Fwd Packet Length Min,0.0,0.0,68,False,False
+Bruteforce,25,Fwd Packet Length Mean,0.0,0.0,68,False,False
+Bruteforce,25,Fwd Packet Length Std,0.0264299176633358,0.05186095388967032,7,False,False
+Bruteforce,25,Bwd Packet Length Max,0.0097182746976614,0.01906926091872495,16,False,False
+Bruteforce,25,Bwd Packet Length Min,0.0,0.0,68,False,False
+Bruteforce,25,Bwd Packet Length Mean,0.0,0.0,68,False,False
+Bruteforce,25,Bwd Packet Length Std,0.00295394379645586,0.005796247456086094,30,False,False
+Bruteforce,25,Flow Bytes/s,0.008451230823993683,0.0165830593063898,18,False,False
+Bruteforce,25,Flow Packets/s,0.0016197453951463103,0.00317827479906294,31,False,False
+Bruteforce,25,Flow IAT Mean,0.0,0.0,68,False,False
+Bruteforce,25,Flow IAT Std,0.0,0.0,68,False,False
+Bruteforce,25,Flow IAT Max,0.0005473634810186923,0.0010740401317775824,33,False,False
+Bruteforce,25,Flow IAT Min,0.009675897657871246,0.018986108419555926,17,False,False
+Bruteforce,25,Fwd IAT Total,0.0,0.0,68,False,False
+Bruteforce,25,Fwd IAT Mean,0.005075874272733927,0.00995991304101527,24,False,False
+Bruteforce,25,Fwd IAT Std,0.019295737147331238,0.037862219141648404,9,False,False
+Bruteforce,25,Fwd IAT Max,0.0,0.0,68,False,False
+Bruteforce,25,Fwd IAT Min,0.0,0.0,68,False,False
+Bruteforce,25,Bwd IAT Total,0.007251143455505371,0.014228240177797292,20,False,False
+Bruteforce,25,Bwd IAT Mean,0.029138505458831787,0.05717576222761699,5,False,False
+Bruteforce,25,Bwd IAT Std,0.01659574918448925,0.03256428545047169,10,False,False
+Bruteforce,25,Bwd IAT Max,0.010194502770900726,0.020003718697285962,14,False,False
+Bruteforce,25,Bwd IAT Min,0.004874116275459528,0.009564022205228262,25,False,False
+Bruteforce,25,Fwd PSH Flags,0.0,0.0,68,False,False
+Bruteforce,25,Fwd URG Flags,0.0,0.0,68,False,False
+Bruteforce,25,Fwd Header Length,0.007042393088340759,0.013818628868981383,21,False,False
+Bruteforce,25,Bwd Header Length,0.0,0.0,68,False,False
+Bruteforce,25,Fwd Packets/s,0.0062718759290874004,0.012306715159061987,22,False,False
+Bruteforce,25,Bwd Packets/s,0.0,0.0,68,False,False
+Bruteforce,25,Packet Length Min,0.0,0.0,68,False,False
+Bruteforce,25,Packet Length Max,0.0,0.0,68,False,False
+Bruteforce,25,Packet Length Mean,0.0,0.0,68,False,False
+Bruteforce,25,Packet Length Std,0.0,0.0,68,False,False
+Bruteforce,25,Packet Length Variance,0.0,0.0,68,False,False
+Bruteforce,25,FIN Flag Count,0.039654530584812164,0.07781037415142311,4,False,False
+Bruteforce,25,SYN Flag Count,0.06079861521720886,0.11929943257861508,2,False,False
+Bruteforce,25,RST Flag Count,0.013372956775128841,0.02624050152246967,13,False,False
+Bruteforce,25,PSH Flag Count,0.00976600032299757,0.019162908446743863,15,False,False
+Bruteforce,25,ACK Flag Count,0.026977213099598885,0.052934860503592196,6,False,False
+Bruteforce,25,URG Flag Count,0.0,0.0,68,False,False
+Bruteforce,25,CWR Flag Count,0.0,0.0,68,False,False
+Bruteforce,25,ECE Flag Count,0.0,0.0,68,False,False
+Bruteforce,25,Down/Up Ratio,0.014433938078582287,0.0283223658383972,12,False,False
+Bruteforce,25,Average Packet Size,0.0,0.0,68,False,False
+Bruteforce,25,Bwd Bytes/Bulk Avg,0.04164151847362518,0.0817092545260682,3,False,False
+Bruteforce,25,Bwd Packet/Bulk Avg,0.0,0.0,68,False,False
+Bruteforce,25,Bwd Bulk Rate Avg,0.07123414427042007,0.1397760945923474,1,False,False
+Bruteforce,25,Subflow Fwd Packets,0.0,0.0,68,False,False
+Bruteforce,25,Subflow Fwd Bytes,0.0,0.0,68,False,False
+Bruteforce,25,Subflow Bwd Packets,0.0046315728686749935,0.009088101977412132,26,False,False
+Bruteforce,25,Subflow Bwd Bytes,0.015922611579298973,0.03124345052586641,11,False,False
+Bruteforce,25,Fwd Act Data Pkts,0.0033199077006429434,0.006514344175193868,29,False,False
+Bruteforce,25,Fwd Seg Size Min,0.008296936750411987,0.01628030248597904,19,False,False
+Bruteforce,25,Active Mean,0.0,0.0,68,False,False
+Bruteforce,25,Active Std,0.0,0.0,68,False,False
+Bruteforce,25,Active Max,0.0,0.0,68,False,False
+Bruteforce,25,Active Min,0.0,0.0,68,False,False
+Bruteforce,25,Idle Mean,0.0,0.0,68,False,False
+Bruteforce,25,Idle Std,0.001266099396161735,0.0024843483525175646,32,False,False
+Bruteforce,25,Idle Max,0.0,0.0,68,False,False
+Bruteforce,25,Idle Min,0.0,0.0,68,False,False
+DoS,25,Protocol,0.013341598212718964,0.025869939672776284,14,False,False
+DoS,25,Flow Duration,0.0,0.0,68,False,False
+DoS,25,Total Fwd Packet,0.05479234829545021,0.1062447483676821,2,False,False
+DoS,25,Total Bwd packets,0.0,0.0,68,False,False
+DoS,25,Total Length of Fwd Packet,0.0,0.0,68,False,False
+DoS,25,Total Length of Bwd Packet,0.04720728471875191,0.0915369799268449,3,False,False
+DoS,25,Fwd Packet Length Max,0.0,0.0,68,False,False
+DoS,25,Fwd Packet Length Min,0.0,0.0,68,False,False
+DoS,25,Fwd Packet Length Mean,0.0,0.0,68,False,False
+DoS,25,Fwd Packet Length Std,0.01961902156472206,0.03804213679845344,10,False,False
+DoS,25,Bwd Packet Length Max,0.0037944314535707235,0.007357567753972594,20,False,False
+DoS,25,Bwd Packet Length Min,0.0,0.0,68,False,False
+DoS,25,Bwd Packet Length Mean,0.0,0.0,68,False,False
+DoS,25,Bwd Packet Length Std,0.0014005131088197231,0.002715655880084762,31,False,False
+DoS,25,Flow Bytes/s,0.013837370090186596,0.02683126292333855,13,False,False
+DoS,25,Flow Packets/s,0.0,0.0,68,False,False
+DoS,25,Flow IAT Mean,0.0,0.0,68,False,False
+DoS,25,Flow IAT Std,0.0,0.0,68,False,False
+DoS,25,Flow IAT Max,0.0,0.0,68,False,False
+DoS,25,Flow IAT Min,0.033956028521060944,0.06584221735365053,5,False,False
+DoS,25,Fwd IAT Total,0.0016546447295695543,0.003208428154659441,30,False,False
+DoS,25,Fwd IAT Mean,0.002669078763574362,0.005175459903276848,24,False,False
+DoS,25,Fwd IAT Std,0.0023392580915242434,0.004535923263608232,26,False,False
+DoS,25,Fwd IAT Max,0.0,0.0,68,False,False
+DoS,25,Fwd IAT Min,0.000582367239985615,0.0011292354278415,34,False,False
+DoS,25,Bwd IAT Total,0.0,0.0,68,False,False
+DoS,25,Bwd IAT Mean,0.0,0.0,68,False,False
+DoS,25,Bwd IAT Std,0.0005429130396805704,0.0010527320160721293,35,False,False
+DoS,25,Bwd IAT Max,0.0,0.0,68,False,False
+DoS,25,Bwd IAT Min,0.012386821210384369,0.02401858550534207,15,False,False
+DoS,25,Fwd PSH Flags,0.0009980256436392665,0.0019352151654677785,33,False,False
+DoS,25,Fwd URG Flags,0.0033140743616968393,0.006426134443657435,21,False,False
+DoS,25,Fwd Header Length,0.013960164040327072,0.027069365737684103,11,False,False
+DoS,25,Bwd Header Length,0.0,0.0,68,False,False
+DoS,25,Fwd Packets/s,0.0,0.0,68,False,False
+DoS,25,Bwd Packets/s,0.0,0.0,68,False,False
+DoS,25,Packet Length Min,0.002137349918484688,0.004144414527346471,27,False,False
+DoS,25,Packet Length Max,0.0,0.0,68,False,False
+DoS,25,Packet Length Mean,0.0,0.0,68,False,False
+DoS,25,Packet Length Std,0.00040628176066093147,0.0007877980187132045,36,False,False
+DoS,25,Packet Length Variance,0.0,0.0,68,False,False
+DoS,25,FIN Flag Count,0.019783608615398407,0.0383612782539245,9,False,False
+DoS,25,SYN Flag Count,0.005908600054681301,0.0114570326978852,18,False,False
+DoS,25,RST Flag Count,0.02999727986752987,0.05816603139649136,7,False,False
+DoS,25,PSH Flag Count,0.03673115745186806,0.07122331314738492,4,False,False
+DoS,25,ACK Flag Count,0.0,0.0,68,False,False
+DoS,25,URG Flag Count,0.0029394952580332756,0.005699809256827801,23,False,False
+DoS,25,CWR Flag Count,0.021391993388533592,0.04148000633943619,8,False,False
+DoS,25,ECE Flag Count,0.0,0.0,68,False,False
+DoS,25,Down/Up Ratio,0.0031570694409310818,0.0061216950681209255,22,False,False
+DoS,25,Average Packet Size,0.0,0.0,68,False,False
+DoS,25,Bwd Bytes/Bulk Avg,0.09420619159936905,0.18266990615519432,1,False,False
+DoS,25,Bwd Packet/Bulk Avg,0.008840113878250122,0.017141365605867417,16,False,False
+DoS,25,Bwd Bulk Rate Avg,0.0042475564405322075,0.008236196827492877,19,False,False
+DoS,25,Subflow Fwd Packets,0.0,0.0,68,False,False
+DoS,25,Subflow Fwd Bytes,0.0,0.0,68,False,False
+DoS,25,Subflow Bwd Packets,0.01388726755976677,0.02692801628881111,12,False,False
+DoS,25,Subflow Bwd Bytes,0.030590729787945747,0.059316756624098396,6,False,False
+DoS,25,Fwd Act Data Pkts,0.0020054795313626528,0.0038887121066109678,28,False,False
+DoS,25,Fwd Seg Size Min,0.007315709721297026,0.014185479590673962,17,False,False
+DoS,25,Active Mean,0.0026011718437075615,0.005043785429776108,25,False,False
+DoS,25,Active Std,0.0017754388973116875,0.0034426533038872976,29,False,False
+DoS,25,Active Max,0.0013997422065585852,0.00271416106704428,32,False,False
+DoS,25,Active Min,0.0,0.0,68,False,False
+DoS,25,Idle Mean,0.0,0.0,68,False,False
+DoS,25,Idle Std,0.0,0.0,68,False,False
+DoS,25,Idle Max,0.0,0.0,68,False,False
+DoS,25,Idle Min,0.0,0.0,68,False,False
+Information Gathering,25,Protocol,0.04031389579176903,0.07863592211954776,7,False,False
+Information Gathering,25,Flow Duration,0.0,0.0,68,False,False
+Information Gathering,25,Total Fwd Packet,0.06292754411697388,0.12274590091506565,2,False,False
+Information Gathering,25,Total Bwd packets,0.0,0.0,68,False,False
+Information Gathering,25,Total Length of Fwd Packet,0.0,0.0,68,False,False
+Information Gathering,25,Total Length of Bwd Packet,0.045851849019527435,0.08943820381837135,4,False,False
+Information Gathering,25,Fwd Packet Length Max,0.00232515181414783,0.004535420191535665,18,False,False
+Information Gathering,25,Fwd Packet Length Min,0.0,0.0,68,False,False
+Information Gathering,25,Fwd Packet Length Mean,0.0,0.0,68,False,False
+Information Gathering,25,Fwd Packet Length Std,0.010678377002477646,0.020829146026156223,13,False,False
+Information Gathering,25,Bwd Packet Length Max,0.002414906397461891,0.0047104946735409,17,False,False
+Information Gathering,25,Bwd Packet Length Min,0.0,0.0,68,False,False
+Information Gathering,25,Bwd Packet Length Mean,0.0,0.0,68,False,False
+Information Gathering,25,Bwd Packet Length Std,0.0,0.0,68,False,False
+Information Gathering,25,Flow Bytes/s,0.0,0.0,68,False,False
+Information Gathering,25,Flow Packets/s,0.0,0.0,68,False,False
+Information Gathering,25,Flow IAT Mean,0.0,0.0,68,False,False
+Information Gathering,25,Flow IAT Std,0.0,0.0,68,False,False
+Information Gathering,25,Flow IAT Max,0.0,0.0,68,False,False
+Information Gathering,25,Flow IAT Min,0.04257380962371826,0.08304408969045099,6,False,False
+Information Gathering,25,Fwd IAT Total,0.01380906905978918,0.026935845762411946,12,False,False
+Information Gathering,25,Fwd IAT Mean,0.016836246475577354,0.03284063077102366,11,False,False
+Information Gathering,25,Fwd IAT Std,0.0,0.0,68,False,False
+Information Gathering,25,Fwd IAT Max,0.0024797068908810616,0.004836893932499607,16,False,False
+Information Gathering,25,Fwd IAT Min,0.0009116479777731001,0.001778252336387828,20,False,False
+Information Gathering,25,Bwd IAT Total,0.0,0.0,68,False,False
+Information Gathering,25,Bwd IAT Mean,0.0,0.0,68,False,False
+Information Gathering,25,Bwd IAT Std,0.0,0.0,68,False,False
+Information Gathering,25,Bwd IAT Max,0.0,0.0,68,False,False
+Information Gathering,25,Bwd IAT Min,0.00428280932828784,0.008354009310627747,14,False,False
+Information Gathering,25,Fwd PSH Flags,0.0,0.0,68,False,False
+Information Gathering,25,Fwd URG Flags,0.0,0.0,68,False,False
+Information Gathering,25,Fwd Header Length,0.050629109144210815,0.09875668440009978,3,False,False
+Information Gathering,25,Bwd Header Length,0.0,0.0,68,False,False
+Information Gathering,25,Fwd Packets/s,0.0007050263811834157,0.0013752181106318443,21,False,False
+Information Gathering,25,Bwd Packets/s,0.0,0.0,68,False,False
+Information Gathering,25,Packet Length Min,0.0,0.0,68,False,False
+Information Gathering,25,Packet Length Max,0.0011049893219023943,0.0021553822212783875,19,False,False
+Information Gathering,25,Packet Length Mean,0.0,0.0,68,False,False
+Information Gathering,25,Packet Length Std,0.0,0.0,68,False,False
+Information Gathering,25,Packet Length Variance,0.0,0.0,68,False,False
+Information Gathering,25,FIN Flag Count,0.020317696034908295,0.039631514932275506,10,False,False
+Information Gathering,25,SYN Flag Count,0.021313652396202087,0.04157421844239266,9,False,False
+Information Gathering,25,RST Flag Count,0.0450710691511631,0.08791522163777683,5,False,False
+Information Gathering,25,PSH Flag Count,0.0,0.0,68,False,False
+Information Gathering,25,ACK Flag Count,0.0,0.0,68,False,False
+Information Gathering,25,URG Flag Count,0.0,0.0,68,False,False
+Information Gathering,25,CWR Flag Count,0.0,0.0,68,False,False
+Information Gathering,25,ECE Flag Count,0.0,0.0,68,False,False
+Information Gathering,25,Down/Up Ratio,0.0,0.0,68,False,False
+Information Gathering,25,Average Packet Size,0.0,0.0,68,False,False
+Information Gathering,25,Bwd Bytes/Bulk Avg,0.09916485100984573,0.1934300654366156,1,False,False
+Information Gathering,25,Bwd Packet/Bulk Avg,0.0,0.0,68,False,False
+Information Gathering,25,Bwd Bulk Rate Avg,0.0,0.0,68,False,False
+Information Gathering,25,Subflow Fwd Packets,0.0,0.0,68,False,False
+Information Gathering,25,Subflow Fwd Bytes,0.0,0.0,68,False,False
+Information Gathering,25,Subflow Bwd Packets,0.004267956130206585,0.008325036796198063,15,False,False
+Information Gathering,25,Subflow Bwd Bytes,0.024685773998498917,0.048151848475112,8,False,False
+Information Gathering,25,Fwd Act Data Pkts,0.0,0.0,68,False,False
+Information Gathering,25,Fwd Seg Size Min,0.0,0.0,68,False,False
+Information Gathering,25,Active Mean,0.0,0.0,68,False,False
+Information Gathering,25,Active Std,0.0,0.0,68,False,False
+Information Gathering,25,Active Max,0.0,0.0,68,False,False
+Information Gathering,25,Active Min,0.0,0.0,68,False,False
+Information Gathering,25,Idle Mean,0.0,0.0,68,False,False
+Information Gathering,25,Idle Std,0.0,0.0,68,False,False
+Information Gathering,25,Idle Max,0.0,0.0,68,False,False
+Information Gathering,25,Idle Min,0.0,0.0,68,False,False
+Mirai,25,Protocol,0.07706151157617569,0.1459688568611186,2,False,False
+Mirai,25,Flow Duration,0.0,0.0,68,False,False
+Mirai,25,Total Fwd Packet,0.072487473487854,0.13730477673427682,3,False,False
+Mirai,25,Total Bwd packets,0.0,0.0,68,False,False
+Mirai,25,Total Length of Fwd Packet,0.0,0.0,68,False,False
+Mirai,25,Total Length of Bwd Packet,0.036252137273550034,0.06866830053497708,6,False,False
+Mirai,25,Fwd Packet Length Max,0.0015827591996639967,0.002998040738313247,23,False,False
+Mirai,25,Fwd Packet Length Min,0.0,0.0,68,False,False
+Mirai,25,Fwd Packet Length Mean,0.0,0.0,68,False,False
+Mirai,25,Fwd Packet Length Std,0.022582922130823135,0.042776260945276146,7,False,False
+Mirai,25,Bwd Packet Length Max,0.0017951283371075988,0.0034003074417710607,22,False,False
+Mirai,25,Bwd Packet Length Min,0.0,0.0,68,False,False
+Mirai,25,Bwd Packet Length Mean,0.0,0.0,68,False,False
+Mirai,25,Bwd Packet Length Std,0.0,0.0,68,False,False
+Mirai,25,Flow Bytes/s,0.008832642808556557,0.01673067070003046,11,False,False
+Mirai,25,Flow Packets/s,0.0,0.0,68,False,False
+Mirai,25,Flow IAT Mean,0.0,0.0,68,False,False
+Mirai,25,Flow IAT Std,0.0,0.0,68,False,False
+Mirai,25,Flow IAT Max,0.0,0.0,68,False,False
+Mirai,25,Flow IAT Min,0.05636671558022499,0.10676905850890349,5,False,False
+Mirai,25,Fwd IAT Total,0.0,0.0,68,False,False
+Mirai,25,Fwd IAT Mean,0.006873188074678183,0.013019098454362762,14,False,False
+Mirai,25,Fwd IAT Std,0.0037159479688853025,0.007038697607656002,19,False,False
+Mirai,25,Fwd IAT Max,0.0,0.0,68,False,False
+Mirai,25,Fwd IAT Min,0.0,0.0,68,False,False
+Mirai,25,Bwd IAT Total,0.0,0.0,68,False,False
+Mirai,25,Bwd IAT Mean,0.0,0.0,68,False,False
+Mirai,25,Bwd IAT Std,0.0,0.0,68,False,False
+Mirai,25,Bwd IAT Max,0.0,0.0,68,False,False
+Mirai,25,Bwd IAT Min,0.006405614782124758,0.012133427545281954,15,False,False
+Mirai,25,Fwd PSH Flags,0.0,0.0,68,False,False
+Mirai,25,Fwd URG Flags,0.0,0.0,68,False,False
+Mirai,25,Fwd Header Length,0.05687548592686653,0.1077327643120357,4,False,False
+Mirai,25,Bwd Header Length,0.0,0.0,68,False,False
+Mirai,25,Fwd Packets/s,0.0012249351711943746,0.0023202553779583523,24,False,False
+Mirai,25,Bwd Packets/s,0.0,0.0,68,False,False
+Mirai,25,Packet Length Min,0.0,0.0,68,False,False
+Mirai,25,Packet Length Max,0.0011191704543307424,0.0021199173038529235,25,False,False
+Mirai,25,Packet Length Mean,0.0,0.0,68,False,False
+Mirai,25,Packet Length Std,0.0,0.0,68,False,False
+Mirai,25,Packet Length Variance,0.0,0.0,68,False,False
+Mirai,25,FIN Flag Count,0.0,0.0,68,False,False
+Mirai,25,SYN Flag Count,0.004114847630262375,0.0077942878677294885,17,False,False
+Mirai,25,RST Flag Count,0.006998381111770868,0.013256237385816588,13,False,False
+Mirai,25,PSH Flag Count,0.004566102754324675,0.008649049126168913,16,False,False
+Mirai,25,ACK Flag Count,0.00843212753534317,0.015972020170205516,12,False,False
+Mirai,25,URG Flag Count,0.0,0.0,68,False,False
+Mirai,25,CWR Flag Count,0.0,0.0,68,False,False
+Mirai,25,ECE Flag Count,0.0,0.0,68,False,False
+Mirai,25,Down/Up Ratio,0.0,0.0,68,False,False
+Mirai,25,Average Packet Size,0.0,0.0,68,False,False
+Mirai,25,Bwd Bytes/Bulk Avg,0.1001698300242424,0.18974031629469948,1,False,False
+Mirai,25,Bwd Packet/Bulk Avg,0.0,0.0,68,False,False
+Mirai,25,Bwd Bulk Rate Avg,0.0037448543589562178,0.00709345169472659,18,False,False
+Mirai,25,Subflow Fwd Packets,0.0,0.0,68,False,False
+Mirai,25,Subflow Fwd Bytes,0.0,0.0,68,False,False
+Mirai,25,Subflow Bwd Packets,0.010857470333576202,0.020566071188844924,10,False,False
+Mirai,25,Subflow Bwd Bytes,0.0182186346501112,0.03450948753864389,8,False,False
+Mirai,25,Fwd Act Data Pkts,0.00041920781950466335,0.0007940576942855572,26,False,False
+Mirai,25,Fwd Seg Size Min,0.012786183506250381,0.0242194131914857,9,False,False
+Mirai,25,Active Mean,0.0,0.0,68,False,False
+Mirai,25,Active Std,0.0,0.0,68,False,False
+Mirai,25,Active Max,0.0,0.0,68,False,False
+Mirai,25,Active Min,0.0,0.0,68,False,False
+Mirai,25,Idle Mean,0.002085004234686494,0.003949386385795609,20,False,False
+Mirai,25,Idle Std,0.0019899189937859774,0.0037692772283870815,21,False,False
+Mirai,25,Idle Max,0.0,0.0,68,False,False
+Mirai,25,Idle Min,0.0003729892778210342,0.0007065111673960815,27,False,False

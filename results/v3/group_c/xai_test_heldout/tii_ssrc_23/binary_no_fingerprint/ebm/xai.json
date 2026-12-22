@@ -1,0 +1,249 @@
+{
+  "dataset": "tii_ssrc_23",
+  "run": "binary_no_fingerprint",
+  "task": "binary",
+  "variant": "no_fingerprint",
+  "policy": "main",
+  "model": "ebm",
+  "version": "a5-v1.4",
+  "explain_split": "test:heldout",
+  "n_val": 2465884,
+  "n_sample": 740,
+  "n_features": 68,
+  "classes": [
+    "benign",
+    "attack"
+  ],
+  "sample_label_counts": {
+    "Benign": 240,
+    "Bruteforce": 125,
+    "DoS": 125,
+    "Information Gathering": 125,
+    "Mirai": 125
+  },
+  "sample_f1": 0.8008922405926193,
+  "has_cue": false,
+  "trained_with": {
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "interpret": "0.7.8",
+    "numpy": "2.5.4",
+    "python": "3.13.17"
+  },
+  "explained_with": {
+    "sklearn": "1.9.1",
+    "shap": "0.54.1",
+    "interpret": "0.7.8",
+    "numpy": "2.5.4"
+  },
+  "load_warnings": [],
+  "shap_rows": 740,
+  "permutation_rows": 740,
+  "lime_rows": 102,
+  "lime_background": 200,
+  "methods": [
+    "lime_cont",
+    "lime_disc",
+    "model",
+    "permutation",
+    "shap"
+  ],
+  "faithfulness": [
+    {
+      "method": "model",
+      "k": 5,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.1481395152629894,
+      "drop_random": 0.018997434000938784,
+      "faithfulness": 0.12914208126205062
+    },
+    {
+      "method": "model",
+      "k": 10,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.3346187520305278,
+      "drop_random": 0.006438022175202196,
+      "faithfulness": 0.32818072985532565
+    },
+    {
+      "method": "shap",
+      "k": 5,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.1481395152629894,
+      "drop_random": -0.013750398553238851,
+      "faithfulness": 0.16188991381622825
+    },
+    {
+      "method": "shap",
+      "k": 10,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.38875055645798473,
+      "drop_random": 0.07283720525589417,
+      "faithfulness": 0.3159133512020906
+    },
+    {
+      "method": "permutation",
+      "k": 5,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.3088198747257042,
+      "drop_random": 0.0070621579639253305,
+      "faithfulness": 0.30175771676177887
+    },
+    {
+      "method": "permutation",
+      "k": 10,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.3088198747257042,
+      "drop_random": -0.048430631827332114,
+      "faithfulness": 0.3572505065530363
+    },
+    {
+      "method": "lime_disc",
+      "k": 5,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.2987989391572127,
+      "drop_random": 0.023888284213300782,
+      "faithfulness": 0.27491065494391187
+    },
+    {
+      "method": "lime_disc",
+      "k": 10,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.22129261074173323,
+      "drop_random": 0.06633662033051364,
+      "faithfulness": 0.1549559904112196
+    },
+    {
+      "method": "lime_cont",
+      "k": 5,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.0646419168672,
+      "drop_random": 0.001934994927488365,
+      "faithfulness": 0.06270692193971164
+    },
+    {
+      "method": "lime_cont",
+      "k": 10,
+      "base_f1": 0.8008922405926193,
+      "drop_top": 0.2657629125883949,
+      "drop_random": -0.005031064629715143,
+      "faithfulness": 0.27079397721811005
+    }
+  ],
+  "agreement": [
+    {
+      "a": "lime_cont",
+      "b": "lime_disc",
+      "spearman": 0.5846089246860328,
+      "top10_overlap": 0.7
+    },
+    {
+      "a": "lime_cont",
+      "b": "model",
+      "spearman": 0.6767950528686489,
+      "top10_overlap": 0.8
+    },
+    {
+      "a": "lime_cont",
+      "b": "permutation",
+      "spearman": -0.05325746051861008,
+      "top10_overlap": 0.3
+    },
+    {
+      "a": "lime_cont",
+      "b": "shap",
+      "spearman": 0.7423369088063517,
+      "top10_overlap": 0.8
+    },
+    {
+      "a": "lime_disc",
+      "b": "model",
+      "spearman": 0.6574416917967706,
+      "top10_overlap": 0.7
+    },
+    {
+      "a": "lime_disc",
+      "b": "permutation",
+      "spearman": 0.006447867464305883,
+      "top10_overlap": 0.3
+    },
+    {
+      "a": "lime_disc",
+      "b": "shap",
+      "spearman": 0.6511050883688971,
+      "top10_overlap": 0.7
+    },
+    {
+      "a": "model",
+      "b": "permutation",
+      "spearman": -0.07356343118978233,
+      "top10_overlap": 0.4
+    },
+    {
+      "a": "model",
+      "b": "shap",
+      "spearman": 0.9791579188456693,
+      "top10_overlap": 0.8
+    },
+    {
+      "a": "permutation",
+      "b": "shap",
+      "spearman": -0.06226522760307322,
+      "top10_overlap": 0.5
+    }
+  ],
+  "split_half": {
+    "shap": {
+      "spearman": 0.9960682520899338,
+      "top10_overlap": 1.0
+    },
+    "permutation": {
+      "spearman": 0.42090421911568765,
+      "top10_overlap": 0.3
+    },
+    "lime_disc": {
+      "spearman": 0.9540305572690527,
+      "top10_overlap": 1.0
+    },
+    "lime_cont": {
+      "spearman": 0.9252204450891323,
+      "top10_overlap": 1.0
+    }
+  },
+  "fingerprint_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0,
+    "lime_disc": 0.0,
+    "lime_cont": 0.0
+  },
+  "shortcut_share": {
+    "model": 0.0,
+    "shap": 0.0,
+    "permutation": 0.0,
+    "lime_disc": 0.0,
+    "lime_cont": 0.0
+  },
+  "n_fingerprint_features": 0,
+  "n_shortcut_features": 0,
+  "local_stability": {
+    "eps": 0.05,
+    "prediction_change_rate": 0.01,
+    "fixed_features": 19,
+    "perturbed_features": 49,
+    "flip_features": {},
+    "spearman_mean": 0.9886086193075542,
+    "spearman_median": 0.994694048936901,
+    "top10_overlap_mean": 0.9590000000000001,
+    "rows": 200
+  },
+  "timing_s": {
+    "shap": 0.01,
+    "permutation": 2.25,
+    "lime": 5.01,
+    "faithfulness": 0.28,
+    "local_stability": 0.1
+  },
+  "warnings": [],
+  "total_s": 10.5
+}

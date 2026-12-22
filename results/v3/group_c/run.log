@@ -689,3 +689,364 @@
 21:07:53     lightgbm {'learning_rate': 0.1, 'n_estimators': 2000, 'num_leaves': 127, 'val_f1_macro': 0.9431628025021939, 'fit_seconds': 15.02, 'best_iteration': 47}
 21:08:20     TEST heldout: f1=0.9433 mcc=0.9734 fpr=0.02849259829150528 | within: f1=0.9855 mcc=0.0000 fpr=0.02849259829150528 (tek sınıf) | all: f1=0.9433 mcc=0.9734 fpr=0.02849259829150528
 21:08:20 bitti
+16:05:00 == 5g_nidd: yükleniyor
+16:05:01   5g_nidd | multiclass | no_inject | main | ebm | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+16:09:44     ebm {'interactions': 0, 'val_f1_macro': 0.9803685936100679, 'fit_seconds': 283.42}
+16:20:17     ebm {'interactions': 10, 'val_f1_macro': 0.9784612378222638, 'fit_seconds': 632.74}
+16:20:20     TEST heldout: f1=0.9069 mcc=0.9821 fpr=0.010877062662492705 | within: f1=0.9945 mcc=0.0000 fpr=0.010877062662492705 (tek sınıf) | all: f1=0.9069 mcc=0.9821 fpr=0.010877062662492705
+16:20:20 bitti
+16:46:23 == 5g_nidd: yükleniyor
+16:46:24   5g_nidd | binary | no_inject | main | ebm | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+16:50:03     ebm {'interactions': 0, 'val_f1_macro': 0.9977818632169992, 'fit_seconds': 219.55}
+16:52:59     ebm {'interactions': 10, 'val_f1_macro': 0.9978453644888656, 'fit_seconds': 176.03}
+16:53:01     TEST heldout: f1=0.9968 mcc=0.9937 fpr=0.011089298031516953 | within: f1=0.9944 mcc=0.0000 fpr=0.011089298031516953 (tek sınıf) | all: f1=0.9968 mcc=0.9937 fpr=0.011089298031516953
+16:53:02   5g_nidd | binary | no_inject | main | mlp | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+16:53:09     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9918433944763326, 'fit_seconds': 7.17}
+16:53:26     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9917470743041501, 'fit_seconds': 17.08}
+16:53:33     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9918433944763326, 'fit_seconds': 7.35}
+16:53:50     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9918112896714897, 'fit_seconds': 16.94}
+16:53:51     TEST heldout: f1=0.9876 mcc=0.9755 fpr=0.04117366159070409 | within: f1=0.9790 mcc=0.0000 fpr=0.04117366159070409 (tek sınıf) | all: f1=0.9876 mcc=0.9755 fpr=0.04117366159070409
+16:53:51   5g_nidd | binary | no_inject | main | iforest | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+16:53:52     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.2153756107008897, 'fit_seconds': 0.66}
+16:53:53     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.21609683784130113, 'fit_seconds': 0.72}
+16:54:01     TEST heldout: f1=0.1057 mcc=-0.0307 fpr=0.010770944977980581 | within: f1=0.9946 mcc=0.0000 fpr=0.010770944977980581 (tek sınıf) | all: f1=0.1057 mcc=-0.0307 fpr=0.010770944977980581
+16:54:01   5g_nidd | binary | with_inj_spurious | main | ebm | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+16:55:11     ebm {'interactions': 0, 'val_f1_macro': 0.9999367538079125, 'fit_seconds': 70.25}
+16:57:36     ebm {'interactions': 10, 'val_f1_macro': 0.9999367538079125, 'fit_seconds': 144.25}
+16:57:37     TEST heldout: f1=0.9939 mcc=0.9878 fpr=0.020162360057303548 | within: f1=0.9898 mcc=0.0000 fpr=0.020162360057303548 (tek sınıf) | all: f1=0.9939 mcc=0.9878 fpr=0.020162360057303548
+16:57:38   5g_nidd | binary | with_inj_spurious | main | mlp | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+16:57:45     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9933501615055796, 'fit_seconds': 7.0}
+16:57:57     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9926778805634656, 'fit_seconds': 12.34}
+16:58:04     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9935742130204506, 'fit_seconds': 7.05}
+16:58:17     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9927740283651297, 'fit_seconds': 12.9}
+16:58:17     TEST heldout: f1=0.9801 mcc=0.9602 fpr=0.04552448665570117 | within: f1=0.9767 mcc=0.0000 fpr=0.04552448665570117 (tek sınıf) | all: f1=0.9801 mcc=0.9602 fpr=0.04552448665570117
+16:58:17   5g_nidd | binary | with_inj_spurious | main | iforest | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+16:58:18     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.21957827453080042, 'fit_seconds': 0.66}
+16:58:19     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.22341732918162233, 'fit_seconds': 0.75}
+16:58:28     TEST heldout: f1=0.1108 mcc=-0.0508 fpr=0.02817424523796891 | within: f1=0.9857 mcc=0.0000 fpr=0.02817424523796891 (tek sınıf) | all: f1=0.1108 mcc=-0.0508 fpr=0.02817424523796891
+16:58:28   5g_nidd | binary | no_fingerprint | main | ebm | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+17:04:31     ebm {'interactions': 0, 'val_f1_macro': 0.998734561205499, 'fit_seconds': 363.38}
+17:13:12     ebm {'interactions': 10, 'val_f1_macro': 0.9987661612823293, 'fit_seconds': 520.44}
+17:13:14     TEST heldout: f1=0.9961 mcc=0.9922 fpr=0.003979413169204648 | within: f1=0.9980 mcc=0.0000 fpr=0.003979413169204648 (tek sınıf) | all: f1=0.9961 mcc=0.9922 fpr=0.003979413169204648
+17:13:15   5g_nidd | binary | no_fingerprint | main | mlp | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+17:13:50     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.996711198011447, 'fit_seconds': 35.54}
+17:14:52     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9980067599359443, 'fit_seconds': 61.96}
+17:15:22     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9967427264621671, 'fit_seconds': 30.12}
+17:16:09     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.997816419152949, 'fit_seconds': 46.74}
+17:16:10     TEST heldout: f1=0.9942 mcc=0.9884 fpr=0.007640473284872924 | within: f1=0.9962 mcc=0.0000 fpr=0.007640473284872924 (tek sınıf) | all: f1=0.9942 mcc=0.9884 fpr=0.007640473284872924
+17:16:10   5g_nidd | binary | no_fingerprint | main | iforest | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+17:16:12     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.21556548179121285, 'fit_seconds': 1.22}
+17:16:13     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.2169309846092604, 'fit_seconds': 1.16}
+17:16:24     TEST heldout: f1=0.1063 mcc=-0.0289 fpr=0.011407651085053323 | within: f1=0.9943 mcc=0.0000 fpr=0.011407651085053323 (tek sınıf) | all: f1=0.1063 mcc=-0.0289 fpr=0.011407651085053323
+17:16:25   5g_nidd | binary | no_shortcut | main | ebm | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+17:41:15     ebm {'interactions': 0, 'val_f1_macro': 0.9956634740726897, 'fit_seconds': 1490.2}
+18:30:55     ebm {'interactions': 10, 'val_f1_macro': 0.9959178908990082, 'fit_seconds': 1789.68}
+18:30:57     TEST heldout: f1=0.9884 mcc=0.9768 fpr=0.015174828885233724 | within: f1=0.9924 mcc=0.0000 fpr=0.015174828885233724 (tek sınıf) | all: f1=0.9884 mcc=0.9768 fpr=0.015174828885233724
+18:30:59   5g_nidd | binary | no_shortcut | main | mlp | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+18:31:59     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9928154986352402, 'fit_seconds': 60.37}
+18:34:10     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9933917328396177, 'fit_seconds': 131.16}
+18:34:58     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9931013512258831, 'fit_seconds': 47.85}
+18:36:42     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9931407764463618, 'fit_seconds': 103.53}
+18:36:43     TEST heldout: f1=0.9797 mcc=0.9594 fpr=0.04250013264710564 | within: f1=0.9783 mcc=0.0000 fpr=0.04250013264710564 (tek sınıf) | all: f1=0.9797 mcc=0.9594 fpr=0.04250013264710564
+18:36:43   5g_nidd | binary | no_shortcut | main | iforest | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+18:36:45     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.21533763009443987, 'fit_seconds': 1.12}
+18:36:47     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.21605889765921096, 'fit_seconds': 1.25}
+18:36:57     TEST heldout: f1=0.1053 mcc=-0.0380 fpr=0.012044357192126067 | within: f1=0.9939 mcc=0.0000 fpr=0.012044357192126067 (tek sınıf) | all: f1=0.1053 mcc=-0.0380 fpr=0.012044357192126067
+18:36:59   atlandı (var): results\v3\group_c\5g_nidd\multiclass_no_inject\ebm
+18:37:00   5g_nidd | multiclass | no_inject | main | mlp | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+18:37:20     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9386334460455361, 'fit_seconds': 20.08}
+18:38:16     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.8975198200926184, 'fit_seconds': 55.79}
+18:38:34     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9460158249513895, 'fit_seconds': 18.25}
+18:39:27     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.899040638770964, 'fit_seconds': 52.92}
+18:39:28     TEST heldout: f1=0.9077 mcc=0.9732 fpr=0.04552448665570117 | within: f1=0.9767 mcc=0.0000 fpr=0.04552448665570117 (tek sınıf) | all: f1=0.9077 mcc=0.9732 fpr=0.04552448665570117
+18:39:28   ATLANDI 5g_nidd | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+18:39:29   5g_nidd | multiclass | with_inj_spurious | main | ebm | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+18:44:11     ebm {'interactions': 0, 'val_f1_macro': 0.9796371171241933, 'fit_seconds': 281.83}
+18:54:50     ebm {'interactions': 10, 'val_f1_macro': 0.9780980082524962, 'fit_seconds': 639.21}
+18:54:53     TEST heldout: f1=0.9009 mcc=0.9758 fpr=0.04902637024460126 | within: f1=0.9749 mcc=0.0000 fpr=0.04902637024460126 (tek sınıf) | all: f1=0.9009 mcc=0.9758 fpr=0.04902637024460126
+18:54:53   5g_nidd | multiclass | with_inj_spurious | main | mlp | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+18:55:12     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9160403094473885, 'fit_seconds': 18.07}
+18:55:27     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9639657772622281, 'fit_seconds': 14.93}
+18:55:40     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9545177410897077, 'fit_seconds': 12.99}
+18:55:55     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9648491846863675, 'fit_seconds': 15.31}
+18:55:56     TEST heldout: f1=0.9039 mcc=0.9661 fpr=0.07131108399214729 | within: f1=0.9630 mcc=0.0000 fpr=0.07131108399214729 (tek sınıf) | all: f1=0.9039 mcc=0.9661 fpr=0.07131108399214729
+18:55:56   ATLANDI 5g_nidd | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+18:55:57   5g_nidd | multiclass | no_fingerprint | main | ebm | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+19:00:03     ebm {'interactions': 0, 'val_f1_macro': 0.9464388705969218, 'fit_seconds': 245.94}
+19:06:06     ebm {'interactions': 10, 'val_f1_macro': 0.9469395288860842, 'fit_seconds': 362.91}
+19:06:12     TEST heldout: f1=0.9207 mcc=0.9739 fpr=0.055181195946304454 | within: f1=0.9716 mcc=0.0000 fpr=0.055181195946304454 (tek sınıf) | all: f1=0.9207 mcc=0.9739 fpr=0.055181195946304454
+19:06:13   5g_nidd | multiclass | no_fingerprint | main | mlp | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+19:06:35     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.928831898278582, 'fit_seconds': 22.15}
+19:07:54     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9480218511875093, 'fit_seconds': 79.44}
+19:08:26     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9349048367198025, 'fit_seconds': 31.28}
+19:09:55     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9521543432865524, 'fit_seconds': 89.19}
+19:09:56     TEST heldout: f1=0.8476 mcc=0.9747 fpr=0.02361118480394758 | within: f1=0.9881 mcc=0.0000 fpr=0.02361118480394758 (tek sınıf) | all: f1=0.8476 mcc=0.9747 fpr=0.02361118480394758
+19:09:56   ATLANDI 5g_nidd | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+19:09:58   5g_nidd | multiclass | no_shortcut | main | ebm | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+19:13:58     ebm {'interactions': 0, 'val_f1_macro': 0.9163195554612086, 'fit_seconds': 239.29}
+19:20:54     ebm {'interactions': 10, 'val_f1_macro': 0.916497475134716, 'fit_seconds': 416.78}
+19:20:57     TEST heldout: f1=0.9015 mcc=0.9483 fpr=0.13598981270228683 | within: f1=0.9270 mcc=0.0000 fpr=0.13598981270228683 (tek sınıf) | all: f1=0.9015 mcc=0.9483 fpr=0.13598981270228683
+19:20:58   5g_nidd | multiclass | no_shortcut | main | mlp | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+19:21:13     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9439579568768247, 'fit_seconds': 15.06}
+19:21:39     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9461900354607992, 'fit_seconds': 26.28}
+19:21:53     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9434169790406551, 'fit_seconds': 13.98}
+19:22:21     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9471978809325934, 'fit_seconds': 27.78}
+19:22:22     TEST heldout: f1=0.9218 mcc=0.9682 fpr=0.05380166604764684 | within: f1=0.9724 mcc=0.0000 fpr=0.05380166604764684 (tek sınıf) | all: f1=0.9218 mcc=0.9682 fpr=0.05380166604764684
+19:22:22   ATLANDI 5g_nidd | multiclass | no_shortcut | iforest: model sadece ['binary'] görevinde kullanılır
+19:22:22 == tii_ssrc_23: yükleniyor
+19:22:28   tii_ssrc_23 | binary | no_inject | main | ebm | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+18:14:56 == 5g_nidd: yükleniyor
+18:14:57   5g_nidd | binary | no_inject | main | ebm | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+18:16:20     ebm {'interactions': 0, 'val_f1_macro': 0.9977818632169992, 'fit_seconds': 82.49}
+18:18:51     ebm {'interactions': 10, 'val_f1_macro': 0.9978453644888656, 'fit_seconds': 151.1}
+18:18:52     TEST heldout: f1=0.9968 mcc=0.9937 fpr=0.011089298031516953 | within: f1=0.9944 mcc=0.0000 fpr=0.011089298031516953 (tek sınıf) | all: f1=0.9968 mcc=0.9937 fpr=0.011089298031516953
+18:18:53   5g_nidd | binary | no_inject | main | mlp | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+18:19:01     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9918433944763326, 'fit_seconds': 7.37}
+18:19:22     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9917470743041501, 'fit_seconds': 21.19}
+18:19:30     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9918433944763326, 'fit_seconds': 7.66}
+18:19:52     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9918112896714897, 'fit_seconds': 22.11}
+18:19:52     TEST heldout: f1=0.9876 mcc=0.9755 fpr=0.04117366159070409 | within: f1=0.9790 mcc=0.0000 fpr=0.04117366159070409 (tek sınıf) | all: f1=0.9876 mcc=0.9755 fpr=0.04117366159070409
+18:19:52   5g_nidd | binary | no_inject | main | iforest | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+18:19:54     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.2153756107008897, 'fit_seconds': 1.05}
+18:19:55     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.21609683784130113, 'fit_seconds': 1.0}
+18:20:05     TEST heldout: f1=0.1057 mcc=-0.0307 fpr=0.010770944977980581 | within: f1=0.9946 mcc=0.0000 fpr=0.010770944977980581 (tek sınıf) | all: f1=0.1057 mcc=-0.0307 fpr=0.010770944977980581
+18:20:06   5g_nidd | binary | with_inj_spurious | main | ebm | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+18:21:28     ebm {'interactions': 0, 'val_f1_macro': 0.9999367538079125, 'fit_seconds': 82.76}
+18:23:36     ebm {'interactions': 10, 'val_f1_macro': 0.9999367538079125, 'fit_seconds': 127.94}
+18:23:38     TEST heldout: f1=0.9939 mcc=0.9878 fpr=0.020162360057303548 | within: f1=0.9898 mcc=0.0000 fpr=0.020162360057303548 (tek sınıf) | all: f1=0.9939 mcc=0.9878 fpr=0.020162360057303548
+18:23:39   5g_nidd | binary | with_inj_spurious | main | mlp | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+18:23:49     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9933501615055796, 'fit_seconds': 9.71}
+18:24:07     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9926778805634656, 'fit_seconds': 18.33}
+18:24:16     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9935742130204506, 'fit_seconds': 8.92}
+18:24:34     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9927740283651297, 'fit_seconds': 17.86}
+18:24:34     TEST heldout: f1=0.9801 mcc=0.9602 fpr=0.04552448665570117 | within: f1=0.9767 mcc=0.0000 fpr=0.04552448665570117 (tek sınıf) | all: f1=0.9801 mcc=0.9602 fpr=0.04552448665570117
+18:24:34   5g_nidd | binary | with_inj_spurious | main | iforest | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+18:24:36     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.21957827453080042, 'fit_seconds': 1.05}
+18:24:37     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.22341732918162233, 'fit_seconds': 1.05}
+18:24:48     TEST heldout: f1=0.1108 mcc=-0.0508 fpr=0.02817424523796891 | within: f1=0.9857 mcc=0.0000 fpr=0.02817424523796891 (tek sınıf) | all: f1=0.1108 mcc=-0.0508 fpr=0.02817424523796891
+18:24:48   5g_nidd | binary | no_fingerprint | main | ebm | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+18:31:23     ebm {'interactions': 0, 'val_f1_macro': 0.998734561205499, 'fit_seconds': 394.58}
+18:38:07     ebm {'interactions': 10, 'val_f1_macro': 0.9987661612823293, 'fit_seconds': 404.33}
+18:38:08     TEST heldout: f1=0.9961 mcc=0.9922 fpr=0.003979413169204648 | within: f1=0.9980 mcc=0.0000 fpr=0.003979413169204648 (tek sınıf) | all: f1=0.9961 mcc=0.9922 fpr=0.003979413169204648
+18:38:08   5g_nidd | binary | no_fingerprint | main | mlp | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+18:38:23     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.996711198011447, 'fit_seconds': 14.51}
+18:38:51     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9980067599359443, 'fit_seconds': 28.33}
+18:39:04     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9967427264621671, 'fit_seconds': 12.72}
+18:39:25     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.997816419152949, 'fit_seconds': 20.78}
+18:39:25     TEST heldout: f1=0.9942 mcc=0.9884 fpr=0.007640473284872924 | within: f1=0.9962 mcc=0.0000 fpr=0.007640473284872924 (tek sınıf) | all: f1=0.9942 mcc=0.9884 fpr=0.007640473284872924
+18:39:25   5g_nidd | binary | no_fingerprint | main | iforest | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+18:39:26     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.21556548179121285, 'fit_seconds': 0.41}
+18:39:26     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.2169309846092604, 'fit_seconds': 0.45}
+18:39:31     TEST heldout: f1=0.1063 mcc=-0.0289 fpr=0.011407651085053323 | within: f1=0.9943 mcc=0.0000 fpr=0.011407651085053323 (tek sınıf) | all: f1=0.1063 mcc=-0.0289 fpr=0.011407651085053323
+18:39:31   5g_nidd | binary | no_shortcut | main | ebm | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+18:50:24     ebm {'interactions': 0, 'val_f1_macro': 0.9956634740726897, 'fit_seconds': 652.81}
+19:04:36     ebm {'interactions': 10, 'val_f1_macro': 0.9959178908990082, 'fit_seconds': 851.31}
+19:04:36     TEST heldout: f1=0.9884 mcc=0.9768 fpr=0.015174828885233724 | within: f1=0.9924 mcc=0.0000 fpr=0.015174828885233724 (tek sınıf) | all: f1=0.9884 mcc=0.9768 fpr=0.015174828885233724
+19:04:36   5g_nidd | binary | no_shortcut | main | mlp | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+19:04:48     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9928154986352402, 'fit_seconds': 11.12}
+19:05:24     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9933917328396177, 'fit_seconds': 35.93}
+19:05:37     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9931013512258831, 'fit_seconds': 13.17}
+19:06:09     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9931407764463618, 'fit_seconds': 32.66}
+19:06:10     TEST heldout: f1=0.9797 mcc=0.9594 fpr=0.04250013264710564 | within: f1=0.9783 mcc=0.0000 fpr=0.04250013264710564 (tek sınıf) | all: f1=0.9797 mcc=0.9594 fpr=0.04250013264710564
+19:06:10   5g_nidd | binary | no_shortcut | main | iforest | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+19:06:11     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.21533763009443987, 'fit_seconds': 0.44}
+19:06:11     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.21605889765921096, 'fit_seconds': 0.44}
+19:06:15     TEST heldout: f1=0.1053 mcc=-0.0380 fpr=0.012044357192126067 | within: f1=0.9939 mcc=0.0000 fpr=0.012044357192126067 (tek sınıf) | all: f1=0.1053 mcc=-0.0380 fpr=0.012044357192126067
+19:06:16   5g_nidd | multiclass | no_inject | main | ebm | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+19:09:59     ebm {'interactions': 0, 'val_f1_macro': 0.9803685936100679, 'fit_seconds': 222.5}
+19:14:40     ebm {'interactions': 10, 'val_f1_macro': 0.9784612378222638, 'fit_seconds': 281.2}
+19:14:41     TEST heldout: f1=0.9091 mcc=0.9822 fpr=0.010930121504748766 | within: f1=0.9945 mcc=0.0000 fpr=0.010930121504748766 (tek sınıf) | all: f1=0.9091 mcc=0.9822 fpr=0.010930121504748766
+19:14:42   5g_nidd | multiclass | no_inject | main | mlp | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+19:14:47     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9243096828464952, 'fit_seconds': 5.53}
+19:15:09     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9116031705618034, 'fit_seconds': 21.77}
+19:15:19     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9344385328010818, 'fit_seconds': 9.68}
+19:15:39     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9650772613917279, 'fit_seconds': 20.52}
+19:15:40     TEST heldout: f1=0.9252 mcc=0.9754 fpr=0.04435719212606781 | within: f1=0.9773 mcc=0.0000 fpr=0.04435719212606781 (tek sınıf) | all: f1=0.9252 mcc=0.9754 fpr=0.04435719212606781
+19:15:40   ATLANDI 5g_nidd | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+19:15:40   5g_nidd | multiclass | with_inj_spurious | main | ebm | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+19:19:15     ebm {'interactions': 0, 'val_f1_macro': 0.9796371171241933, 'fit_seconds': 214.85}
+19:23:46     ebm {'interactions': 10, 'val_f1_macro': 0.9781114265296169, 'fit_seconds': 270.6}
+19:23:47     TEST heldout: f1=0.9026 mcc=0.9759 fpr=0.048814134875577016 | within: f1=0.9750 mcc=0.0000 fpr=0.048814134875577016 (tek sınıf) | all: f1=0.9026 mcc=0.9759 fpr=0.048814134875577016
+19:23:48   5g_nidd | multiclass | with_inj_spurious | main | mlp | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+19:23:56     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9296374747256143, 'fit_seconds': 8.69}
+19:24:20     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9691543066052064, 'fit_seconds': 23.66}
+19:24:28     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9342251602592346, 'fit_seconds': 8.19}
+19:24:41     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9650083634662118, 'fit_seconds': 12.99}
+19:24:42     TEST heldout: f1=0.9334 mcc=0.9749 fpr=0.04833660529527246 | within: f1=0.9752 mcc=0.0000 fpr=0.04833660529527246 (tek sınıf) | all: f1=0.9334 mcc=0.9749 fpr=0.04833660529527246
+19:24:42   ATLANDI 5g_nidd | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+19:24:42   5g_nidd | multiclass | no_fingerprint | main | ebm | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+19:27:52     ebm {'interactions': 0, 'val_f1_macro': 0.9465296573610367, 'fit_seconds': 189.74}
+19:31:45     ebm {'interactions': 10, 'val_f1_macro': 0.9477297606840656, 'fit_seconds': 232.75}
+19:31:47     TEST heldout: f1=0.9207 mcc=0.9739 fpr=0.05544649015758476 | within: f1=0.9715 mcc=0.0000 fpr=0.05544649015758476 (tek sınıf) | all: f1=0.9207 mcc=0.9739 fpr=0.05544649015758476
+19:31:48   5g_nidd | multiclass | no_fingerprint | main | mlp | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+19:32:02     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9330900436789782, 'fit_seconds': 14.06}
+19:32:31     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9478716897860802, 'fit_seconds': 29.05}
+19:32:43     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9348685097294589, 'fit_seconds': 12.58}
+19:32:56     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9465346543720476, 'fit_seconds': 12.28}
+19:32:56     TEST heldout: f1=0.8463 mcc=0.9636 fpr=0.02090518384888842 | within: f1=0.9894 mcc=0.0000 fpr=0.02090518384888842 (tek sınıf) | all: f1=0.8463 mcc=0.9636 fpr=0.02090518384888842
+19:32:56   ATLANDI 5g_nidd | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+19:32:57   5g_nidd | multiclass | no_shortcut | main | ebm | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+19:35:39     ebm {'interactions': 0, 'val_f1_macro': 0.9175415813357224, 'fit_seconds': 161.72}
+19:38:57     ebm {'interactions': 10, 'val_f1_macro': 0.9175846121929516, 'fit_seconds': 198.07}
+19:38:58     TEST heldout: f1=0.9010 mcc=0.9485 fpr=0.1360428715445429 | within: f1=0.9270 mcc=0.0000 fpr=0.1360428715445429 (tek sınıf) | all: f1=0.9010 mcc=0.9485 fpr=0.1360428715445429
+19:38:58   5g_nidd | multiclass | no_shortcut | main | mlp | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+19:39:09     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9180413900026032, 'fit_seconds': 10.7}
+19:39:29     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9454743085145135, 'fit_seconds': 19.35}
+19:39:37     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.9349427087105651, 'fit_seconds': 8.39}
+19:40:13     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.9458750537674272, 'fit_seconds': 35.95}
+19:40:14     TEST heldout: f1=0.9237 mcc=0.9711 fpr=0.042606250331617766 | within: f1=0.9782 mcc=0.0000 fpr=0.042606250331617766 (tek sınıf) | all: f1=0.9237 mcc=0.9711 fpr=0.042606250331617766
+19:40:14   ATLANDI 5g_nidd | multiclass | no_shortcut | iforest: model sadece ['binary'] görevinde kullanılır
+19:40:14 == tii_ssrc_23: yükleniyor
+19:40:17   tii_ssrc_23 | binary | no_inject | main | ebm | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+19:45:40     ebm {'interactions': 0, 'val_f1_macro': 0.6266792944624666, 'fit_seconds': 322.54}
+19:52:09     ebm {'interactions': 10, 'val_f1_macro': 0.5971030938265135, 'fit_seconds': 389.24}
+19:52:20     TEST heldout: f1=0.6376 mcc=0.3995 fpr=0.0 | within: f1=1.0000 mcc=0.0000 fpr=0.0 (tek sınıf) | all: f1=0.6376 mcc=0.3995 fpr=0.0
+19:52:27   tii_ssrc_23 | binary | no_inject | main | mlp | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+19:52:47     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.571166264263882, 'fit_seconds': 20.25}
+19:53:27     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.6355476857337521, 'fit_seconds': 40.26}
+19:53:47     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.5439468172849737, 'fit_seconds': 20.13}
+19:54:34     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5458571255129013, 'fit_seconds': 46.13}
+19:54:40     TEST heldout: f1=0.7374 mcc=0.5547 fpr=0.016666666666666666 | within: f1=0.9916 mcc=0.0000 fpr=0.016666666666666666 (tek sınıf) | all: f1=0.7374 mcc=0.5547 fpr=0.016666666666666666
+19:54:40   tii_ssrc_23 | binary | no_inject | main | iforest | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+19:54:41     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.02741865041444985, 'fit_seconds': 0.19}
+19:54:41     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.06084147173194712, 'fit_seconds': 0.2}
+19:55:37     TEST heldout: f1=0.0942 mcc=0.0024 fpr=0.029166666666666667 | within: f1=0.9852 mcc=0.0000 fpr=0.029166666666666667 (tek sınıf) | all: f1=0.0942 mcc=0.0024 fpr=0.029166666666666667
+19:55:39   tii_ssrc_23 | binary | with_inj_spurious | main | ebm | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+20:00:33     ebm {'interactions': 0, 'val_f1_macro': 0.9366322214628606, 'fit_seconds': 293.66}
+20:09:25     ebm {'interactions': 10, 'val_f1_macro': 0.9462402218245889, 'fit_seconds': 531.92}
+20:09:48     TEST heldout: f1=0.9517 mcc=0.9046 fpr=0.04583333333333333 | within: f1=0.9765 mcc=0.0000 fpr=0.04583333333333333 (tek sınıf) | all: f1=0.9517 mcc=0.9046 fpr=0.04583333333333333
+20:09:59   tii_ssrc_23 | binary | with_inj_spurious | main | mlp | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+20:10:17     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.656341349145964, 'fit_seconds': 17.86}
+20:12:13     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.6240590915145108, 'fit_seconds': 116.19}
+20:12:32     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.6249636348808607, 'fit_seconds': 18.52}
+20:27:33     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5761600777127377, 'fit_seconds': 901.34}
+20:27:41     TEST heldout: f1=0.7361 mcc=0.5407 fpr=0.07916666666666666 | within: f1=0.9588 mcc=0.0000 fpr=0.07916666666666666 (tek sınıf) | all: f1=0.7361 mcc=0.5407 fpr=0.07916666666666666
+20:27:41   tii_ssrc_23 | binary | with_inj_spurious | main | iforest | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+20:27:42     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.02554227735482414, 'fit_seconds': 0.34}
+20:27:43     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.06016331227824163, 'fit_seconds': 0.33}
+20:29:02     TEST heldout: f1=0.0995 mcc=0.0027 fpr=0.025 | within: f1=0.9873 mcc=0.0000 fpr=0.025 (tek sınıf) | all: f1=0.0995 mcc=0.0027 fpr=0.025
+20:29:06   tii_ssrc_23 | binary | no_fingerprint | main | ebm | train (441075, 68) val (108856, 68) test: heldout 2465884 within 240 all 2465884
+20:40:50     ebm {'interactions': 0, 'val_f1_macro': 0.5407485388319686, 'fit_seconds': 703.93}
+20:50:57     ebm {'interactions': 10, 'val_f1_macro': 0.5579934142849681, 'fit_seconds': 606.69}
+20:51:14     TEST heldout: f1=0.5449 mcc=0.2164 fpr=0.0125 | within: f1=0.9937 mcc=0.0000 fpr=0.0125 (tek sınıf) | all: f1=0.5449 mcc=0.2164 fpr=0.0125
+20:51:23   tii_ssrc_23 | binary | no_fingerprint | main | mlp | train (441075, 68) val (108856, 68) test: heldout 2465884 within 240 all 2465884
+20:51:52     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.5267444895025863, 'fit_seconds': 29.35}
+20:52:52     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.525863266381444, 'fit_seconds': 59.46}
+20:53:21     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.5273795489611539, 'fit_seconds': 29.81}
+20:54:20     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5266042764965416, 'fit_seconds': 58.66}
+20:54:25     TEST heldout: f1=0.5253 mcc=0.1612 fpr=0.029166666666666667 | within: f1=0.9852 mcc=0.0000 fpr=0.029166666666666667 (tek sınıf) | all: f1=0.5253 mcc=0.1612 fpr=0.029166666666666667
+20:54:25   tii_ssrc_23 | binary | no_fingerprint | main | iforest | train (441075, 68) val (108856, 68) test: heldout 2465884 within 240 all 2465884
+20:54:25     iforest {'max_samples': 256, 'n_estimators': 200, 'val_f1_macro': 0.017910830586763286, 'fit_seconds': 0.17}
+20:54:26     iforest {'max_samples': 1024, 'n_estimators': 200, 'val_f1_macro': 0.05184084298176457, 'fit_seconds': 0.16}
+20:55:18     TEST heldout: f1=0.0824 mcc=0.0022 fpr=0.025 | within: f1=0.9873 mcc=0.0000 fpr=0.025 (tek sınıf) | all: f1=0.0824 mcc=0.0022 fpr=0.025
+20:55:18   ATLANDI tii_ssrc_23 | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+20:55:24   tii_ssrc_23 | multiclass | no_inject | main | ebm | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+21:23:02     ebm {'interactions': 0, 'val_f1_macro': 0.7226069541752496, 'fit_seconds': 1657.37}
+22:05:10     ebm {'interactions': 10, 'val_f1_macro': 0.7393141515250199, 'fit_seconds': 2528.58}
+22:05:37     TEST heldout: f1=0.7041 mcc=0.9924 fpr=0.0125 | within: f1=0.9937 mcc=0.0000 fpr=0.0125 (tek sınıf) | all: f1=0.7041 mcc=0.9924 fpr=0.0125
+22:05:44   tii_ssrc_23 | multiclass | no_inject | main | mlp | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+22:06:03     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.7239395021946919, 'fit_seconds': 18.89}
+22:06:47     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.6478716903549792, 'fit_seconds': 43.71}
+22:07:14     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.6597660214417939, 'fit_seconds': 27.59}
+22:08:02     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.6811234736285225, 'fit_seconds': 47.29}
+22:08:07     TEST heldout: f1=0.7220 mcc=0.9740 fpr=0.008333333333333333 | within: f1=0.9958 mcc=0.0000 fpr=0.008333333333333333 (tek sınıf) | all: f1=0.7220 mcc=0.9740 fpr=0.008333333333333333
+22:08:07   ATLANDI tii_ssrc_23 | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+22:08:14   tii_ssrc_23 | multiclass | with_inj_spurious | main | ebm | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+14:23:05 == 5g_nidd: yükleniyor
+14:23:06   5g_nidd | binary | no_inject | main | ebm | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+14:24:13     ebm {'interactions': 0, 'val_f1_macro': 0.997559550174957, 'fit_seconds': 67.83}
+14:24:14     TEST heldout: f1=0.9964 mcc=0.9928 fpr=0.012681063299198811 | within: f1=0.9936 mcc=0.0000 fpr=0.012681063299198811 (tek sınıf) | all: f1=0.9964 mcc=0.9928 fpr=0.012681063299198811
+14:24:15   atlandı (var): results\v3\group_c\5g_nidd\binary_no_inject\mlp
+14:24:15   atlandı (var): results\v3\group_c\5g_nidd\binary_no_inject\iforest
+14:24:15   5g_nidd | binary | with_inj_spurious | main | ebm | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+14:25:01     ebm {'interactions': 0, 'val_f1_macro': 0.9999367538079125, 'fit_seconds': 46.09}
+14:25:02     TEST heldout: f1=0.9930 mcc=0.9861 fpr=0.023186714065899082 | within: f1=0.9883 mcc=0.0000 fpr=0.023186714065899082 (tek sınıf) | all: f1=0.9930 mcc=0.9861 fpr=0.023186714065899082
+14:25:03   atlandı (var): results\v3\group_c\5g_nidd\binary_with_inj_spurious\mlp
+14:25:03   atlandı (var): results\v3\group_c\5g_nidd\binary_with_inj_spurious\iforest
+14:25:03   5g_nidd | binary | no_fingerprint | main | ebm | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+14:28:45     ebm {'interactions': 0, 'val_f1_macro': 0.998702962965094, 'fit_seconds': 222.31}
+14:28:46     TEST heldout: f1=0.9951 mcc=0.9903 fpr=0.003820236642436462 | within: f1=0.9981 mcc=0.0000 fpr=0.003820236642436462 (tek sınıf) | all: f1=0.9951 mcc=0.9903 fpr=0.003820236642436462
+14:28:47   atlandı (var): results\v3\group_c\5g_nidd\binary_no_fingerprint\mlp
+14:28:47   atlandı (var): results\v3\group_c\5g_nidd\binary_no_fingerprint\iforest
+14:28:47   5g_nidd | binary | no_shortcut | main | ebm | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+14:41:00     ebm {'interactions': 0, 'val_f1_macro': 0.9956952529656897, 'fit_seconds': 733.53}
+14:41:01     TEST heldout: f1=0.9861 mcc=0.9722 fpr=0.024088714384252134 | within: f1=0.9878 mcc=0.0000 fpr=0.024088714384252134 (tek sınıf) | all: f1=0.9861 mcc=0.9722 fpr=0.024088714384252134
+14:41:02   atlandı (var): results\v3\group_c\5g_nidd\binary_no_shortcut\mlp
+14:41:02   atlandı (var): results\v3\group_c\5g_nidd\binary_no_shortcut\iforest
+14:41:03   5g_nidd | multiclass | no_inject | main | ebm | train (157907, 34) val (40082, 34) test: heldout 165440 within 18847 all 165440
+14:44:34     ebm {'interactions': 0, 'val_f1_macro': 0.9803685936100679, 'fit_seconds': 211.39}
+14:44:37     TEST heldout: f1=0.9097 mcc=0.9823 fpr=0.00997506234413965 | within: f1=0.9950 mcc=0.0000 fpr=0.00997506234413965 (tek sınıf) | all: f1=0.9097 mcc=0.9823 fpr=0.00997506234413965
+14:44:38   atlandı (var): results\v3\group_c\5g_nidd\multiclass_no_inject\mlp
+14:44:38   ATLANDI 5g_nidd | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+14:44:39   5g_nidd | multiclass | with_inj_spurious | main | ebm | train (157907, 35) val (40082, 35) test: heldout 165440 within 18847 all 165440
+14:48:24     ebm {'interactions': 0, 'val_f1_macro': 0.9796245676317903, 'fit_seconds': 224.25}
+14:48:26     TEST heldout: f1=0.9039 mcc=0.9760 fpr=0.04844272297978458 | within: f1=0.9752 mcc=0.0000 fpr=0.04844272297978458 (tek sınıf) | all: f1=0.9039 mcc=0.9760 fpr=0.04844272297978458
+14:48:27   atlandı (var): results\v3\group_c\5g_nidd\multiclass_with_inj_spurious\mlp
+14:48:27   ATLANDI 5g_nidd | multiclass | with_inj_spurious | iforest: model sadece ['binary'] görevinde kullanılır
+14:48:29   5g_nidd | multiclass | no_fingerprint | main | ebm | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+14:51:27     ebm {'interactions': 0, 'val_f1_macro': 0.9465061887024944, 'fit_seconds': 178.2}
+14:51:29     TEST heldout: f1=0.9182 mcc=0.9718 fpr=0.07093967209635486 | within: f1=0.9632 mcc=0.0000 fpr=0.07093967209635486 (tek sınıf) | all: f1=0.9182 mcc=0.9718 fpr=0.07093967209635486
+14:51:30   atlandı (var): results\v3\group_c\5g_nidd\multiclass_no_fingerprint\mlp
+14:51:30   ATLANDI 5g_nidd | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+14:51:31   5g_nidd | multiclass | no_shortcut | main | ebm | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+14:54:03     ebm {'interactions': 0, 'val_f1_macro': 0.9175557260655745, 'fit_seconds': 151.18}
+14:54:05     TEST heldout: f1=0.9008 mcc=0.9470 fpr=0.13657345996710352 | within: f1=0.9267 mcc=0.0000 fpr=0.13657345996710352 (tek sınıf) | all: f1=0.9008 mcc=0.9470 fpr=0.13657345996710352
+14:54:05   atlandı (var): results\v3\group_c\5g_nidd\multiclass_no_shortcut\mlp
+14:54:05   ATLANDI 5g_nidd | multiclass | no_shortcut | iforest: model sadece ['binary'] görevinde kullanılır
+14:54:05 == tii_ssrc_23: yükleniyor
+14:54:19   tii_ssrc_23 | binary | no_inject | main | ebm | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+14:58:44     ebm {'interactions': 0, 'val_f1_macro': 0.6046265428253194, 'fit_seconds': 264.64}
+14:59:10     TEST heldout: f1=0.6162 mcc=0.3627 fpr=0.0 | within: f1=1.0000 mcc=0.0000 fpr=0.0 (tek sınıf) | all: f1=0.6162 mcc=0.3627 fpr=0.0
+14:59:25   atlandı (var): results\v3\group_c\tii_ssrc_23\binary_no_inject\mlp
+14:59:25   atlandı (var): results\v3\group_c\tii_ssrc_23\binary_no_inject\iforest
+14:59:31   tii_ssrc_23 | binary | with_inj_spurious | main | ebm | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+15:04:12     ebm {'interactions': 0, 'val_f1_macro': 0.9335204290507433, 'fit_seconds': 280.17}
+15:04:37     TEST heldout: f1=0.9473 mcc=0.8963 fpr=0.04583333333333333 | within: f1=0.9765 mcc=0.0000 fpr=0.04583333333333333 (tek sınıf) | all: f1=0.9473 mcc=0.8963 fpr=0.04583333333333333
+15:04:51   atlandı (var): results\v3\group_c\tii_ssrc_23\binary_with_inj_spurious\mlp
+15:04:51   atlandı (var): results\v3\group_c\tii_ssrc_23\binary_with_inj_spurious\iforest
+15:04:57   tii_ssrc_23 | binary | no_fingerprint | main | ebm | train (441075, 68) val (108856, 68) test: heldout 2465884 within 240 all 2465884
+15:11:31     ebm {'interactions': 0, 'val_f1_macro': 0.5421831350752301, 'fit_seconds': 393.81}
+15:11:54     TEST heldout: f1=0.5382 mcc=0.1985 fpr=0.020833333333333332 | within: f1=0.9895 mcc=0.0000 fpr=0.020833333333333332 (tek sınıf) | all: f1=0.5382 mcc=0.1985 fpr=0.020833333333333332
+15:12:06   atlandı (var): results\v3\group_c\tii_ssrc_23\binary_no_fingerprint\mlp
+15:12:06   atlandı (var): results\v3\group_c\tii_ssrc_23\binary_no_fingerprint\iforest
+15:12:06   ATLANDI tii_ssrc_23 | no_shortcut: fingerprint dışında ek shortcut sütunu yok (no_fingerprint ile aynı koşu olurdu)
+15:12:18   tii_ssrc_23 | multiclass | no_inject | main | ebm | train (441075, 72) val (108856, 72) test: heldout 2465884 within 240 all 2465884
+15:35:45     ebm {'interactions': 0, 'val_f1_macro': 0.7221836904799862, 'fit_seconds': 1406.29}
+15:36:27     TEST heldout: f1=0.6315 mcc=0.9924 fpr=0.004166666666666667 | within: f1=0.9979 mcc=0.0000 fpr=0.004166666666666667 (tek sınıf) | all: f1=0.6315 mcc=0.9924 fpr=0.004166666666666667
+15:36:35   atlandı (var): results\v3\group_c\tii_ssrc_23\multiclass_no_inject\mlp
+15:36:35   ATLANDI tii_ssrc_23 | multiclass | no_inject | iforest: model sadece ['binary'] görevinde kullanılır
+15:36:45   tii_ssrc_23 | multiclass | with_inj_spurious | main | ebm | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+22:12:11 == tii_ssrc_23: yükleniyor
+22:12:35   tii_ssrc_23 | multiclass | no_fingerprint | main | ebm | train (441075, 68) val (108856, 68) test: heldout 2465884 within 240 all 2465884
+22:39:34     ebm {'interactions': 0, 'val_f1_macro': 0.677270931180104, 'fit_seconds': 1618.63}
+22:40:12     TEST heldout: f1=0.6315 mcc=0.9573 fpr=0.016666666666666666 | within: f1=0.9916 mcc=0.0000 fpr=0.016666666666666666 (tek sınıf) | all: f1=0.6315 mcc=0.9573 fpr=0.016666666666666666
+22:40:21   tii_ssrc_23 | multiclass | no_fingerprint | main | mlp | train (441075, 68) val (108856, 68) test: heldout 2465884 within 240 all 2465884
+22:40:53     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.5410906559132937, 'fit_seconds': 31.88}
+22:42:09     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.5503558903955612, 'fit_seconds': 75.46}
+22:42:43     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.5875007562159242, 'fit_seconds': 34.41}
+22:44:37     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.4548089661211536, 'fit_seconds': 113.59}
+22:44:45     TEST heldout: f1=0.5490 mcc=0.9318 fpr=0.029166666666666667 | within: f1=0.9852 mcc=0.0000 fpr=0.029166666666666667 (tek sınıf) | all: f1=0.5490 mcc=0.9318 fpr=0.029166666666666667
+22:44:45   ATLANDI tii_ssrc_23 | multiclass | no_fingerprint | iforest: model sadece ['binary'] görevinde kullanılır
+22:44:46 bitti
+22:46:35 == tii_ssrc_23: yükleniyor
+22:46:52   tii_ssrc_23 | multiclass | with_inj_spurious | main | mlp | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+22:47:12     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.7823988997595827, 'fit_seconds': 19.94}
+22:47:50     mlp {'alpha': 0.0001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.6777505850646424, 'fit_seconds': 37.1}
+22:48:11     mlp {'alpha': 0.001, 'hidden_layer_sizes': [64], 'val_f1_macro': 0.8268173444513499, 'fit_seconds': 21.13}
+22:49:08     mlp {'alpha': 0.001, 'hidden_layer_sizes': [128, 64], 'val_f1_macro': 0.7411706173480177, 'fit_seconds': 56.93}
+22:49:16     TEST heldout: f1=0.6152 mcc=0.9209 fpr=0.1125 | within: f1=0.9404 mcc=0.0000 fpr=0.1125 (tek sınıf) | all: f1=0.6152 mcc=0.9209 fpr=0.1125
+22:49:16 bitti
+01:49:26 == tii_ssrc_23: yükleniyor
+01:49:36   tii_ssrc_23 | multiclass | with_inj_spurious | main | ebm | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+13:56:43 == 5g_nidd: yükleniyor
+13:56:44   5g_nidd | binary | no_fingerprint | main | ebm | train (157907, 28) val (40082, 28) test: heldout 165440 within 18847 all 165440
+14:00:01 == tii_ssrc_23: yükleniyor
+14:00:11   tii_ssrc_23 | multiclass | with_inj_spurious | main | ebm | train (441075, 73) val (108856, 73) test: heldout 2465884 within 240 all 2465884
+14:02:58 == 5g_nidd: yükleniyor
+14:02:59   5g_nidd | binary | no_shortcut | main | ebm | train (157907, 23) val (40082, 23) test: heldout 165440 within 18847 all 165440
+14:11:21     ebm {'interactions': 0, 'val_f1_macro': 0.9956316933209761, 'fit_seconds': 501.69}
+14:11:22     TEST heldout: f1=0.9853 mcc=0.9707 fpr=0.02583965617870218 | within: f1=0.9869 mcc=0.0000 fpr=0.02583965617870218 (tek sınıf) | all: f1=0.9853 mcc=0.9707 fpr=0.02583965617870218
+14:11:22 bitti
+18:19:03     ebm {'interactions': 0, 'val_f1_macro': 0.9297354977699823, 'fit_seconds': 15524.71}
+18:23:03     TEST heldout: f1=0.7511 mcc=0.9287 fpr=0.07916666666666666 | within: f1=0.9588 mcc=0.0000 fpr=0.07916666666666666 (tek sınıf) | all: f1=0.7511 mcc=0.9287 fpr=0.07916666666666666
+18:23:04 bitti
